@@ -1,0 +1,186 @@
+{
+  "project": "Aider-AI/aider",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Risky",
+  "headline": "单作者主导的成熟 AI 编程助手，下载量稳定但社区结构脆弱，30 天活跃度显著下降",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Weak",
+      "evidence": [
+        {
+          "type": "commit_velocity",
+          "ref": "30d/90d/365d commits",
+          "snippet": "30d=13, 90d=73, 365d=452。30d/90d 比例 17.8%，显示明显减速（90d 平均每 30d 应有 24.3 commits，实际仅 13）"
+        },
+        {
+          "type": "issue_response",
+          "ref": "Issue 首次人类响应",
+          "snippet": "中位 5.1h，均值 5.8h，响应速度优秀"
+        },
+        {
+          "type": "pr_merge",
+          "ref": "PR merge 时长",
+          "snippet": "中位 1.8h，merge 速度快"
+        },
+        {
+          "type": "release_cadence",
+          "ref": "最近 release",
+          "snippet": "v0.86.0 @ 2025-08-09，距今 8 个月无新 release，但 30d 仍有 13 commits，未完全停滞"
+        },
+        {
+          "type": "contributor_concentration",
+          "ref": "Top 3 占比",
+          "snippet": "Top 3 占 97.6%，Top 10 占 98.4%，极度集中"
+        }
+      ]
+    },
+    "code_substance": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "test_coverage",
+          "ref": "顶层结构",
+          "snippet": "顶层有 tests/ 目录 ✅"
+        },
+        {
+          "type": "ci_workflows",
+          "ref": "CI workflows",
+          "snippet": "10 个 workflows，工程化完整"
+        },
+        {
+          "type": "repo_structure",
+          "ref": "顶层结构",
+          "snippet": "包含 .pre-commit-config.yaml, CONTRIBUTING.md, benchmark/, docker/ 等完整工程配置"
+        },
+        {
+          "type": "initial_commit",
+          "ref": "初始 commit",
+          "snippet": "2023-04-04, 78 行 / 1 文件，正常起步规模"
+        }
+      ]
+    },
+    "adoption": {
+      "tier": "Weak",
+      "evidence": [
+        {
+          "type": "pypi_downloads",
+          "ref": "PyPI weekly downloads",
+          "snippet": "aider-chat: 236,842 weekly downloads"
+        },
+        {
+          "type": "downloads_per_star",
+          "ref": "加权 dl/★/wk",
+          "snippet": "5.3 (权重 1.0 × PyPI)，低于 Weak 阈值 30"
+        },
+        {
+          "type": "github_code_search",
+          "ref": "from aider",
+          "snippet": "740 文件引用，相对 44k stars 偏低"
+        },
+        {
+          "type": "readme_mentions",
+          "ref": "README mentions",
+          "snippet": "19,456 次提及，说明有一定生态嵌入"
+        },
+        {
+          "type": "limitation",
+          "ref": "数据源限制",
+          "snippet": "GitHub Releases 无资产下载数据；Clone count 不可获取"
+        }
+      ]
+    },
+    "community": {
+      "tier": "Weak",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Critical",
+          "evidence": [
+            {
+              "type": "top_contributor_dominance",
+              "ref": "Top 3 占比",
+              "snippet": "paul-gauthier 12,647 commits，占 Top 3 的 97.6%，实质单作者项目"
+            },
+            {
+              "type": "external_contributors",
+              "ref": "Top 5 human contributors",
+              "snippet": "Top 2-5: ei-grad(47), joshuavial(32), fry69(27), caseymcc(19)，外部贡献者存在但占比极低"
+            }
+          ]
+        },
+        "adoption_density": {
+          "tier": "Weak",
+          "evidence": [
+            {
+              "type": "reference",
+              "ref": "§4.3 Adoption",
+              "snippet": "直接复用 Adoption 维度的 Weak 档位"
+            }
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "unique_positioning",
+          "ref": "项目定位",
+          "snippet": "AI pair programming in the terminal，聚焦命令行场景，与 Cursor/Copilot 等 IDE 插件形成差异化"
+        },
+        {
+          "type": "benchmark_presence",
+          "ref": "顶层结构",
+          "snippet": "有 benchmark/ 目录，说明有性能验证体系"
+        },
+        {
+          "type": "technical_depth",
+          "ref": "仓库规模",
+          "snippet": "137.1 MB, 13k+ commits, 93 releases，非浅层封装"
+        }
+      ]
+    },
+    "trajectory": {
+      "modifier": "-",
+      "evidence": [
+        {
+          "type": "commit_deceleration",
+          "ref": "30d/90d 比例",
+          "snippet": "30d commits 仅占 90d 的 17.8%（期望 33%），明显减速"
+        },
+        {
+          "type": "release_stagnation",
+          "ref": "最近 release",
+          "snippet": "最后 release 距今 8 个月（2025-08-09），虽有 commits 但未走版本发布流程"
+        },
+        {
+          "type": "contributor_trend",
+          "ref": "Top 10 占比",
+          "snippet": "98.4% 集中度，无新核心贡献者加入迹象"
+        }
+      ]
+    }
+  },
+  "low_substance_signals": [
+    "solo_author"
+  ],
+  "ai_collab_health": "0",
+  "red_flags": [
+    "单作者占比 97.6%，项目持续性完全依赖 paul-gauthier 一人",
+    "30 天 commit 数相比 90 天均值减速 46%，活跃度下降",
+    "8 个月未发布新版本，虽有代码提交但未走完 release 流程",
+    "下载密度 5.3 dl/★/wk 远低于同量级项目（langchain 200+），关注度与实际采用不匹配"
+  ],
+  "data_sources_used": [
+    "GitHub API (commits, issues, PRs, contributors)",
+    "PyPI weekly downloads (aider-chat)",
+    "GitHub Code Search (from aider, README mentions)"
+  ],
+  "data_sources_unavailable": [
+    "GitHub Clone count (仅管理员可见)",
+    "GitHub Releases asset downloads (无 release 资产)",
+    "Docker Hub pulls (未检测到官方镜像)",
+    "Homebrew analytics (未检测到 formula)"
+  ],
+  "_raw_response": "```json\n{\n  \"project\": \"Aider-AI/aider\",\n  \"snapshot_date\": \"2026-05-10\",\n  \"verdict\": \"Risky\",\n  \"headline\": \"单作者主导的成熟 AI 编程助手，下载量稳定但社区结构脆弱，30 天活跃度显著下降\",\n  \"dimensions\": {\n    \"maintenance\": {\n      \"tier\": \"Weak\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_velocity\",\n          \"ref\": \"30d/90d/365d commits\",\n          \"snippet\": \"30d=13, 90d=73, 365d=452。30d/90d 比例 17.8%，显示明显减速（90d 平均每 30d 应有 24.3 commits，实际仅 13）\"\n        },\n        {\n          \"type\": \"issue_response\",\n          \"ref\": \"Issue 首次人类响应\",\n          \"snippet\": \"中位 5.1h，均值 5.8h，响应速度优秀\"\n        },\n        {\n          \"type\": \"pr_merge\",\n          \"ref\": \"PR merge 时长\",\n          \"snippet\": \"中位 1.8h，merge 速度快\"\n        },\n        {\n          \"type\": \"release_cadence\",\n          \"ref\": \"最近 release\",\n          \"snippet\": \"v0.86.0 @ 2025-08-09，距今 8 个月无新 release，但 30d 仍有 13 commits，未完全停滞\"\n        },\n        {\n          \"type\": \"contributor_concentration\",\n          \"ref\": \"Top 3 占比\",\n          \"snippet\": \"Top 3 占 97.6%，Top 10 占 98.4%，极度集中\"\n        }\n      ]\n    },\n    \"code_substance\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"test_coverage\",\n          \"ref\": \"顶层结构\",\n          \"snippet\": \"顶层有 tests/ 目录 ✅\"\n        },\n        {\n          \"type\": \"ci_workflows\",\n          \"ref\": \"CI workflows\",\n          \"snippet\": \"10 个 workflows，工程化完整\"\n        },\n        {\n          \"type\": \"repo_structure\",\n          \"ref\": \"顶层结构\",\n          \"snippet\": \"包含 .pre-commit-config.yaml, CONTRIBUTING.md, benchmark/, docker/ 等完整工程配置\"\n        },\n        {\n          \"type\": \"initial_commit\",\n          \"ref\": \"初始 commit\",\n          \"snippet\": \"2023-04-04, 78 行 / 1 文件，正常起步规模\"\n        }\n      ]\n    },\n    \"adoption\": {\n      \"tier\": \"Weak\",\n      \"evidence\": [\n        {\n          \"type\": \"pypi_downloads\",\n          \"ref\": \"PyPI weekly downloads\",\n          \"snippet\": \"aider-chat: 236,842 weekly downloads\"\n        },\n        {\n          \"type\": \"downloads_per_star\",\n          \"ref\": \"加权 dl/★/wk\",\n          \"snippet\": \"5.3 (权重 1.0 × PyPI)，低于 Weak 阈值 30\"\n        },\n        {\n          \"type\": \"github_code_search\",\n          \"ref\": \"from aider\",\n          \"snippet\": \"740 文件引用，相对 44k stars 偏低\"\n        },\n        {\n          \"type\": \"readme_mentions\",\n          \"ref\": \"README mentions\",\n          \"snippet\": \"19,456 次提及，说明有一定生态嵌入\"\n        },\n        {\n          \"type\": \"limitation\",\n          \"ref\": \"数据源限制\",\n          \"snippet\": \"GitHub Releases 无资产下载数据；Clone count 不可获取\"\n        }\n      ]\n    },\n    \"community\": {\n      \"tier\": \"Weak\",\n      \"sub\": {\n        \"maintainer_composition\": {\n          \"tier\": \"Critical\",\n          \"evidence\": [\n            {\n              \"type\": \"top_contributor_dominance\",\n              \"ref\": \"Top 3 占比\",\n              \"snippet\": \"paul-gauthier 12,647 commits，占 Top 3 的 97.6%，实质单作者项目\"\n            },\n            {\n              \"type\": \"external_contributors\",\n              \"ref\": \"Top 5 human contributors\",\n              \"snippet\": \"Top 2-5: ei-grad(47), joshuavial(32), fry69(27), caseymcc(19)，外部贡献者存在但占比极低\"\n            }\n          ]\n        },\n        \"adoption_density\": {\n          \"tier\": \"Weak\",\n          \"evidence\": [\n            {\n              \"type\": \"reference\",\n              \"ref\": \"§4.3 Adoption\",\n              \"snippet\": \"直接复用 Adoption 维度的 Weak 档位\"\n            }\n          ]\n        }\n      }\n    },\n    \"differentiation\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"unique_positioning\",\n          \"ref\": \"项目定位\",\n          \"snippet\": \"AI pair programming in the terminal，聚焦命令行场景，与 Cursor/Copilot 等 IDE 插件形成差异化\"\n        },\n        {\n          \"type\": \"benchmark_presence\",\n          \"ref\": \"顶层结构\",\n          \"snippet\": \"有 benchmark/ 目录，说明有性能验证体系\"\n        },\n        {\n          \"type\": \"technical_depth\",\n          \"ref\": \"仓库规模\",\n          \"snippet\": \"137.1 MB, 13k+ commits, 93 releases，非浅层封装\"\n        }\n      ]\n    },\n    \"trajectory\": {\n      \"modifier\": \"-\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_deceleration\",\n          \"ref\": \"30d/90d 比例\",\n          \"snippet\": \"30d commits 仅占 90d 的 17.8%（期望 33%），明显减速\"\n        },\n        {\n          \"type\": \"release_stagnation\",\n          \"ref\": \"最近 release\",\n          \"snippet\": \"最后 release 距今 8 个月（2025-08-09），虽有 commits 但未走版本发布流程\"\n        },\n        {\n          \"type\": \"contributor_trend\",\n          \"ref\": \"Top 10 占比\",\n          \"snippet\": \"98.4% 集中度，无新核心贡献者加入迹象\"\n        }\n      ]\n    }\n  },\n  \"low_substance_signals\": [\n    \"solo_author\"\n  ],\n  \"ai_collab_health\": \"0\",\n  \"red_flags\": [\n    \"单作者占比 97.6%，项目持续性完全依赖 paul-gauthier 一人\",\n    \"30 天 commit 数相比 90 天均值减速 46%，活跃度下降\",\n    \"8 个月未发布新版本，虽有代码提交但未走完 release 流程\",\n    \"下载密度 5.3 dl/★/wk 远低于同量级项目（langchain 200+），关注度与实际采用不匹配\"\n  ],\n  \"data_sources_used\": [\n    \"GitHub API (commits, issues, PRs, contributors)\",\n    \"PyPI weekly downloads (aider-chat)\",\n    \"GitHub Code Search (from aider, README mentions)\"\n  ],\n  \"data_sources_unavailable\": [\n    \"GitHub Clone count (仅管理员可见)\",\n    \"GitHub Releases asset downloads (无 release 资产)\",\n    \"Docker Hub pulls (未检测到官方镜像)\",\n    \"Homebrew analytics (未检测到 formula)\"\n  ]\n}\n```",
+  "_model": "anthropic/claude-sonnet-4.5"
+}

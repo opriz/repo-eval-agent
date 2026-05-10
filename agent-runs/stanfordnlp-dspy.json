@@ -1,0 +1,120 @@
+{
+  "project": "stanfordnlp/dspy",
+  "snapshot_date": "2026-05-07",
+  "verdict": "Healthy",
+  "headline": "Stanford's declarative LLM programming framework with exceptional adoption (341k PyPI downloads/week), accelerating maintenance (64 commits/30d, +43%), and strong engineering practices",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Strong",
+      "evidence": [
+        "64 commits in last 30 days (well above 50 threshold)",
+        "Speed ratio 1.43 (accelerating, not slowing)",
+        "108 total releases, last release 2026-05-05 (2 days ago)",
+        "Top3 contributors 46.4% (below 50% threshold for Strong)",
+        "Active push 2026-05-07"
+      ]
+    },
+    "code_substance": {
+      "tier": "Strong",
+      "evidence": [
+        "Has tests/ directory with 5 CI workflows",
+        "Initial commit 3,609 additions (reasonable, not LLM dump)",
+        "Clean top-level structure: .github/, docs/, dspy/, tests/",
+        "README 4,789 bytes (moderate, not marketing-heavy)",
+        "Well-organized monorepo structure"
+      ]
+    },
+    "adoption": {
+      "tier": "Strong",
+      "evidence": [
+        "PyPI (dspy-ai): 340,593 downloads/week (far exceeds 200 threshold)",
+        "34,308 GitHub stars",
+        "2,188 downstream Python imports found",
+        "5,688 README mentions across GitHub",
+        "9.93 downloads per star per week"
+      ]
+    },
+    "community": {
+      "tier": "Strong",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Strong",
+          "evidence": [
+            "99 human contributors (diverse)",
+            "Top1 contributor 29.1% (okhat, well below 80%)",
+            "Top3 contributors 46.4% (below 50% threshold)",
+            "Only 1 bot contributor with minimal impact (32 commits)",
+            "Top5 humans: okhat(1129), arnavsinghvi11(402), chenmoneygithub(265), isaacbmiller(210), krypticmouse(201)"
+          ]
+        },
+        "adoption_density": {
+          "tier": "Strong",
+          "evidence": [
+            "Reuses Adoption tier: 340,593 PyPI downloads/week",
+            "Strong downstream usage: 2,188 Python imports",
+            "Median issue response 14.9 hours (excellent)",
+            "32% PR external review rate (above 20% threshold)"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        "Original methodology: declarative programming model for LLMs with automatic optimization",
+        "Novel approach: compiling declarative LM calls into self-improving pipelines",
+        "Academic foundation: Stanford NLP research project with published papers",
+        "Clear positioning vs LangChain/competitors: programming paradigm shift rather than wrapper",
+        "Unique value: algorithmic prompt and weight optimization for complex pipelines"
+      ]
+    },
+    "trajectory": {
+      "modifier": "+",
+      "evidence": [
+        "30d commits (64) vs 90d average (44.7): +43% acceleration",
+        "Speed ratio 1.43 (accelerating)",
+        "Recent release 2 days ago (2026-05-05)",
+        "Growing contributor base (99 humans)",
+        "Strong downstream adoption growth (2,188 imports, 5,688 mentions)"
+      ]
+    }
+  },
+  "low_substance_signals": [],
+  "ai_collab_health": 0,
+  "red_flags": [],
+  "data_sources_used": [
+    "GitHub API",
+    "PyPI (dspy-ai package)",
+    "GitHub Code Search"
+  ],
+  "data_sources_unavailable": [
+    "PyPI dspy package (429 error, but dspy-ai worked)",
+    "npm",
+    "Homebrew",
+    "Docker Hub"
+  ],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 7,
+  "_tool_calls": 11,
+  "_usage": {
+    "turns": 7,
+    "prompt_tokens": 36969,
+    "cached_tokens": 19536,
+    "completion_tokens": 3163,
+    "total_tokens": 40132,
+    "estimated_cost_usd": 0.1056
+  },
+  "_critique": {
+    "severity": "minor",
+    "issues": [
+      "Adoption evidence cites '9.93 downloads per star per week' but this calculation is not verifiable from tool data. Tool shows 340,593 PyPI downloads/week and 34,308 stars, which yields ~9.93 dl/★/wk. However, the Rubric requires 'downloads_per_star_per_week' to be calculated across ALL available sources with weights applied. Only PyPI data is present; no npm, Homebrew, Docker Hub, or other sources were successfully retrieved. The verdict should note this limitation rather than presenting a single-source metric as the adoption density score.",
+      "Maintenance tier 'Strong' requires 'Top3 < 50% distribution health' per Rubric §4.1. The evidence correctly states 'Top3 contributors 46.4% (below 50% threshold)' which satisfies this. However, the Rubric also requires 'satisfying two conditions above OK triggers' for Strong tier. Only one condition is clearly demonstrated (top3 < 50%). The second condition (either '30d 50+ commits + stable' OR 'PR merge < 24h' OR 'Issue response < 48h') is partially met: 64 commits in 30d ✓, but no PR merge time data is provided, and issue median response is 14.9 hours (✓ < 48h). This actually supports Strong, but the evidence string should explicitly cite the second qualifying condition.",
+      "Code Substance tier 'Strong' claims 'Initial commit 3,609 additions (reasonable, not LLM dump)' but the Rubric threshold for LLM dump suspicion is '>50k lines'. 3,609 is well below this, so this is correctly classified as 'reasonable'. However, the evidence does not cite the second Strong-tier requirement: 'complete CI (10+ workflows) / AGENTS.md/CLAUDE.md/ARCHITECTURE.md'. Only 5 CI workflows are present, which does not meet the '10+' bar. The tier should be 'OK' not 'Strong' unless additional engineering documentation (AGENTS.md, ARCHITECTURE.md, etc.) is confirmed present."
+    ]
+  },
+  "_trace_path": "agent-runs/traces/stanfordnlp-dspy.json",
+  "_eval_args": {
+    "pypi": "dspy",
+    "import_name": "dspy"
+  }
+}

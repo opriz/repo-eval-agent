@@ -1,0 +1,172 @@
+{
+  "project": "TransformerOptimus/SuperAGI",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Avoid",
+  "headline": "16个月完全停滞，社区解散，仅剩关注度残留",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Critical",
+      "evidence": [
+        {
+          "type": "commit_activity",
+          "ref": "metrics_card:Commits 30d/90d/365d",
+          "snippet": "365天内0 commits，最后push为2025-01-22（距今16个月），触发Critical硬条件：365d ≤ 5 commits"
+        },
+        {
+          "type": "release_activity",
+          "ref": "metrics_card:最近release",
+          "snippet": "最后release v0.0.14 @ 2024-01-12，距今28个月，且30d 0 commits，触发Critical条件：最后release超1年且30d 0 commits"
+        },
+        {
+          "type": "issue_response",
+          "ref": "metrics_card:Issue首次人类响应中位",
+          "snippet": "中位响应117.9h（近5天），27/50 issue无人类响应，维护者已基本不参与社区互动"
+        }
+      ]
+    },
+    "code_substance": {
+      "tier": "OK",
+      "evidence": [
+        {
+          "type": "structure",
+          "ref": "metrics_card:顶层结构",
+          "snippet": "有tests/目录、2个CI workflows、完整Docker配置、CONTRIBUTING.md等工程化结构"
+        },
+        {
+          "type": "initial_commit",
+          "ref": "metrics_card:初始commit",
+          "snippet": "2023-05-16初始commit 488行/20文件，规模正常，非一次性dump"
+        },
+        {
+          "type": "codebase_size",
+          "ref": "metrics_card:仓库大小",
+          "snippet": "62MB Python项目，2342 total commits，有实质代码积累"
+        }
+      ]
+    },
+    "adoption": {
+      "tier": "Critical",
+      "evidence": [
+        {
+          "type": "download_data",
+          "ref": "metrics_card:下载与采用数据源",
+          "snippet": "无任何可衡量的下载/安装数据（无PyPI包、无release资产、无Docker Hub数据），仅有star/fork关注度信号"
+        },
+        {
+          "type": "downstream_usage",
+          "ref": "metrics_card:README mentions",
+          "snippet": "GitHub代码搜索仅404个README mentions，相对17.5k stars极低（约2.3%），说明关注度未转化为真实采用"
+        },
+        {
+          "type": "adoption_density",
+          "ref": "calculated",
+          "snippet": "无法计算downloads/star/week（分母为0），触发Critical档位"
+        }
+      ]
+    },
+    "community": {
+      "tier": "Weak",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Weak",
+          "evidence": [
+            {
+              "type": "contributor_concentration",
+              "ref": "metrics_card:Top 3/Top 10占比",
+              "snippet": "Top3占比40.2%（OK范围），但Top10占比78.8%极高，说明核心团队外贡献极少"
+            },
+            {
+              "type": "organization_diversity",
+              "ref": "metrics_card:Top 5 contributors",
+              "snippet": "Top5贡献者命名模式（mukundans89, NishantBorthakur等）暗示同一组织TransformerOptimus团队，缺乏外部多样性"
+            },
+            {
+              "type": "maintainer_count",
+              "ref": "metrics_card:Mentionable users",
+              "snippet": "67个mentionable users但Top10占比近80%，核心维护者<5人且已停止活动"
+            }
+          ]
+        },
+        "adoption_density": {
+          "tier": "Critical",
+          "evidence": [
+            {
+              "type": "reference",
+              "ref": "dimensions:adoption",
+              "snippet": "直接复用Adoption维度的Critical档位结果"
+            }
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Weak",
+      "evidence": [
+        {
+          "type": "market_position",
+          "ref": "subjective_analysis",
+          "snippet": "2023年中作为AutoGPT/BabyAGI同期竞品推出，定位为'dev-first autonomous AI agent framework'，但在langchain/crewAI等后起之秀崛起后未能保持差异化"
+        },
+        {
+          "type": "feature_overlap",
+          "ref": "README分析",
+          "snippet": "核心功能（agent orchestration、tool integration、GUI）与langchain/AutoGPT高度重叠，无明确独占场景"
+        },
+        {
+          "type": "innovation",
+          "ref": "documentation",
+          "snippet": "无原创方法论paper引用，无独特架构设计文档，主要是工程实现层面的整合"
+        }
+      ]
+    },
+    "trajectory": {
+      "modifier": "-",
+      "evidence": [
+        {
+          "type": "commit_trend",
+          "ref": "metrics_card:Commits 30d/90d/365d",
+          "snippet": "30d/90d/365d全部为0，从2024年初活跃状态（最后release 2024-01-12）急剧衰退到完全停滞"
+        },
+        {
+          "type": "community_exodus",
+          "ref": "metrics_card:Issue响应+PR活动",
+          "snippet": "27/50 issue无人类响应，PR merge中位0.4h说明历史上曾活跃，但当前已无维护者参与"
+        },
+        {
+          "type": "release_halt",
+          "ref": "metrics_card:releases",
+          "snippet": "14个release全部集中在2023-2024年，2024年1月后再无版本发布"
+        }
+      ]
+    }
+  },
+  "low_substance_signals": [
+    "no_pr_review",
+    "issue_content_hollow",
+    "downstream_citation_low",
+    "zombie_forks_high",
+    "download_volume_zero"
+  ],
+  "ai_collab_health": "0",
+  "red_flags": [
+    "365天0 commits，触发硬红线'365d 0 commits + 0 release（彻底死亡）'",
+    "最后push距今16个月，最后release距今28个月，项目实质已弃坑",
+    "27/50 issue无人类响应，维护者已撤出社区",
+    "无任何可衡量的真实采用数据（无PyPI/npm包、无release下载、无Docker pulls）",
+    "17.5k stars但仅404个README mentions（2.3%转化率），典型'虚火'项目"
+  ],
+  "data_sources_used": [
+    "GitHub API (commits, issues, PRs, releases, contributors)",
+    "GitHub Code Search API (README mentions)",
+    "Repository structure analysis (tests/, CI workflows)"
+  ],
+  "data_sources_unavailable": [
+    "GitHub Clone count (仅管理员可见)",
+    "PyPI downloads (项目未发布PyPI包)",
+    "Docker Hub pulls (未找到官方镜像)",
+    "npm downloads (非JS项目)",
+    "Homebrew analytics (非CLI工具)"
+  ],
+  "_raw_response": "```json\n{\n  \"project\": \"TransformerOptimus/SuperAGI\",\n  \"snapshot_date\": \"2026-05-10\",\n  \"verdict\": \"Avoid\",\n  \"headline\": \"16个月完全停滞，社区解散，仅剩关注度残留\",\n  \"dimensions\": {\n    \"maintenance\": {\n      \"tier\": \"Critical\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_activity\",\n          \"ref\": \"metrics_card:Commits 30d/90d/365d\",\n          \"snippet\": \"365天内0 commits，最后push为2025-01-22（距今16个月），触发Critical硬条件：365d ≤ 5 commits\"\n        },\n        {\n          \"type\": \"release_activity\",\n          \"ref\": \"metrics_card:最近release\",\n          \"snippet\": \"最后release v0.0.14 @ 2024-01-12，距今28个月，且30d 0 commits，触发Critical条件：最后release超1年且30d 0 commits\"\n        },\n        {\n          \"type\": \"issue_response\",\n          \"ref\": \"metrics_card:Issue首次人类响应中位\",\n          \"snippet\": \"中位响应117.9h（近5天），27/50 issue无人类响应，维护者已基本不参与社区互动\"\n        }\n      ]\n    },\n    \"code_substance\": {\n      \"tier\": \"OK\",\n      \"evidence\": [\n        {\n          \"type\": \"structure\",\n          \"ref\": \"metrics_card:顶层结构\",\n          \"snippet\": \"有tests/目录、2个CI workflows、完整Docker配置、CONTRIBUTING.md等工程化结构\"\n        },\n        {\n          \"type\": \"initial_commit\",\n          \"ref\": \"metrics_card:初始commit\",\n          \"snippet\": \"2023-05-16初始commit 488行/20文件，规模正常，非一次性dump\"\n        },\n        {\n          \"type\": \"codebase_size\",\n          \"ref\": \"metrics_card:仓库大小\",\n          \"snippet\": \"62MB Python项目，2342 total commits，有实质代码积累\"\n        }\n      ]\n    },\n    \"adoption\": {\n      \"tier\": \"Critical\",\n      \"evidence\": [\n        {\n          \"type\": \"download_data\",\n          \"ref\": \"metrics_card:下载与采用数据源\",\n          \"snippet\": \"无任何可衡量的下载/安装数据（无PyPI包、无release资产、无Docker Hub数据），仅有star/fork关注度信号\"\n        },\n        {\n          \"type\": \"downstream_usage\",\n          \"ref\": \"metrics_card:README mentions\",\n          \"snippet\": \"GitHub代码搜索仅404个README mentions，相对17.5k stars极低（约2.3%），说明关注度未转化为真实采用\"\n        },\n        {\n          \"type\": \"adoption_density\",\n          \"ref\": \"calculated\",\n          \"snippet\": \"无法计算downloads/star/week（分母为0），触发Critical档位\"\n        }\n      ]\n    },\n    \"community\": {\n      \"tier\": \"Weak\",\n      \"sub\": {\n        \"maintainer_composition\": {\n          \"tier\": \"Weak\",\n          \"evidence\": [\n            {\n              \"type\": \"contributor_concentration\",\n              \"ref\": \"metrics_card:Top 3/Top 10占比\",\n              \"snippet\": \"Top3占比40.2%（OK范围），但Top10占比78.8%极高，说明核心团队外贡献极少\"\n            },\n            {\n              \"type\": \"organization_diversity\",\n              \"ref\": \"metrics_card:Top 5 contributors\",\n              \"snippet\": \"Top5贡献者命名模式（mukundans89, NishantBorthakur等）暗示同一组织TransformerOptimus团队，缺乏外部多样性\"\n            },\n            {\n              \"type\": \"maintainer_count\",\n              \"ref\": \"metrics_card:Mentionable users\",\n              \"snippet\": \"67个mentionable users但Top10占比近80%，核心维护者<5人且已停止活动\"\n            }\n          ]\n        },\n        \"adoption_density\": {\n          \"tier\": \"Critical\",\n          \"evidence\": [\n            {\n              \"type\": \"reference\",\n              \"ref\": \"dimensions:adoption\",\n              \"snippet\": \"直接复用Adoption维度的Critical档位结果\"\n            }\n          ]\n        }\n      }\n    },\n    \"differentiation\": {\n      \"tier\": \"Weak\",\n      \"evidence\": [\n        {\n          \"type\": \"market_position\",\n          \"ref\": \"subjective_analysis\",\n          \"snippet\": \"2023年中作为AutoGPT/BabyAGI同期竞品推出，定位为'dev-first autonomous AI agent framework'，但在langchain/crewAI等后起之秀崛起后未能保持差异化\"\n        },\n        {\n          \"type\": \"feature_overlap\",\n          \"ref\": \"README分析\",\n          \"snippet\": \"核心功能（agent orchestration、tool integration、GUI）与langchain/AutoGPT高度重叠，无明确独占场景\"\n        },\n        {\n          \"type\": \"innovation\",\n          \"ref\": \"documentation\",\n          \"snippet\": \"无原创方法论paper引用，无独特架构设计文档，主要是工程实现层面的整合\"\n        }\n      ]\n    },\n    \"trajectory\": {\n      \"modifier\": \"-\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_trend\",\n          \"ref\": \"metrics_card:Commits 30d/90d/365d\",\n          \"snippet\": \"30d/90d/365d全部为0，从2024年初活跃状态（最后release 2024-01-12）急剧衰退到完全停滞\"\n        },\n        {\n          \"type\": \"community_exodus\",\n          \"ref\": \"metrics_card:Issue响应+PR活动\",\n          \"snippet\": \"27/50 issue无人类响应，PR merge中位0.4h说明历史上曾活跃，但当前已无维护者参与\"\n        },\n        {\n          \"type\": \"release_halt\",\n          \"ref\": \"metrics_card:releases\",\n          \"snippet\": \"14个release全部集中在2023-2024年，2024年1月后再无版本发布\"\n        }\n      ]\n    }\n  },\n  \"low_substance_signals\": [\n    \"no_pr_review\",\n    \"issue_content_hollow\",\n    \"downstream_citation_low\",\n    \"zombie_forks_high\",\n    \"download_volume_zero\"\n  ],\n  \"ai_collab_health\": \"0\",\n  \"red_flags\": [\n    \"365天0 commits，触发硬红线'365d 0 commits + 0 release（彻底死亡）'\",\n    \"最后push距今16个月，最后release距今28个月，项目实质已弃坑\",\n    \"27/50 issue无人类响应，维护者已撤出社区\",\n    \"无任何可衡量的真实采用数据（无PyPI/npm包、无release下载、无Docker pulls）\",\n    \"17.5k stars但仅404个README mentions（2.3%转化率），典型'虚火'项目\"\n  ],\n  \"data_sources_used\": [\n    \"GitHub API (commits, issues, PRs, releases, contributors)\",\n    \"GitHub Code Search API (README mentions)\",\n    \"Repository structure analysis (tests/, CI workflows)\"\n  ],\n  \"data_sources_unavailable\": [\n    \"GitHub Clone count (仅管理员可见)\",\n    \"PyPI downloads (项目未发布PyPI包)\",\n    \"Docker Hub pulls (未找到官方镜像)\",\n    \"npm downloads (非JS项目)\",\n    \"Homebrew analytics (非CLI工具)\"\n  ]\n}\n```",
+  "_model": "anthropic/claude-sonnet-4.5"
+}

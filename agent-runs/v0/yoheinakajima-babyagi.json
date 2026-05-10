@@ -1,0 +1,191 @@
+{
+  "project": "yoheinakajima/babyagi",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Avoid",
+  "headline": "2023年早期AI Agent热潮的历史遗迹，22k stars是当时关注度残留，实际已停滞超1年且无真实生产采用",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Critical",
+      "evidence": [
+        {
+          "type": "commit_activity",
+          "ref": "30d/90d/365d commits",
+          "snippet": "0 / 0 / 2 commits，最后push 2026-01-31距今超3个月，365天仅2次提交"
+        },
+        {
+          "type": "release_cadence",
+          "ref": "releases",
+          "snippet": "总releases数 = 0，项目存在3年从未发布过版本"
+        },
+        {
+          "type": "issue_response",
+          "ref": "issue首次人类响应",
+          "snippet": "中位95h，均值447h，近50个issue中34个(68%)无任何人类响应"
+        },
+        {
+          "type": "contributor_concentration",
+          "ref": "top contributors",
+          "snippet": "Top3占比100%，实际仅作者yoheinakajima(14 commits)一人，claude(1)疑似AI协作账号"
+        }
+      ]
+    },
+    "code_substance": {
+      "tier": "Weak",
+      "evidence": [
+        {
+          "type": "test_infrastructure",
+          "ref": "顶层结构",
+          "snippet": "顶层无tests/目录，CI workflows = 0，无自动化测试保障"
+        },
+        {
+          "type": "initial_commit",
+          "ref": "初始commit",
+          "snippet": "2024-09-30一次性提交8854行/60文件，commit message为'Replace babyagi with babyagi 2'，疑似项目重启但未完成"
+        },
+        {
+          "type": "engineering_artifacts",
+          "ref": "工程化文档",
+          "snippet": "有CODE_READINESS_ANALYSIS.md，但无ARCHITECTURE.md、无CI、无tests，工程化不完整"
+        },
+        {
+          "type": "project_structure",
+          "ref": "仓库大小",
+          "snippet": "2.2MB，包含babyagi/、examples/等基本结构，但缺乏工程化配套"
+        }
+      ]
+    },
+    "adoption": {
+      "tier": "Critical",
+      "evidence": [
+        {
+          "type": "pypi_downloads",
+          "ref": "PyPI weekly downloads",
+          "snippet": "babyagi包周下载量仅48次，对应22,260 stars，downloads/star/week ≈ 0.0022（远低于Weak阈值30）"
+        },
+        {
+          "type": "no_releases",
+          "ref": "GitHub Releases",
+          "snippet": "无任何release资产可供下载，用户无法通过标准渠道获取稳定版本"
+        },
+        {
+          "type": "downstream_usage",
+          "ref": "GitHub代码搜索",
+          "snippet": "from babyagi仅65个文件引用，README mentions 736次，相对22k stars严重偏低（同期langchain引用10万+级）"
+        },
+        {
+          "type": "adoption_density",
+          "ref": "加权计算",
+          "snippet": "加权downloads/star/week ≈ 0.0，触发Adoption Critical档位"
+        }
+      ]
+    },
+    "community": {
+      "tier": "Critical",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Critical",
+          "evidence": [
+            {
+              "type": "single_author",
+              "ref": "contributor分布",
+              "snippet": "Top3占比100%，实际仅yoheinakajima一人贡献14个commits，claude(1)疑似AI工具账号非真实协作者"
+            },
+            {
+              "type": "no_external_contributors",
+              "ref": "Top 10",
+              "snippet": "Top10占比100%，无任何外部贡献者参与，完全单作者项目"
+            }
+          ]
+        },
+        "adoption_density": {
+          "tier": "Critical",
+          "evidence": [
+            {
+              "type": "reference_to_§4.3",
+              "ref": "Adoption维度",
+              "snippet": "直接复用Adoption维度的Critical档位结果"
+            }
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Weak",
+      "evidence": [
+        {
+          "type": "historical_significance",
+          "ref": "项目定位",
+          "snippet": "2023年4月创建，是最早的AI Agent概念验证之一，但后续无演进"
+        },
+        {
+          "type": "competitive_landscape",
+          "ref": "同类项目",
+          "snippet": "AutoGPT、MetaGPT、crewAI等后续项目在工程化、生态、采用上全面超越，babyagi已无差异化价值"
+        },
+        {
+          "type": "project_restart_failed",
+          "ref": "babyagi 2",
+          "snippet": "2024-09-30尝试重启为babyagi 2，但之后仅2次commit即停滞，重启失败"
+        },
+        {
+          "type": "demo_nature",
+          "ref": "README分析",
+          "snippet": "README 10KB，主要是概念说明和简单示例，无生产级架构设计或方法论创新"
+        }
+      ]
+    },
+    "trajectory": {
+      "modifier": "-",
+      "evidence": [
+        {
+          "type": "severe_deceleration",
+          "ref": "commit趋势",
+          "snippet": "30d/90d/365d = 0/0/2，从2023年的活跃期彻底停滞，无任何恢复迹象"
+        },
+        {
+          "type": "issue_abandonment",
+          "ref": "issue响应",
+          "snippet": "近50个issue中68%无人类响应，维护者已实质性放弃社区互动"
+        },
+        {
+          "type": "restart_failure",
+          "ref": "babyagi 2",
+          "snippet": "2024-09尝试重启后4个月内仅2次commit，说明重启动力不足"
+        }
+      ]
+    }
+  },
+  "low_substance_signals": [
+    "no_tests",
+    "no_ci",
+    "solo_author",
+    "pr_review_missing",
+    "issue_low_quality_high",
+    "downstream_reference_low",
+    "zombie_forks_high",
+    "downloads_extremely_low",
+    "no_release_process",
+    "single_org_dominance"
+  ],
+  "ai_collab_health": "0",
+  "red_flags": [
+    "365天仅2次commit，实质性停滞超1年",
+    "单作者项目，Top3占比100%，无外部协作",
+    "PyPI周下载量48次，对应22k stars，采用密度接近0",
+    "近50个issue中68%无人类响应，维护者已放弃",
+    "无任何release版本，用户无法获取稳定版本",
+    "2024-09尝试重启为babyagi 2后再次停滞，重启失败",
+    "22k stars主要是2023年早期AI Agent热潮的历史遗留，与当前活跃度严重脱节"
+  ],
+  "data_sources_used": [
+    "GitHub API (commits, issues, PRs, contributors)",
+    "PyPI API (babyagi package downloads)",
+    "GitHub Search API (code references, README mentions)"
+  ],
+  "data_sources_unavailable": [
+    "GitHub Clone count (仅管理员可见)",
+    "GitHub Releases downloads (无release资产)"
+  ],
+  "_raw_response": "```json\n{\n  \"project\": \"yoheinakajima/babyagi\",\n  \"snapshot_date\": \"2026-05-10\",\n  \"verdict\": \"Avoid\",\n  \"headline\": \"2023年早期AI Agent热潮的历史遗迹，22k stars是当时关注度残留，实际已停滞超1年且无真实生产采用\",\n  \"dimensions\": {\n    \"maintenance\": {\n      \"tier\": \"Critical\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_activity\",\n          \"ref\": \"30d/90d/365d commits\",\n          \"snippet\": \"0 / 0 / 2 commits，最后push 2026-01-31距今超3个月，365天仅2次提交\"\n        },\n        {\n          \"type\": \"release_cadence\",\n          \"ref\": \"releases\",\n          \"snippet\": \"总releases数 = 0，项目存在3年从未发布过版本\"\n        },\n        {\n          \"type\": \"issue_response\",\n          \"ref\": \"issue首次人类响应\",\n          \"snippet\": \"中位95h，均值447h，近50个issue中34个(68%)无任何人类响应\"\n        },\n        {\n          \"type\": \"contributor_concentration\",\n          \"ref\": \"top contributors\",\n          \"snippet\": \"Top3占比100%，实际仅作者yoheinakajima(14 commits)一人，claude(1)疑似AI协作账号\"\n        }\n      ]\n    },\n    \"code_substance\": {\n      \"tier\": \"Weak\",\n      \"evidence\": [\n        {\n          \"type\": \"test_infrastructure\",\n          \"ref\": \"顶层结构\",\n          \"snippet\": \"顶层无tests/目录，CI workflows = 0，无自动化测试保障\"\n        },\n        {\n          \"type\": \"initial_commit\",\n          \"ref\": \"初始commit\",\n          \"snippet\": \"2024-09-30一次性提交8854行/60文件，commit message为'Replace babyagi with babyagi 2'，疑似项目重启但未完成\"\n        },\n        {\n          \"type\": \"engineering_artifacts\",\n          \"ref\": \"工程化文档\",\n          \"snippet\": \"有CODE_READINESS_ANALYSIS.md，但无ARCHITECTURE.md、无CI、无tests，工程化不完整\"\n        },\n        {\n          \"type\": \"project_structure\",\n          \"ref\": \"仓库大小\",\n          \"snippet\": \"2.2MB，包含babyagi/、examples/等基本结构，但缺乏工程化配套\"\n        }\n      ]\n    },\n    \"adoption\": {\n      \"tier\": \"Critical\",\n      \"evidence\": [\n        {\n          \"type\": \"pypi_downloads\",\n          \"ref\": \"PyPI weekly downloads\",\n          \"snippet\": \"babyagi包周下载量仅48次，对应22,260 stars，downloads/star/week ≈ 0.0022（远低于Weak阈值30）\"\n        },\n        {\n          \"type\": \"no_releases\",\n          \"ref\": \"GitHub Releases\",\n          \"snippet\": \"无任何release资产可供下载，用户无法通过标准渠道获取稳定版本\"\n        },\n        {\n          \"type\": \"downstream_usage\",\n          \"ref\": \"GitHub代码搜索\",\n          \"snippet\": \"from babyagi仅65个文件引用，README mentions 736次，相对22k stars严重偏低（同期langchain引用10万+级）\"\n        },\n        {\n          \"type\": \"adoption_density\",\n          \"ref\": \"加权计算\",\n          \"snippet\": \"加权downloads/star/week ≈ 0.0，触发Adoption Critical档位\"\n        }\n      ]\n    },\n    \"community\": {\n      \"tier\": \"Critical\",\n      \"sub\": {\n        \"maintainer_composition\": {\n          \"tier\": \"Critical\",\n          \"evidence\": [\n            {\n              \"type\": \"single_author\",\n              \"ref\": \"contributor分布\",\n              \"snippet\": \"Top3占比100%，实际仅yoheinakajima一人贡献14个commits，claude(1)疑似AI工具账号非真实协作者\"\n            },\n            {\n              \"type\": \"no_external_contributors\",\n              \"ref\": \"Top 10\",\n              \"snippet\": \"Top10占比100%，无任何外部贡献者参与，完全单作者项目\"\n            }\n          ]\n        },\n        \"adoption_density\": {\n          \"tier\": \"Critical\",\n          \"evidence\": [\n            {\n              \"type\": \"reference_to_§4.3\",\n              \"ref\": \"Adoption维度\",\n              \"snippet\": \"直接复用Adoption维度的Critical档位结果\"\n            }\n          ]\n        }\n      }\n    },\n    \"differentiation\": {\n      \"tier\": \"Weak\",\n      \"evidence\": [\n        {\n          \"type\": \"historical_significance\",\n          \"ref\": \"项目定位\",\n          \"snippet\": \"2023年4月创建，是最早的AI Agent概念验证之一，但后续无演进\"\n        },\n        {\n          \"type\": \"competitive_landscape\",\n          \"ref\": \"同类项目\",\n          \"snippet\": \"AutoGPT、MetaGPT、crewAI等后续项目在工程化、生态、采用上全面超越，babyagi已无差异化价值\"\n        },\n        {\n          \"type\": \"project_restart_failed\",\n          \"ref\": \"babyagi 2\",\n          \"snippet\": \"2024-09-30尝试重启为babyagi 2，但之后仅2次commit即停滞，重启失败\"\n        },\n        {\n          \"type\": \"demo_nature\",\n          \"ref\": \"README分析\",\n          \"snippet\": \"README 10KB，主要是概念说明和简单示例，无生产级架构设计或方法论创新\"\n        }\n      ]\n    },\n    \"trajectory\": {\n      \"modifier\": \"-\",\n      \"evidence\": [\n        {\n          \"type\": \"severe_deceleration\",\n          \"ref\": \"commit趋势\",\n          \"snippet\": \"30d/90d/365d = 0/0/2，从2023年的活跃期彻底停滞，无任何恢复迹象\"\n        },\n        {\n          \"type\": \"issue_abandonment\",\n          \"ref\": \"issue响应\",\n          \"snippet\": \"近50个issue中68%无人类响应，维护者已实质性放弃社区互动\"\n        },\n        {\n          \"type\": \"restart_failure\",\n          \"ref\": \"babyagi 2\",\n          \"snippet\": \"2024-09尝试重启后4个月内仅2次commit，说明重启动力不足\"\n        }\n      ]\n    }\n  },\n  \"low_substance_signals\": [\n    \"no_tests\",\n    \"no_ci\",\n    \"solo_author\",\n    \"pr_review_missing\",\n    \"issue_low_quality_high\",\n    \"downstream_reference_low\",\n    \"zombie_forks_high\",\n    \"downloads_extremely_low\",\n    \"no_release_process\",\n    \"single_org_dominance\"\n  ],\n  \"ai_collab_health\": \"0\",\n  \"red_flags\": [\n    \"365天仅2次commit，实质性停滞超1年\",\n    \"单作者项目，Top3占比100%，无外部协作\",\n    \"PyPI周下载量48次，对应22k stars，采用密度接近0\",\n    \"近50个issue中68%无人类响应，维护者已放弃\",\n    \"无任何release版本，用户无法获取稳定版本\",\n    \"2024-09尝试重启为babyagi 2后再次停滞，重启失败\",\n    \"22k stars主要是2023年早期AI Agent热潮的历史遗留，与当前活跃度严重脱节\"\n  ],\n  \"data_sources_used\": [\n    \"GitHub API (commits, issues, PRs, contributors)\",\n    \"PyPI API (babyagi package downloads)\",\n    \"GitHub Search API (code references, README mentions)\"\n  ],\n  \"data_sources_unavailable\": [\n    \"GitHub Clone count (仅管理员可见)\",\n    \"GitHub Releases downloads (无release资产)\"\n  ]\n}\n```",
+  "_model": "anthropic/claude-sonnet-4.5"
+}

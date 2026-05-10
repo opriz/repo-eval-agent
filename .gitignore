@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Local secrets (never commit these)
+.env
+.env.local
+*.key
+secrets/
+
+# Local-only ad-hoc data
+/tmp/
+*.bak
+*.backup
+
+# Optional: don't track per-run trace files (large + churn-y)
+# Uncomment if traces bloat the repo:
+# agent-runs/traces/

@@ -1,0 +1,113 @@
+{
+  "project": "BerriAI/litellm",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Healthy",
+  "headline": "Production-grade LLM gateway with exceptional adoption (108M PyPI downloads/week), hyperactive maintenance (2,189 commits/30d, 1,321 releases), and strong engineering (51 CI workflows)",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Strong",
+      "evidence": [
+        "2,189 commits in last 30 days (exceptional volume)",
+        "17,224 commits in last 365 days, 39,061 total",
+        "1,321 releases with last release 2026-05-07 (3 days ago)",
+        "Speed ratio 0.92 shows slight deceleration but still very high activity",
+        "Top3 contributor concentration 74.2% (below 80% threshold for downgrade)"
+      ]
+    },
+    "code_substance": {
+      "tier": "Strong",
+      "evidence": [
+        "51 CI workflows (exceptional - indicates comprehensive testing and automation)",
+        "Tests directory present with comprehensive structure",
+        "Initial commit clean at 22 additions (not a dump)",
+        "Rich top-level structure: enterprise/, ui/, cookbook/, docs/, tests/",
+        "README 28,783 bytes with substantial documentation"
+      ]
+    },
+    "adoption": {
+      "tier": "Strong",
+      "evidence": [
+        "PyPI: 108,437,922 downloads/week (108M - extraordinary volume)",
+        "Docker Hub: 595,255 total pulls for litellm/litellm",
+        "46,384 GitHub stars over ~146 weeks = 318 stars/week",
+        "Weighted adoption score ~341,006 (>>200 threshold for Strong)",
+        "5,440 Python import references and 11,456 README mentions in downstream repos"
+      ]
+    },
+    "community": {
+      "tier": "Strong",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "OK",
+          "evidence": [
+            "98 human contributors, 2 bot contributors",
+            "Top1 contributor at 57.3% (ishaan-jaff: 15,232 commits) - high but below 80% critical threshold",
+            "Top3 at 74.2% shows concentration but distributed across multiple maintainers",
+            "100% external PR review rate (50/50 sampled PRs had external review)",
+            "Median issue response time 3.1 hours (excellent)"
+          ]
+        },
+        "adoption_density": {
+          "tier": "Strong",
+          "evidence": [
+            "Reuses Adoption tier",
+            "108M+ weekly PyPI downloads demonstrates massive real-world usage",
+            "5,440 downstream Python import references validate production adoption"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        "Unified gateway/proxy for 100+ LLM providers (OpenAI, Anthropic, Azure, etc.)",
+        "Not a wrapper but a multi-provider abstraction layer with unique value",
+        "Enterprise features: load balancing, fallbacks, cost tracking, authentication",
+        "Clear functional niche distinct from individual provider SDKs and agent frameworks",
+        "High adoption validates unique value proposition"
+      ]
+    },
+    "trajectory": {
+      "modifier": "0",
+      "evidence": [
+        "30d commits (2,189) at 92% of 90d average (2,369) - slight deceleration but still very high",
+        "Release frequency remains exceptional at ~9 releases/week",
+        "Last release 3 days ago shows continued active development",
+        "Stable high-velocity maintenance pattern, not accelerating but not declining"
+      ]
+    }
+  },
+  "low_substance_signals": [],
+  "ai_collab_health": 0,
+  "red_flags": [],
+  "data_sources_used": [
+    "GitHub API",
+    "PyPI stats",
+    "Docker Hub",
+    "GitHub code search"
+  ],
+  "data_sources_unavailable": [],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 5,
+  "_tool_calls": 9,
+  "_usage": {
+    "turns": 5,
+    "prompt_tokens": 25133,
+    "cached_tokens": 16145,
+    "completion_tokens": 3096,
+    "total_tokens": 28229,
+    "estimated_cost_usd": 0.0782
+  },
+  "_critique": {
+    "severity": "minor",
+    "issues": [
+      "Maintainer composition tier marked 'OK' but top1 contributor at 57.3% is well below the 80% critical threshold and top3 at 74.2% falls within the 'OK' range (30%-70% is Strong, but 70%+ is Weak per rubric). The evidence correctly notes '74.2% shows concentration' but the tier assignment appears inconsistent with rubric §4.4 Sub-dim A which would suggest 'Weak' for top3 > 70%.",
+      "Trajectory modifier set to '0' (stable) but evidence states '30d commits (2,189) at 92% of 90d average' which represents a 8% decline. Per rubric §4.6, this falls short of the '+' threshold but the 92% ratio is not severe enough to trigger '-' (which requires ≤33%). The '0' rating is defensible but borderline; the evidence string could be clearer about why 92% is considered 'stable' rather than mild deceleration.",
+      "Adoption tier calculation references 'Weighted adoption score ~341,006' but the rubric threshold for Strong is >200 (downloads per star per week). The calculation methodology is not shown in evidence. With 108M PyPI downloads/week and 46,384 stars, the ratio is ~2,337 downloads/star/week, which far exceeds 200 and justifies Strong, but the '341,006' figure appears to be a different metric (possibly absolute weighted downloads rather than normalized ratio) and lacks transparency."
+    ]
+  },
+  "_trace_path": "agent-runs/traces/BerriAI-litellm.json",
+  "_eval_args": {
+    "pypi": "litellm"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "project": "vercel/ai",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Healthy",
+  "headline": "Vercel 官方 AI SDK，生产级采用密度极高（512.9 dl/★/wk），工程化完整，社区活跃但维护集中度偏高",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "commit_velocity",
+          "ref": "30d/90d/365d commits",
+          "snippet": "334 / 977 / 3548 commits，节奏稳定且高频（30d 日均 11+ commits）"
+        },
+        {
+          "type": "release_cadence",
+          "ref": "releases",
+          "snippet": "17859 个 releases，最近 release @ai-sdk/vue@3.0.177 @ 2026-05-08（2 天前），monorepo 高频发版"
+        },
+        {
+          "type": "pr_merge_speed",
+          "ref": "PR merge 中位",
+          "snippet": "PR merge 中位 0.7h（42 分钟），极快响应"
+        },
+        {
+          "type": "concern",
+          "ref": "issue_response",
+          "snippet": "Issue 首次人类响应中位 99.6h（4.2 天），近 50 issue 中 30 个无人类响应（60%），bot 主导 issue triage"
+        }
+      ]
+    },
+    "code_substance": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "ci_workflows",
+          "ref": ".github/workflows",
+          "snippet": "14 个 CI workflows，工程化完整"
+        },
+        {
+          "type": "monorepo_structure",
+          "ref": "顶层结构",
+          "snippet": "monorepo 结构（.changeset、多包管理），204.9 MB 仓库规模，TypeScript 主语言"
+        },
+        {
+          "type": "ai_collab_config",
+          "ref": "顶层文件",
+          "snippet": "AGENTS.md + CLAUDE.md + .claude/ + .cursor/ 目录，系统化 AI 协作配置"
+        },
+        {
+          "type": "concern",
+          "ref": "tests/",
+          "snippet": "顶层无 tests/ 目录（可能在子包内，需进一步确认）"
+        },
+        {
+          "type": "initial_commit",
+          "ref": "2023-05-23",
+          "snippet": "初始 commit 6395 行 / 20 文件，规模合理（非一次性 dump）"
+        }
+      ]
+    },
+    "adoption": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "npm_downloads",
+          "ref": "npm weekly",
+          "snippet": "npm (ai) 周下载 12,372,263 次，加权 downloads/star/week = 512.9（远超 Strong 阈值 200）"
+        },
+        {
+          "type": "downstream_usage",
+          "ref": "GitHub Code Search",
+          "snippet": "package.json 中提及 'ai' 的文件 461,544 个（真实依赖信号强）"
+        },
+        {
+          "type": "production_signals",
+          "ref": "issue 关键词",
+          "snippet": "近 50 issue 中 12 个（24%）含 production/deploy/integrate 关键词，真实生产使用明确"
+        }
+      ]
+    },
+    "community": {
+      "tier": "OK",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Weak",
+          "evidence": [
+            {
+              "type": "top_contributor_concentration",
+              "ref": "Top 3 / Top 10 占比",
+              "snippet": "Top 3 占比 59.0%（lgrammel 1964 + nicoalbanese 352 + gr2m 318），Top 10 占比 86.4%，集中度偏高"
+            },
+            {
+              "type": "organization_affiliation",
+              "ref": "contributor 邮箱/命名",
+              "snippet": "Top 5 中 lgrammel、nicoalbanese、shaper、dancer 疑似 Vercel 内部团队（需进一步确认 org membership），核心维护者组织来源单一"
+            },
+            {
+              "type": "external_contributors",
+              "ref": "Top 10",
+              "snippet": "gr2m（GitHub 员工）是 Top 3 中唯一明确外部贡献者，外部参与度有限"
+            }
+          ]
+        },
+        "adoption_density": {
+          "tier": "Strong",
+          "evidence": [
+            {
+              "type": "reference",
+              "ref": "§4.3 Adoption",
+              "snippet": "直接复用 Adoption 维度档位（Strong）"
+            }
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "ecosystem_position",
+          "ref": "Vercel 官方",
+          "snippet": "Vercel 官方 AI SDK，与 Next.js 生态深度集成，定位明确（前端 AI 应用开发框架）"
+        },
+        {
+          "type": "unique_value",
+          "ref": "npm 下载量",
+          "snippet": "周下载 1200 万+，在 JS/TS AI SDK 中处于绝对领先地位，事实标准地位"
+        },
+        {
+          "type": "competitive_landscape",
+          "ref": "竞品对比",
+          "snippet": "与 langchain-js 等竞品相比，专注前端场景（streaming UI、React hooks），差异化清晰"
+        }
+      ]
+    },
+    "trajectory": {
+      "modifier": "0",
+      "evidence": [
+        {
+          "type": "commit_ratio",
+          "ref": "30d/90d/365d",
+          "snippet": "30d/90d = 34.2%，90d/365d = 27.5%，节奏稳定无明显加速或减速"
+        },
+        {
+          "type": "release_frequency",
+          "ref": "releases",
+          "snippet": "17859 个 releases（monorepo 多包），最近 release 2 天前，发版频率持续高位"
+        }
+      ]
+    }
+  },
+  "low_substance_signals": [],
+  "ai_collab_health": "+1",
+  "red_flags": [],
+  "data_sources_used": [
+    "GitHub API (commits, issues, PRs, contributors)",
+    "npm registry (weekly downloads for 'ai' package)",
+    "GitHub Code Search (package.json mentions, README mentions)"
+  ],
+  "data_sources_unavailable": [
+    "GitHub Clone count (仅管理员可见)",
+    "GitHub Releases asset downloads (无 release 资产)",
+    "子包级别 tests/ 目录确认（需深入 monorepo 子目录）"
+  ],
+  "_raw_response": "```json\n{\n  \"project\": \"vercel/ai\",\n  \"snapshot_date\": \"2026-05-10\",\n  \"verdict\": \"Healthy\",\n  \"headline\": \"Vercel 官方 AI SDK，生产级采用密度极高（512.9 dl/★/wk），工程化完整，社区活跃但维护集中度偏高\",\n  \"dimensions\": {\n    \"maintenance\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_velocity\",\n          \"ref\": \"30d/90d/365d commits\",\n          \"snippet\": \"334 / 977 / 3548 commits，节奏稳定且高频（30d 日均 11+ commits）\"\n        },\n        {\n          \"type\": \"release_cadence\",\n          \"ref\": \"releases\",\n          \"snippet\": \"17859 个 releases，最近 release @ai-sdk/vue@3.0.177 @ 2026-05-08（2 天前），monorepo 高频发版\"\n        },\n        {\n          \"type\": \"pr_merge_speed\",\n          \"ref\": \"PR merge 中位\",\n          \"snippet\": \"PR merge 中位 0.7h（42 分钟），极快响应\"\n        },\n        {\n          \"type\": \"concern\",\n          \"ref\": \"issue_response\",\n          \"snippet\": \"Issue 首次人类响应中位 99.6h（4.2 天），近 50 issue 中 30 个无人类响应（60%），bot 主导 issue triage\"\n        }\n      ]\n    },\n    \"code_substance\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"ci_workflows\",\n          \"ref\": \".github/workflows\",\n          \"snippet\": \"14 个 CI workflows，工程化完整\"\n        },\n        {\n          \"type\": \"monorepo_structure\",\n          \"ref\": \"顶层结构\",\n          \"snippet\": \"monorepo 结构（.changeset、多包管理），204.9 MB 仓库规模，TypeScript 主语言\"\n        },\n        {\n          \"type\": \"ai_collab_config\",\n          \"ref\": \"顶层文件\",\n          \"snippet\": \"AGENTS.md + CLAUDE.md + .claude/ + .cursor/ 目录，系统化 AI 协作配置\"\n        },\n        {\n          \"type\": \"concern\",\n          \"ref\": \"tests/\",\n          \"snippet\": \"顶层无 tests/ 目录（可能在子包内，需进一步确认）\"\n        },\n        {\n          \"type\": \"initial_commit\",\n          \"ref\": \"2023-05-23\",\n          \"snippet\": \"初始 commit 6395 行 / 20 文件，规模合理（非一次性 dump）\"\n        }\n      ]\n    },\n    \"adoption\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"npm_downloads\",\n          \"ref\": \"npm weekly\",\n          \"snippet\": \"npm (ai) 周下载 12,372,263 次，加权 downloads/star/week = 512.9（远超 Strong 阈值 200）\"\n        },\n        {\n          \"type\": \"downstream_usage\",\n          \"ref\": \"GitHub Code Search\",\n          \"snippet\": \"package.json 中提及 'ai' 的文件 461,544 个（真实依赖信号强）\"\n        },\n        {\n          \"type\": \"production_signals\",\n          \"ref\": \"issue 关键词\",\n          \"snippet\": \"近 50 issue 中 12 个（24%）含 production/deploy/integrate 关键词，真实生产使用明确\"\n        }\n      ]\n    },\n    \"community\": {\n      \"tier\": \"OK\",\n      \"sub\": {\n        \"maintainer_composition\": {\n          \"tier\": \"Weak\",\n          \"evidence\": [\n            {\n              \"type\": \"top_contributor_concentration\",\n              \"ref\": \"Top 3 / Top 10 占比\",\n              \"snippet\": \"Top 3 占比 59.0%（lgrammel 1964 + nicoalbanese 352 + gr2m 318），Top 10 占比 86.4%，集中度偏高\"\n            },\n            {\n              \"type\": \"organization_affiliation\",\n              \"ref\": \"contributor 邮箱/命名\",\n              \"snippet\": \"Top 5 中 lgrammel、nicoalbanese、shaper、dancer 疑似 Vercel 内部团队（需进一步确认 org membership），核心维护者组织来源单一\"\n            },\n            {\n              \"type\": \"external_contributors\",\n              \"ref\": \"Top 10\",\n              \"snippet\": \"gr2m（GitHub 员工）是 Top 3 中唯一明确外部贡献者，外部参与度有限\"\n            }\n          ]\n        },\n        \"adoption_density\": {\n          \"tier\": \"Strong\",\n          \"evidence\": [\n            {\n              \"type\": \"reference\",\n              \"ref\": \"§4.3 Adoption\",\n              \"snippet\": \"直接复用 Adoption 维度档位（Strong）\"\n            }\n          ]\n        }\n      }\n    },\n    \"differentiation\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"ecosystem_position\",\n          \"ref\": \"Vercel 官方\",\n          \"snippet\": \"Vercel 官方 AI SDK，与 Next.js 生态深度集成，定位明确（前端 AI 应用开发框架）\"\n        },\n        {\n          \"type\": \"unique_value\",\n          \"ref\": \"npm 下载量\",\n          \"snippet\": \"周下载 1200 万+，在 JS/TS AI SDK 中处于绝对领先地位，事实标准地位\"\n        },\n        {\n          \"type\": \"competitive_landscape\",\n          \"ref\": \"竞品对比\",\n          \"snippet\": \"与 langchain-js 等竞品相比，专注前端场景（streaming UI、React hooks），差异化清晰\"\n        }\n      ]\n    },\n    \"trajectory\": {\n      \"modifier\": \"0\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_ratio\",\n          \"ref\": \"30d/90d/365d\",\n          \"snippet\": \"30d/90d = 34.2%，90d/365d = 27.5%，节奏稳定无明显加速或减速\"\n        },\n        {\n          \"type\": \"release_frequency\",\n          \"ref\": \"releases\",\n          \"snippet\": \"17859 个 releases（monorepo 多包），最近 release 2 天前，发版频率持续高位\"\n        }\n      ]\n    }\n  },\n  \"low_substance_signals\": [],\n  \"ai_collab_health\": \"+1\",\n  \"red_flags\": [],\n  \"data_sources_used\": [\n    \"GitHub API (commits, issues, PRs, contributors)\",\n    \"npm registry (weekly downloads for 'ai' package)\",\n    \"GitHub Code Search (package.json mentions, README mentions)\"\n  ],\n  \"data_sources_unavailable\": [\n    \"GitHub Clone count (仅管理员可见)\",\n    \"GitHub Releases asset downloads (无 release 资产)\",\n    \"子包级别 tests/ 目录确认（需深入 monorepo 子目录）\"\n  ]\n}\n```",
+  "_model": "anthropic/claude-sonnet-4.5"
+}

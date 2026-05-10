@@ -1,0 +1,191 @@
+{
+  "project": "Significant-Gravitas/AutoGPT",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Risky",
+  "headline": "曾经的明星项目，184k stars 但实质采用极低，社区响应崩溃，工程质量信号全面告警",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Weak",
+      "evidence": [
+        {
+          "type": "issue_response",
+          "ref": "近50个issue中37个无人类响应",
+          "snippet": "74% issue 无人类响应，仅 bot 自动化处理，实际维护者参与度极低"
+        },
+        {
+          "type": "commit_activity",
+          "ref": "30d/90d/365d commits",
+          "snippet": "184/671/1835 commits，节奏稳定但 issue 响应中位 29.7h 偏慢"
+        },
+        {
+          "type": "release_cadence",
+          "ref": "最近 release",
+          "snippet": "103 个 releases，最近 2026-05-07，发版频繁但与 issue 响应脱节"
+        },
+        {
+          "type": "pr_merge",
+          "ref": "PR merge 中位 2.5h",
+          "snippet": "PR 合并快速（2.5h 中位），但可能缺乏充分 review"
+        }
+      ]
+    },
+    "code_substance": {
+      "tier": "Weak",
+      "evidence": [
+        {
+          "type": "test_coverage",
+          "ref": "顶层无 tests/ 目录",
+          "snippet": "顶层无 tests/ 目录，子目录未确认，触发低实质信号"
+        },
+        {
+          "type": "ci_workflows",
+          "ref": "30 个 CI workflows",
+          "snippet": "30 个 workflows 数量充足，但需验证是否包含实质性测试"
+        },
+        {
+          "type": "initial_commit",
+          "ref": "2023-03-16, 10行/1文件",
+          "snippet": "初始 commit 'Initial prompt.' 典型 demo 起步，但后续演进为 555MB 大型仓库"
+        },
+        {
+          "type": "ai_collab",
+          "ref": ".agents, .claude, AGENTS.md",
+          "snippet": "有完整 AI 协作配置，说明系统化使用 AI 工具"
+        },
+        {
+          "type": "repo_size",
+          "ref": "555.3 MB",
+          "snippet": "大型仓库，但需结合测试覆盖率评估实质"
+        }
+      ]
+    },
+    "adoption": {
+      "tier": "Critical",
+      "evidence": [
+        {
+          "type": "downloads",
+          "ref": "Docker Hub 183,385 累计 pulls",
+          "snippet": "仅 Docker Hub 累计数据，无法归一化到 weekly，无 PyPI/npm 等包管理器数据"
+        },
+        {
+          "type": "adoption_density",
+          "ref": "无可衡量 downloads/star/week",
+          "snippet": "184k stars 但无可衡量的周下载量，采用密度无法计算"
+        },
+        {
+          "type": "code_search",
+          "ref": "README mentions 4,960",
+          "snippet": "下游引用 4,960 个文件，相对 184k stars 极低（约 2.7%），远低于同代项目（langchain 10万+）"
+        },
+        {
+          "type": "limitation",
+          "ref": "数据源缺失",
+          "snippet": "无 PyPI/npm 等主流包管理器数据，GitHub Releases 无资产，Clone count 不可获取"
+        }
+      ]
+    },
+    "community": {
+      "tier": "Weak",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "OK",
+          "evidence": [
+            {
+              "type": "contributor_distribution",
+              "ref": "Top3 36.0%, Top10 72.3%",
+              "snippet": "Top3 占比 36% 健康，但 Top10 占比 72.3% 偏高，核心团队集中"
+            },
+            {
+              "type": "bot_filtering",
+              "ref": "剔除 Auto-GPT-Bot(1076), dependabot[bot](179)",
+              "snippet": "Bot 贡献占比高，剔除后 human contributors 分布尚可"
+            },
+            {
+              "type": "organization",
+              "ref": "Top5: Pwuts, majdyz, Swiftyos, Torantulino, waynehamadi",
+              "snippet": "核心贡献者疑似同属 Significant-Gravitas 组织，缺乏外部多样性"
+            }
+          ]
+        },
+        "adoption_density": {
+          "tier": "Critical",
+          "evidence": [
+            {
+              "type": "reference",
+              "ref": "复用 Adoption 维度结果",
+              "snippet": "无可衡量下载数据，采用密度 Critical"
+            }
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Weak",
+      "evidence": [
+        {
+          "type": "historical_significance",
+          "ref": "2023年早期明星项目",
+          "snippet": "AutoGPT 是 2023 年 autonomous agent 概念的先驱，但后续被 langchain/crewAI 等超越"
+        },
+        {
+          "type": "competitive_landscape",
+          "ref": "同类项目",
+          "snippet": "当前 agent framework 赛道拥挤（langchain, crewAI, MetaGPT 等），AutoGPT 独特价值不清晰"
+        },
+        {
+          "type": "architecture",
+          "ref": "README 11844 字节",
+          "snippet": "README 较长但缺乏清晰的架构文档说明当前差异化定位"
+        }
+      ]
+    },
+    "trajectory": {
+      "modifier": "0",
+      "evidence": [
+        {
+          "type": "commit_ratio",
+          "ref": "30d/90d = 27.4%, 90d/365d = 36.6%",
+          "snippet": "commit 比例稳定，无明显加速或减速"
+        },
+        {
+          "type": "release_frequency",
+          "ref": "103 releases, 最近 2026-05-07",
+          "snippet": "发版频繁且持续，但与实际采用脱节"
+        },
+        {
+          "type": "issue_response_trend",
+          "ref": "37/50 issue 无人类响应",
+          "snippet": "社区响应质量下降，但 commit 节奏未崩溃，综合判断为稳定"
+        }
+      ]
+    }
+  },
+  "low_substance_signals": [
+    "no_top_level_tests",
+    "issue_content_hollow",
+    "downstream_reference_low",
+    "adoption_data_missing",
+    "pr_fast_merge_no_review"
+  ],
+  "ai_collab_health": "-1",
+  "red_flags": [
+    "74% issue 无人类响应，社区实际参与度崩溃",
+    "184k stars 但下游引用仅 4,960（2.7%），虚火严重",
+    "无可衡量的包管理器下载数据，采用验证缺失",
+    "PR 中位 2.5h 合并，疑似缺乏充分 review 流程"
+  ],
+  "data_sources_used": [
+    "GitHub API (commits, issues, PRs, contributors)",
+    "GitHub Code Search (README mentions)",
+    "Docker Hub (cumulative pulls)",
+    "Repository structure analysis"
+  ],
+  "data_sources_unavailable": [
+    "GitHub Clone count (仅管理员可见)",
+    "PyPI downloads (项目非 Python 包)",
+    "npm downloads (项目非 JS 包)",
+    "GitHub Releases asset downloads (无 release 资产)"
+  ],
+  "_raw_response": "```json\n{\n  \"project\": \"Significant-Gravitas/AutoGPT\",\n  \"snapshot_date\": \"2026-05-10\",\n  \"verdict\": \"Risky\",\n  \"headline\": \"曾经的明星项目，184k stars 但实质采用极低，社区响应崩溃，工程质量信号全面告警\",\n  \"dimensions\": {\n    \"maintenance\": {\n      \"tier\": \"Weak\",\n      \"evidence\": [\n        {\n          \"type\": \"issue_response\",\n          \"ref\": \"近50个issue中37个无人类响应\",\n          \"snippet\": \"74% issue 无人类响应，仅 bot 自动化处理，实际维护者参与度极低\"\n        },\n        {\n          \"type\": \"commit_activity\",\n          \"ref\": \"30d/90d/365d commits\",\n          \"snippet\": \"184/671/1835 commits，节奏稳定但 issue 响应中位 29.7h 偏慢\"\n        },\n        {\n          \"type\": \"release_cadence\",\n          \"ref\": \"最近 release\",\n          \"snippet\": \"103 个 releases，最近 2026-05-07，发版频繁但与 issue 响应脱节\"\n        },\n        {\n          \"type\": \"pr_merge\",\n          \"ref\": \"PR merge 中位 2.5h\",\n          \"snippet\": \"PR 合并快速（2.5h 中位），但可能缺乏充分 review\"\n        }\n      ]\n    },\n    \"code_substance\": {\n      \"tier\": \"Weak\",\n      \"evidence\": [\n        {\n          \"type\": \"test_coverage\",\n          \"ref\": \"顶层无 tests/ 目录\",\n          \"snippet\": \"顶层无 tests/ 目录，子目录未确认，触发低实质信号\"\n        },\n        {\n          \"type\": \"ci_workflows\",\n          \"ref\": \"30 个 CI workflows\",\n          \"snippet\": \"30 个 workflows 数量充足，但需验证是否包含实质性测试\"\n        },\n        {\n          \"type\": \"initial_commit\",\n          \"ref\": \"2023-03-16, 10行/1文件\",\n          \"snippet\": \"初始 commit 'Initial prompt.' 典型 demo 起步，但后续演进为 555MB 大型仓库\"\n        },\n        {\n          \"type\": \"ai_collab\",\n          \"ref\": \".agents, .claude, AGENTS.md\",\n          \"snippet\": \"有完整 AI 协作配置，说明系统化使用 AI 工具\"\n        },\n        {\n          \"type\": \"repo_size\",\n          \"ref\": \"555.3 MB\",\n          \"snippet\": \"大型仓库，但需结合测试覆盖率评估实质\"\n        }\n      ]\n    },\n    \"adoption\": {\n      \"tier\": \"Critical\",\n      \"evidence\": [\n        {\n          \"type\": \"downloads\",\n          \"ref\": \"Docker Hub 183,385 累计 pulls\",\n          \"snippet\": \"仅 Docker Hub 累计数据，无法归一化到 weekly，无 PyPI/npm 等包管理器数据\"\n        },\n        {\n          \"type\": \"adoption_density\",\n          \"ref\": \"无可衡量 downloads/star/week\",\n          \"snippet\": \"184k stars 但无可衡量的周下载量，采用密度无法计算\"\n        },\n        {\n          \"type\": \"code_search\",\n          \"ref\": \"README mentions 4,960\",\n          \"snippet\": \"下游引用 4,960 个文件，相对 184k stars 极低（约 2.7%），远低于同代项目（langchain 10万+）\"\n        },\n        {\n          \"type\": \"limitation\",\n          \"ref\": \"数据源缺失\",\n          \"snippet\": \"无 PyPI/npm 等主流包管理器数据，GitHub Releases 无资产，Clone count 不可获取\"\n        }\n      ]\n    },\n    \"community\": {\n      \"tier\": \"Weak\",\n      \"sub\": {\n        \"maintainer_composition\": {\n          \"tier\": \"OK\",\n          \"evidence\": [\n            {\n              \"type\": \"contributor_distribution\",\n              \"ref\": \"Top3 36.0%, Top10 72.3%\",\n              \"snippet\": \"Top3 占比 36% 健康，但 Top10 占比 72.3% 偏高，核心团队集中\"\n            },\n            {\n              \"type\": \"bot_filtering\",\n              \"ref\": \"剔除 Auto-GPT-Bot(1076), dependabot[bot](179)\",\n              \"snippet\": \"Bot 贡献占比高，剔除后 human contributors 分布尚可\"\n            },\n            {\n              \"type\": \"organization\",\n              \"ref\": \"Top5: Pwuts, majdyz, Swiftyos, Torantulino, waynehamadi\",\n              \"snippet\": \"核心贡献者疑似同属 Significant-Gravitas 组织，缺乏外部多样性\"\n            }\n          ]\n        },\n        \"adoption_density\": {\n          \"tier\": \"Critical\",\n          \"evidence\": [\n            {\n              \"type\": \"reference\",\n              \"ref\": \"复用 Adoption 维度结果\",\n              \"snippet\": \"无可衡量下载数据，采用密度 Critical\"\n            }\n          ]\n        }\n      }\n    },\n    \"differentiation\": {\n      \"tier\": \"Weak\",\n      \"evidence\": [\n        {\n          \"type\": \"historical_significance\",\n          \"ref\": \"2023年早期明星项目\",\n          \"snippet\": \"AutoGPT 是 2023 年 autonomous agent 概念的先驱，但后续被 langchain/crewAI 等超越\"\n        },\n        {\n          \"type\": \"competitive_landscape\",\n          \"ref\": \"同类项目\",\n          \"snippet\": \"当前 agent framework 赛道拥挤（langchain, crewAI, MetaGPT 等），AutoGPT 独特价值不清晰\"\n        },\n        {\n          \"type\": \"architecture\",\n          \"ref\": \"README 11844 字节\",\n          \"snippet\": \"README 较长但缺乏清晰的架构文档说明当前差异化定位\"\n        }\n      ]\n    },\n    \"trajectory\": {\n      \"modifier\": \"0\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_ratio\",\n          \"ref\": \"30d/90d = 27.4%, 90d/365d = 36.6%\",\n          \"snippet\": \"commit 比例稳定，无明显加速或减速\"\n        },\n        {\n          \"type\": \"release_frequency\",\n          \"ref\": \"103 releases, 最近 2026-05-07\",\n          \"snippet\": \"发版频繁且持续，但与实际采用脱节\"\n        },\n        {\n          \"type\": \"issue_response_trend\",\n          \"ref\": \"37/50 issue 无人类响应\",\n          \"snippet\": \"社区响应质量下降，但 commit 节奏未崩溃，综合判断为稳定\"\n        }\n      ]\n    }\n  },\n  \"low_substance_signals\": [\n    \"no_top_level_tests\",\n    \"issue_content_hollow\",\n    \"downstream_reference_low\",\n    \"adoption_data_missing\",\n    \"pr_fast_merge_no_review\"\n  ],\n  \"ai_collab_health\": \"-1\",\n  \"red_flags\": [\n    \"74% issue 无人类响应，社区实际参与度崩溃\",\n    \"184k stars 但下游引用仅 4,960（2.7%），虚火严重\",\n    \"无可衡量的包管理器下载数据，采用验证缺失\",\n    \"PR 中位 2.5h 合并，疑似缺乏充分 review 流程\"\n  ],\n  \"data_sources_used\": [\n    \"GitHub API (commits, issues, PRs, contributors)\",\n    \"GitHub Code Search (README mentions)\",\n    \"Docker Hub (cumulative pulls)\",\n    \"Repository structure analysis\"\n  ],\n  \"data_sources_unavailable\": [\n    \"GitHub Clone count (仅管理员可见)\",\n    \"PyPI downloads (项目非 Python 包)\",\n    \"npm downloads (项目非 JS 包)\",\n    \"GitHub Releases asset downloads (无 release 资产)\"\n  ]\n}\n```",
+  "_model": "anthropic/claude-sonnet-4.5"
+}

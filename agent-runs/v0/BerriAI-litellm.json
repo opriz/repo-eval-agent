@@ -1,0 +1,183 @@
+{
+  "project": "BerriAI/litellm",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Healthy",
+  "headline": "生产级 LLM 统一接口层，下载量与工程化指标均达顶级水准，唯维护者集中度略高",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "commit_velocity",
+          "ref": "commits_30d_90d_365d",
+          "snippet": "30d=2189, 90d=7107, 365d=17224，节奏极其稳定（30d占90d约31%，90d占365d约41%），无减速迹象"
+        },
+        {
+          "type": "release_cadence",
+          "ref": "releases_total_recent",
+          "snippet": "总计1321个release，最近release v1.83.14-stable.patch.3距今仅3天（2026-05-07），高频迭代"
+        },
+        {
+          "type": "pr_merge_speed",
+          "ref": "pr_merge_median",
+          "snippet": "PR merge中位1.2h，远低于24h阈值，响应极快"
+        },
+        {
+          "type": "issue_response",
+          "ref": "issue_first_human_response_median",
+          "snippet": "Issue首次人类响应中位3.1h，远低于48h OK阈值"
+        },
+        {
+          "type": "concern_bot_dominance",
+          "ref": "issue_no_human_response_count",
+          "snippet": "⚠️ 近50个issue中32个无人类响应（64%），接近Weak阈值（60%），但中位响应时间极短说明有人类在快速分流"
+        }
+      ]
+    },
+    "code_substance": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "test_coverage",
+          "ref": "top_level_tests",
+          "snippet": "✅ 顶层tests/目录存在"
+        },
+        {
+          "type": "ci_maturity",
+          "ref": "ci_workflows_count",
+          "snippet": "51个CI workflows，远超Strong阈值（10+），工程化完备"
+        },
+        {
+          "type": "architecture_docs",
+          "ref": "top_level_structure",
+          "snippet": "AGENTS.md + ARCHITECTURE.md + CLAUDE.md 齐全，系统化AI协作配置"
+        },
+        {
+          "type": "repo_size",
+          "ref": "repo_size_mb",
+          "snippet": "1045.1 MB，大型成熟项目规模"
+        },
+        {
+          "type": "initial_commit_health",
+          "ref": "initial_commit",
+          "snippet": "初始commit仅22行/2文件，正常项目起点（非一次性dump）"
+        }
+      ]
+    },
+    "adoption": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "pypi_downloads",
+          "ref": "pypi_weekly_downloads",
+          "snippet": "PyPI周下载量108,437,922次，downloads/star/week=2339.0，远超Strong阈值（200）"
+        },
+        {
+          "type": "code_usage",
+          "ref": "github_code_search_from_litellm",
+          "snippet": "GitHub代码搜索'from litellm'命中5,440个文件，真实使用广泛"
+        },
+        {
+          "type": "ecosystem_mentions",
+          "ref": "github_readme_mentions",
+          "snippet": "README中提及'litellm'的项目11,456个，生态嵌入深"
+        },
+        {
+          "type": "star_quality",
+          "ref": "watchers_stars_ratio",
+          "snippet": "Watchers/Stars=0.42%，略低但在合理范围（关注度真实）"
+        }
+      ]
+    },
+    "community": {
+      "tier": "OK",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Weak",
+          "evidence": [
+            {
+              "type": "top3_concentration",
+              "ref": "top3_contributor_pct",
+              "snippet": "Top3占比74.2%，超过70% Weak阈值"
+            },
+            {
+              "type": "org_affiliation",
+              "ref": "top5_human_contributors",
+              "snippet": "Top5中ishaan-jaff(15232)、yuneng-jiang(2261)、yuneng-berri(822)均为BerriAI成员（从命名模式'yuneng-berri'可判断），公司主导明显"
+            },
+            {
+              "type": "external_contributors",
+              "ref": "top10_contributor_pct",
+              "snippet": "Top10占比86.4%，外部贡献者占比仅13.6%，多样性不足"
+            }
+          ]
+        },
+        "adoption_density": {
+          "tier": "Strong",
+          "evidence": [
+            {
+              "type": "weighted_dl_per_star",
+              "ref": "adoption_weighted_score",
+              "snippet": "加权downloads/star/week=2339.0，远超Strong阈值（200），采用密度极高"
+            }
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "unique_value",
+          "ref": "architecture_positioning",
+          "snippet": "统一100+ LLM提供商的接口层（OpenAI/Anthropic/Bedrock等），解决真实的多模型切换痛点"
+        },
+        {
+          "type": "production_readiness",
+          "ref": "feature_completeness",
+          "snippet": "ARCHITECTURE.md显示包含负载均衡、fallback、成本追踪等生产级特性，非简单封装"
+        },
+        {
+          "type": "competitive_moat",
+          "ref": "ecosystem_lock_in",
+          "snippet": "11,456个README提及 + 5,440个代码引用，已形成事实标准地位"
+        }
+      ]
+    },
+    "trajectory": {
+      "modifier": "+",
+      "evidence": [
+        {
+          "type": "commit_acceleration",
+          "ref": "commits_ratio",
+          "snippet": "30d/90d=30.8%，90d/365d=41.3%，节奏稳定略有加速"
+        },
+        {
+          "type": "release_frequency",
+          "ref": "releases_recent",
+          "snippet": "1321个release，平均每天>1个release（项目存续约1000天），持续高频迭代"
+        },
+        {
+          "type": "adoption_growth",
+          "ref": "pypi_downloads_trend",
+          "snippet": "周下载量1.08亿次，在同类项目中持续领先（langchain约2.5亿，但litellm更聚焦）"
+        }
+      ]
+    }
+  },
+  "low_substance_signals": [],
+  "ai_collab_health": "+1",
+  "red_flags": [],
+  "data_sources_used": [
+    "GitHub API (commits, releases, issues, PRs, contributors)",
+    "PyPI weekly downloads (litellm)",
+    "GitHub Code Search (from litellm, README mentions)"
+  ],
+  "data_sources_unavailable": [
+    "Docker Hub (berriai/litellm镜像不存在)",
+    "GitHub Releases assets (无binary发布)",
+    "GitHub Clone count (API限制)"
+  ],
+  "_raw_response": "```json\n{\n  \"project\": \"BerriAI/litellm\",\n  \"snapshot_date\": \"2026-05-10\",\n  \"verdict\": \"Healthy\",\n  \"headline\": \"生产级 LLM 统一接口层，下载量与工程化指标均达顶级水准，唯维护者集中度略高\",\n  \"dimensions\": {\n    \"maintenance\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_velocity\",\n          \"ref\": \"commits_30d_90d_365d\",\n          \"snippet\": \"30d=2189, 90d=7107, 365d=17224，节奏极其稳定（30d占90d约31%，90d占365d约41%），无减速迹象\"\n        },\n        {\n          \"type\": \"release_cadence\",\n          \"ref\": \"releases_total_recent\",\n          \"snippet\": \"总计1321个release，最近release v1.83.14-stable.patch.3距今仅3天（2026-05-07），高频迭代\"\n        },\n        {\n          \"type\": \"pr_merge_speed\",\n          \"ref\": \"pr_merge_median\",\n          \"snippet\": \"PR merge中位1.2h，远低于24h阈值，响应极快\"\n        },\n        {\n          \"type\": \"issue_response\",\n          \"ref\": \"issue_first_human_response_median\",\n          \"snippet\": \"Issue首次人类响应中位3.1h，远低于48h OK阈值\"\n        },\n        {\n          \"type\": \"concern_bot_dominance\",\n          \"ref\": \"issue_no_human_response_count\",\n          \"snippet\": \"⚠️ 近50个issue中32个无人类响应（64%），接近Weak阈值（60%），但中位响应时间极短说明有人类在快速分流\"\n        }\n      ]\n    },\n    \"code_substance\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"test_coverage\",\n          \"ref\": \"top_level_tests\",\n          \"snippet\": \"✅ 顶层tests/目录存在\"\n        },\n        {\n          \"type\": \"ci_maturity\",\n          \"ref\": \"ci_workflows_count\",\n          \"snippet\": \"51个CI workflows，远超Strong阈值（10+），工程化完备\"\n        },\n        {\n          \"type\": \"architecture_docs\",\n          \"ref\": \"top_level_structure\",\n          \"snippet\": \"AGENTS.md + ARCHITECTURE.md + CLAUDE.md 齐全，系统化AI协作配置\"\n        },\n        {\n          \"type\": \"repo_size\",\n          \"ref\": \"repo_size_mb\",\n          \"snippet\": \"1045.1 MB，大型成熟项目规模\"\n        },\n        {\n          \"type\": \"initial_commit_health\",\n          \"ref\": \"initial_commit\",\n          \"snippet\": \"初始commit仅22行/2文件，正常项目起点（非一次性dump）\"\n        }\n      ]\n    },\n    \"adoption\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"pypi_downloads\",\n          \"ref\": \"pypi_weekly_downloads\",\n          \"snippet\": \"PyPI周下载量108,437,922次，downloads/star/week=2339.0，远超Strong阈值（200）\"\n        },\n        {\n          \"type\": \"code_usage\",\n          \"ref\": \"github_code_search_from_litellm\",\n          \"snippet\": \"GitHub代码搜索'from litellm'命中5,440个文件，真实使用广泛\"\n        },\n        {\n          \"type\": \"ecosystem_mentions\",\n          \"ref\": \"github_readme_mentions\",\n          \"snippet\": \"README中提及'litellm'的项目11,456个，生态嵌入深\"\n        },\n        {\n          \"type\": \"star_quality\",\n          \"ref\": \"watchers_stars_ratio\",\n          \"snippet\": \"Watchers/Stars=0.42%，略低但在合理范围（关注度真实）\"\n        }\n      ]\n    },\n    \"community\": {\n      \"tier\": \"OK\",\n      \"sub\": {\n        \"maintainer_composition\": {\n          \"tier\": \"Weak\",\n          \"evidence\": [\n            {\n              \"type\": \"top3_concentration\",\n              \"ref\": \"top3_contributor_pct\",\n              \"snippet\": \"Top3占比74.2%，超过70% Weak阈值\"\n            },\n            {\n              \"type\": \"org_affiliation\",\n              \"ref\": \"top5_human_contributors\",\n              \"snippet\": \"Top5中ishaan-jaff(15232)、yuneng-jiang(2261)、yuneng-berri(822)均为BerriAI成员（从命名模式'yuneng-berri'可判断），公司主导明显\"\n            },\n            {\n              \"type\": \"external_contributors\",\n              \"ref\": \"top10_contributor_pct\",\n              \"snippet\": \"Top10占比86.4%，外部贡献者占比仅13.6%，多样性不足\"\n            }\n          ]\n        },\n        \"adoption_density\": {\n          \"tier\": \"Strong\",\n          \"evidence\": [\n            {\n              \"type\": \"weighted_dl_per_star\",\n              \"ref\": \"adoption_weighted_score\",\n              \"snippet\": \"加权downloads/star/week=2339.0，远超Strong阈值（200），采用密度极高\"\n            }\n          ]\n        }\n      }\n    },\n    \"differentiation\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"unique_value\",\n          \"ref\": \"architecture_positioning\",\n          \"snippet\": \"统一100+ LLM提供商的接口层（OpenAI/Anthropic/Bedrock等），解决真实的多模型切换痛点\"\n        },\n        {\n          \"type\": \"production_readiness\",\n          \"ref\": \"feature_completeness\",\n          \"snippet\": \"ARCHITECTURE.md显示包含负载均衡、fallback、成本追踪等生产级特性，非简单封装\"\n        },\n        {\n          \"type\": \"competitive_moat\",\n          \"ref\": \"ecosystem_lock_in\",\n          \"snippet\": \"11,456个README提及 + 5,440个代码引用，已形成事实标准地位\"\n        }\n      ]\n    },\n    \"trajectory\": {\n      \"modifier\": \"+\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_acceleration\",\n          \"ref\": \"commits_ratio\",\n          \"snippet\": \"30d/90d=30.8%，90d/365d=41.3%，节奏稳定略有加速\"\n        },\n        {\n          \"type\": \"release_frequency\",\n          \"ref\": \"releases_recent\",\n          \"snippet\": \"1321个release，平均每天>1个release（项目存续约1000天），持续高频迭代\"\n        },\n        {\n          \"type\": \"adoption_growth\",\n          \"ref\": \"pypi_downloads_trend\",\n          \"snippet\": \"周下载量1.08亿次，在同类项目中持续领先（langchain约2.5亿，但litellm更聚焦）\"\n        }\n      ]\n    }\n  },\n  \"low_substance_signals\": [],\n  \"ai_collab_health\": \"+1\",\n  \"red_flags\": [],\n  \"data_sources_used\": [\n    \"GitHub API (commits, releases, issues, PRs, contributors)\",\n    \"PyPI weekly downloads (litellm)\",\n    \"GitHub Code Search (from litellm, README mentions)\"\n  ],\n  \"data_sources_unavailable\": [\n    \"Docker Hub (berriai/litellm镜像不存在)\",\n    \"GitHub Releases assets (无binary发布)\",\n    \"GitHub Clone count (API限制)\"\n  ]\n}\n```",
+  "_model": "anthropic/claude-sonnet-4.5"
+}

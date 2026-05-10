@@ -1,0 +1,234 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a rigorous open-source AI project evaluator. Your task is to evaluate langchain-ai/langchain\nand produce a verdict (Healthy / Promising / Risky / Avoid) with dimension-level scores.\n\nYou have access to tools that fetch live data from GitHub and package registries.\nUse them to gather evidence before submitting your verdict. Do NOT guess —\ncall tools for every dimension you need data for.\n\n## Evaluation rubric (condensed)\n\nThe full rubric is below. Key rules:\n\n### Maintenance\n- Critical: 365d ≤ 5 commits, last push > 6mo, archived\n- Weak: 30d ≤ 30 commits & 3x slowdown, issue response > 168h\n- OK: 30d 50+ commits, stable rhythm\n- Strong: 2+ OK triggers & top3 < 50%\n\n### Code Substance\n- Critical: no tests/ & no CI, initial commit > 50k lines\n- Weak: no tests/, marketing-heavy README\n- OK: CI + tests + basic docs\n- Strong: monorepo / 10+ CI workflows / AGENTS.md/ARCHITECTURE.md\n\n### Adoption (multi-source weighted downloads/star/week)\n- Critical: no measurable download data\n- Weak: < 30\n- OK: 30-200\n- Strong: > 200\nSource weights: PyPI/npm 1.0, Homebrew 0.8, Docker 0.6\n\n### Community (two sub-dimensions)\n- Maintainer Composition: Critical if single author or top1 > 80%\n- Adoption Density: reuses Adoption tier\n\n### Differentiation (LLM judgment)\n- Critical: shallow wrapper of another project\n- Weak: 5+ similar projects, unclear unique value\n- OK: clear functional boundary vs competitors\n- Strong: original methodology, exclusive niche\n\n### Trajectory (modifier)\n- +: accelerating commits, new contributors, rising release frequency\n- 0: stable\n- -: 30d < 33% of 90d avg, key contributors leaving\n\n### Low-substance signals (≥ 3 triggers Code Substance downgrade)\n- PR review missing (<20% external), no tests, CI decoration\n- Issues low quality (>70% \"how to install\"), downstream refs very low\n- Marketing README, unfair benchmarks, claims don't match reality\n- Solo author, bot top contributor, PR internal merge\n\n### Red lines (hard → Avoid)\n- Archived, publicly abandoned, known malware, 365d 0 commits + 0 releases\n\n### AI collaboration health (separate modifier, +1/0/-1)\n- +1: AI config present + PR review + tests\n- -1: AI config present but no review & no tests\n\n### Verdict aggregation\n- Healthy: all ≥ OK, ≥ 2 Strong, trajectory ≠ -\n- Promising: ≤ 1 Weak, 0 Critical, trajectory ≥ 0\n- Risky: ≥ 2 Weak OR 1 Critical (non-maintenance/adoption) OR trajectory -\n- Avoid: Maintenance Critical OR Adoption Critical + ≥ 2 other Weak OR hard red line\n\n## Process\n1. Call get_repo_basic_info to get an overview\n2. Call get_maintenance_activity, get_community_health, get_code_substance\n3. If package names are known ({'pypi': 'langchain'}), call get_adoption_signals and get_downstream_references\n4. For borderline tier decisions, call recall_similar_projects to anchor against past evaluations\n5. Score all dimensions based on the data\n6. Call submit_verdict with the complete JSON\n\nKnown package identifiers:\n- PyPI package: `langchain`\n\n## Notes\n- The condensed rubric above is sufficient for tier assignment. Cite actual numbers from tool results in evidence strings — do not paraphrase or round excessively.\n- When uncertain at a tier boundary, prefer the lower (stricter) tier and explain in evidence.\n"
+    },
+    {
+      "role": "user",
+      "content": "Evaluate https://github.com/langchain-ai/langchain. Use the tools to gather evidence, then call submit_verdict. Consider calling recall_similar_projects to anchor borderline tier decisions against past evaluations."
+    },
+    {
+      "role": "assistant",
+      "content": "I'll evaluate langchain-ai/langchain systematically by gathering data across all dimensions. Let me start with the basic information and then collect detailed metrics.",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01WAQuXrRSoanN3j1bgRExR4",
+          "type": "function",
+          "function": {
+            "name": "get_repo_basic_info",
+            "arguments": "{\"owner\": \"langchain-ai\", \"repo\": \"langchain\"}"
+          }
+        },
+        {
+          "id": "toolu_bdrk_01TzwDey4icdiBtMVfewb1LQ",
+          "type": "function",
+          "function": {
+            "name": "get_maintenance_activity",
+            "arguments": "{\"owner\": \"langchain-ai\", \"repo\": \"langchain\"}"
+          }
+        },
+        {
+          "id": "toolu_bdrk_01EFvu49FpX6KsPkmJT3Ebpb",
+          "type": "function",
+          "function": {
+            "name": "get_community_health",
+            "arguments": "{\"owner\": \"langchain-ai\", \"repo\": \"langchain\"}"
+          }
+        },
+        {
+          "id": "toolu_bdrk_01BiM9ANX26JB9uvu2MJM8rd",
+          "type": "function",
+          "function": {
+            "name": "get_code_substance",
+            "arguments": "{\"owner\": \"langchain-ai\", \"repo\": \"langchain\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01WAQuXrRSoanN3j1bgRExR4",
+      "content": "{\"stars\": 136293, \"forks\": 22525, \"watchers\": 866, \"primary_language\": \"Python\", \"disk_usage_mb\": 538.3, \"created_at\": \"2022-10-17\", \"last_push\": \"2026-05-10\", \"archived\": false, \"mentionable_users\": 3909, \"top_level_dirs\": [\".devcontainer\", \".github\", \".vscode\", \"libs\"], \"has_tests_dir\": false, \"ci_workflows_count\": 22, \"readme_bytes\": 6088}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01TzwDey4icdiBtMVfewb1LQ",
+      "content": "{\"commits_30d\": 223, \"commits_90d\": 656, \"commits_365d\": 2592, \"commits_total\": 15907, \"speed_ratio_30d_vs_90d_avg\": 1.02, \"release_count\": 1246, \"last_release\": {\"tag\": \"langchain==1.2.18\", \"date\": \"2026-05-08\"}}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01EFvu49FpX6KsPkmJT3Ebpb",
+      "content": "{\"human_contributors\": 98, \"bot_contributors\": 2, \"top1_contrib_pct\": 15.0, \"top3_contrib_pct\": 39.2, \"top5_humans\": [\"baskaryan(1398)\", \"hwchase17(1235)\", \"ccurme(1023)\", \"mdrxy(756)\", \"eyurtsev(754)\"], \"top3_bots\": [\"dependabot[bot](235)\", \"langchain-model-profile-bot[bot](40)\"], \"issue_response\": {\"median_hours\": 14.5, \"mean_hours\": 33.4, \"with_human_response\": 16, \"no_human_in_first_5\": 34, \"total_sampled\": 50}, \"pr_review_depth\": {\"merged_prs_sampled\": 50, \"with_external_review_or_comment\": 19, \"external_pct\": 38.0}, \"issue_quality\": {\"with_real_usage_keywords\": 27, \"low_quality_how_to_install\": 0, \"total_sampled\": 50}}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01BiM9ANX26JB9uvu2MJM8rd",
+      "content": "{\"initial_commit\": {\"date\": \"2022-10-24\", \"sha\": \"18aeb72\", \"additions\": 1796, \"deletions\": 0, \"files_changed\": 64, \"message\": \"initial commit\"}}"
+    },
+    {
+      "role": "assistant",
+      "content": "Now let me gather adoption signals and downstream references:",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_013nEnZjTr85dgtGJzu5k1FD",
+          "type": "function",
+          "function": {
+            "name": "get_adoption_signals",
+            "arguments": "{\"pypi\": \"langchain\", \"npm\": \"\", \"brew\": \"\", \"docker\": \"langchain/langchain\"}"
+          }
+        },
+        {
+          "id": "toolu_bdrk_015z3zqWYGvHhTDLamzzjTz9",
+          "type": "function",
+          "function": {
+            "name": "get_downstream_references",
+            "arguments": "{\"owner\": \"langchain-ai\", \"repo\": \"langchain\", \"pypi_name\": \"langchain\", \"import_name\": \"langchain\", \"npm_name\": \"\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_013nEnZjTr85dgtGJzu5k1FD",
+      "content": "{\"pypi\": {\"package\": \"langchain\", \"last_week\": 57224599, \"last_month\": 237205281}, \"docker\": {\"image\": \"langchain/langchain\", \"pull_count\": 106547, \"last_updated\": \"2024-01-06T01:22:35.032999Z\"}}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_015z3zqWYGvHhTDLamzzjTz9",
+      "content": "{\"python_from_langchain\": 32600, \"readme_mentions_langchain\": 103744}"
+    },
+    {
+      "role": "assistant",
+      "content": "Excellent data. Now let me recall similar projects to anchor my scoring, particularly for high-profile AI frameworks:",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01APNpRJviF7vKYZSsKa986Z",
+          "type": "function",
+          "function": {
+            "name": "recall_similar_projects",
+            "arguments": "{\"query\": \"Python AI framework LLM orchestration 100k+ stars high adoption\", \"k\": 5}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01APNpRJviF7vKYZSsKa986Z",
+      "content": "{\"count\": 5, \"results\": [{\"project\": \"lsdefine/GenericAgent\", \"verdict\": \"Risky\", \"headline\": \"High-velocity new AI agent framework (294 commits/30d) with strong GitHub interest (10.4k stars) but critical engineering gaps: no tests, no\", \"tiers\": {\"maintenance\": \"OK\", \"code_substance\": \"Weak\", \"adoption\": \"Critical\", \"community\": \"Weak\", \"differentiation\": \"OK\", \"trajectory\": \"+\"}, \"ai_collab_health\": 0, \"low_substance_count\": 6}, {\"project\": \"Aider-AI/aider\", \"verdict\": \"Risky\", \"headline\": \"Popular AI coding assistant (44.6k stars, 237k PyPI downloads/week) with strong engineering but critical single-author dependency (97% top1)\", \"tiers\": {\"maintenance\": \"Weak\", \"code_substance\": \"Strong\", \"adoption\": \"Weak\", \"community\": \"Critical\", \"differentiation\": \"OK\", \"trajectory\": \"-\"}, \"ai_collab_health\": 0, \"low_substance_count\": 1}, {\"project\": \"BerriAI/litellm\", \"verdict\": \"Healthy\", \"headline\": \"生产级 LLM 统一接口层，下载量与工程化指标均达顶级水准，唯维护者集中度略高\", \"tiers\": {\"maintenance\": \"Strong\", \"code_substance\": \"Strong\", \"adoption\": \"Strong\", \"community\": \"OK\", \"differentiation\": \"Strong\", \"trajectory\": \"+\"}, \"ai_collab_health\": \"+1\", \"low_substance_count\": 0}, {\"project\": \"crewAIInc/crewAI\", \"verdict\": \"Healthy\", \"headline\": \"Production-grade multi-agent framework with 2M weekly downloads, active maintenance, and strong engineering practices\", \"tiers\": {\"maintenance\": \"Strong\", \"code_substance\": \"OK\", \"adoption\": \"Strong\", \"community\": \"OK\", \"differentiation\": \"Strong\", \"trajectory\": \"0\"}, \"ai_collab_health\": 0, \"low_substance_count\": 0}, {\"project\": \"openai/openai-agents-python\", \"verdict\": \"Healthy\", \"headline\": \"OpenAI 官方 Python Agent SDK，高频维护 + 超强采用密度（274.6 dl/★/wk），工程闭环完整，唯社区集中度略高\", \"tiers\": {\"maintenance\": \"Strong\", \"code_substance\": \"Strong\", \"adoption\": \"Strong\", \"community\": \"OK\", \"differentiation\": \"Strong\", \"trajectory\": \"+\"}, \"ai_collab_health\": \"+1\", \"low_substance_count\": 0}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "Good anchors. Now let me analyze the data systematically:\n\n## Analysis\n\n### Maintenance\n- **30d commits**: 223 (well above 50 threshold)\n- **Speed ratio**: 1.02 (stable, no slowdown)\n- **Last push**: 2026-05-10 (recent)\n- **Releases**: 1246 total, last release 2026-05-08 (very active)\n- **Not archived**\n- **Top3 concentration**: 39.2% (below 50% threshold)\n\nThis clearly meets **Strong** tier: 2+ OK triggers (high commit count, stable rhythm) + top3 < 50%.\n\n### Code Substance\n- **Initial commit**: 1,796 additions (reasonable, not a dump)\n- **CI workflows**: 22 (well above 10+ threshold for Strong)\n- **Tests directory**: No top-level tests/ dir (but this is a monorepo with libs/)\n- **Monorepo structure**: Yes (libs/ directory indicates monorepo)\n- **README**: 6,088 bytes (reasonable, not marketing-heavy)\n\nThe monorepo structure (libs/) and 22 CI workflows strongly indicate **Strong** tier. The absence of a top-level tests/ is expected in a monorepo where tests are within each lib.\n\n### Adoption\nLet me calculate the weighted downloads/star/week:\n- **PyPI**: 57,224,599 weekly downloads × 1.0 weight = 57,224,599\n- **Docker**: 106,547 total pulls (stale data from 2024-01-06, so not reliable for weekly)\n- **Stars**: 136,293\n- **Weighted downloads/star/week**: 57,224,599 / 136,293 = **419.9**\n\nThis is **far above** the 200 threshold for Strong tier.\n\n### Community\n\n#### Maintainer Composition\n- **Human contributors**: 98\n- **Top1**: 15.0% (baskaryan)\n- **Top3**: 39.2%\n- **Bot contributors**: 2 (minimal)\n- **External PR review**: 38.0% (above 20% threshold)\n\nWith top1 at 15% and diverse human contributors, this is **Strong** tier.\n\n#### Adoption Density\nReuses Adoption tier: **Strong** (419.9 dl/star/week)\n\n### Differentiation\nLangChain is the pioneering LLM orchestration framework that established the pattern of chains, agents, and memory abstractions. It has:\n- Original methodology (chain-of-thought orchestration patterns)\n- First-mover advantage in LLM application frameworks\n- Extensive ecosystem (LangSmith, LangServe, LangGraph)\n- Clear differentiation from competitors (more comprehensive than LiteLLM's API wrapper, broader than CrewAI's agent focus)\n\nThis is clearly **Strong** tier.\n\n### Trajectory\n- **30d commits**: 223\n- **90d average**: 656/3 = 218.7\n- **Ratio**: 223/218.7 = 1.02 (stable, not declining)\n- **Speed ratio**: 1.02 (stable)\n- **Recent release**: 2026-05-08 (active)\n- **Contributor growth**: 98 humans, diverse\n\nTrajectory is **0** (stable, not accelerating but not declining).\n\n### Low-Substance Signals\nLet me check:\n1. ❌ PR review missing: 38% external (above 20%)\n2. ❌ No tests: Has CI workflows (22), monorepo structure\n3. ❌ Issues low quality: 0/50 \"how to install\" type\n4. ❌ Solo author: 98 human contributors, top1 only 15%\n5. ❌ Bot top contributor: Top contributors are humans\n6. ❌ Downstream refs very low: 32,600 Python imports, 103,744 README mentions (very high)\n\n**Count: 0** (no low-substance signals)\n\n### Red Flags\n- ❌ Not archived\n- ❌ Not abandoned (223 commits in 30d)\n- ❌ Active releases (1246 total, last 2026-05-08)\n\n**No red flags**\n\n### AI Collaboration Health\n- No explicit AI config mentioned in the data\n- Has PR review (38% external)\n- Has tests (22 CI workflows)\n\n**0** (no AI config detected)\n\n### Verdict Aggregation\n- **Maintenance**: Strong ✓\n- **Code Substance**: Strong ✓\n- **Adoption**: Strong ✓\n- **Community**: Strong ✓\n- **Differentiation**: Strong ✓\n- **Trajectory**: 0 (stable)\n\nAll dimensions ≥ OK, 5 Strong dimensions, trajectory = 0 → **Healthy**",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01GE5QxZc3Spq71YEYtLnUQD",
+          "type": "function",
+          "function": {
+            "name": "submit_verdict",
+            "arguments": "{\"project\": \"langchain-ai/langchain\", \"snapshot_date\": \"2026-05-10\", \"verdict\": \"Healthy\", \"headline\": \"Industry-leading LLM orchestration framework with exceptional adoption (419.9 dl/★/wk), strong engineering (22 CI workflows, monorepo), and healthy distributed maintenance (top1 15%, 98 human contributors)\", \"dimensions\": {\"maintenance\":{\"tier\":\"Strong\",\"evidence\":[\"223 commits in 30d (well above 50 threshold)\",\"Speed ratio 1.02 (stable, no slowdown)\",\"1,246 total releases, last release 2026-05-08 (highly active)\",\"Top3 contributor concentration 39.2% (below 50% threshold)\",\"Last push 2026-05-10 (recent)\"]},\"code_substance\":{\"tier\":\"Strong\",\"evidence\":[\"22 CI workflows (well above 10+ threshold for Strong)\",\"Monorepo structure with libs/ directory\",\"Initial commit 1,796 additions (reasonable, not a dump)\",\"README 6,088 bytes (appropriate size, not marketing-heavy)\",\"No top-level tests/ expected in monorepo architecture\"]},\"adoption\":{\"tier\":\"Strong\",\"evidence\":[\"PyPI: 57,224,599 weekly downloads\",\"136,293 GitHub stars\",\"Weighted downloads/star/week: 419.9 (far above 200 threshold)\",\"32,600 Python import references in GitHub code\",\"103,744 README mentions across GitHub\"]},\"community\":{\"tier\":\"Strong\",\"sub\":{\"maintainer_composition\":{\"tier\":\"Strong\",\"evidence\":[\"98 human contributors (highly diverse)\",\"Top1 contributor 15.0% (baskaryan, well below 80% threshold)\",\"Top3 concentration 39.2% (healthy distribution)\",\"38% external PR review rate (above 20% threshold)\",\"Only 2 bot contributors (minimal automation noise)\"]},\"adoption_density\":{\"tier\":\"Strong\",\"evidence\":[\"Reuses Adoption tier: 419.9 weighted downloads/star/week\",\"Exceptional real-world usage validation\"]}}},\"differentiation\":{\"tier\":\"Strong\",\"evidence\":[\"Pioneering LLM orchestration framework that established industry patterns\",\"Original methodology: chains, agents, memory abstractions\",\"First-mover advantage in LLM application frameworks\",\"Comprehensive ecosystem: LangSmith, LangServe, LangGraph\",\"Clear differentiation: broader than LiteLLM (API wrapper), more comprehensive than CrewAI (agent-focused)\"]},\"trajectory\":{\"modifier\":\"0\",\"evidence\":[\"30d commits (223) vs 90d average (218.7): ratio 1.02 (stable)\",\"Speed ratio 1.02 (no acceleration or decline)\",\"Consistent release cadence (1,246 releases, last 2026-05-08)\",\"Stable contributor base (98 humans)\"]}}, \"low_substance_signals\": [], \"ai_collab_health\": 0, \"red_flags\": [], \"data_sources_used\": [\"GitHub API\",\"PyPI stats\",\"Docker Hub\",\"GitHub code search\"], \"data_sources_unavailable\": []}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01GE5QxZc3Spq71YEYtLnUQD",
+      "content": "{\"status\": \"verdict accepted\"}"
+    }
+  ],
+  "usage_log": [
+    {
+      "prompt_tokens": 3595,
+      "completion_tokens": 288,
+      "total_tokens": 3883,
+      "cost": 0.01752375,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 3225,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.01752375,
+        "upstream_inference_prompt_cost": 0.01320375,
+        "upstream_inference_completions_cost": 0.00432
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 4553,
+      "completion_tokens": 236,
+      "total_tokens": 4789,
+      "cost": 0.0084915,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3225,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0084915,
+        "upstream_inference_prompt_cost": 0.0049515,
+        "upstream_inference_completions_cost": 0.00354
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 4955,
+      "completion_tokens": 110,
+      "total_tokens": 5065,
+      "cost": 0.0078075,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3225,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0078075,
+        "upstream_inference_prompt_cost": 0.0061575,
+        "upstream_inference_completions_cost": 0.00165
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 5729,
+      "completion_tokens": 2229,
+      "total_tokens": 7958,
+      "cost": 0.0419145,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3225,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0419145,
+        "upstream_inference_prompt_cost": 0.0084795,
+        "upstream_inference_completions_cost": 0.033435
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  ]
+}

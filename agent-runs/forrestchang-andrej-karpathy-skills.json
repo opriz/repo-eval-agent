@@ -1,0 +1,137 @@
+{
+  "project": "forrestchang/andrej-karpathy-skills",
+  "snapshot_date": "2026-04-20",
+  "verdict": "Avoid",
+  "headline": "Viral guidelines repo (123k stars in 3 months) with no measurable adoption beyond GitHub metrics; lacks engineering substance and sustainable community signals",
+  "dimensions": {
+    "maintenance": {
+      "tier": "OK",
+      "evidence": [
+        "7 commits in last 30d, 8 in last 90d, 28 total in 365d",
+        "Speed ratio 2.62 (accelerating activity)",
+        "Last push 2026-04-20 (recent)",
+        "No releases (0 total)",
+        "Appropriate activity level for a guidelines repository"
+      ]
+    },
+    "code_substance": {
+      "tier": "Weak",
+      "evidence": [
+        "No tests directory (N/A for guidelines repo)",
+        "0 CI workflows (N/A for guidelines repo)",
+        "Initial commit 101 additions (appropriate size for guidelines)",
+        "README 6,198 bytes (modest documentation)",
+        "Primary language: N/A (configuration/guidelines only)",
+        "Disk usage 0.0 MB (no substantial code)",
+        "Contains .claude-plugin and .cursor config directories"
+      ]
+    },
+    "adoption": {
+      "tier": "Critical",
+      "evidence": [
+        "No PyPI, npm, Homebrew, or Docker packages (N/A for this project type)",
+        "450 README mentions on GitHub (moderate downstream references)",
+        "123,025 stars but only 3 months old (viral growth pattern)",
+        "No measurable download/install data from any package registry",
+        "Cannot calculate adoption density without package metrics"
+      ]
+    },
+    "community": {
+      "tier": "Weak",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Weak",
+          "evidence": [
+            "7 human contributors, 0 bot contributors",
+            "Top1 contributor: 60.7% (forrestchang with 17 commits)",
+            "Top3 contributors: 85.7%",
+            "33% PR external review rate (4 of 12 merged PRs, below 50% threshold)",
+            "No issue response data (0 issues sampled)"
+          ]
+        },
+        "adoption_density": {
+          "tier": "Critical",
+          "evidence": [
+            "Inherits Critical tier from Adoption dimension",
+            "No package download metrics available",
+            "450 README mentions / 123,025 stars = 0.37% reference rate"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Weak",
+      "evidence": [
+        "Curated coding guidelines inspired by Andrej Karpathy's practices",
+        "Specific to Claude Code and Cursor AI assistant configurations",
+        "Crowded space with many similar AI coding guideline repositories",
+        "Unclear unique value proposition beyond name association",
+        "No original methodology or exclusive technical niche"
+      ]
+    },
+    "trajectory": {
+      "modifier": "+",
+      "evidence": [
+        "Speed ratio 2.62 (30d commits 2.62x the 90d average)",
+        "7 human contributors joining a 3-month-old project",
+        "Accelerating commit activity (7 in 30d vs 8 in 90d total)",
+        "Viral star growth (123k stars in 3 months)",
+        "However: no releases and unclear if momentum is sustainable"
+      ]
+    }
+  },
+  "low_substance_signals": [
+    "No tests directory (though N/A for guidelines repo)",
+    "No CI workflows (though N/A for guidelines repo)",
+    "PR external review rate 33% (below 50% threshold)",
+    "No package adoption metrics available",
+    "Top1 contributor 60.7% (concentrated ownership)",
+    "Viral star growth (123k in 3 months) without corresponding usage evidence"
+  ],
+  "ai_collab_health": 0,
+  "red_flags": [
+    "Extremely high star count (123k) for a 3-month-old guidelines repository suggests potential artificial inflation or unsustainable viral hype",
+    "No traditional adoption metrics (downloads, installs) to validate actual usage",
+    "Project type (guidelines/config) makes long-term maintenance value unclear",
+    "Adoption Critical + 3 Weak dimensions triggers Avoid verdict per rubric"
+  ],
+  "data_sources_used": [
+    "GitHub API (repo metadata, commits, contributors, PRs)",
+    "GitHub code search (downstream README mentions)",
+    "Maintenance activity analysis (commit velocity, release history)",
+    "Community health metrics (contributor distribution, PR review patterns)"
+  ],
+  "data_sources_unavailable": [
+    "PyPI downloads (not applicable - no Python package)",
+    "npm downloads (not applicable - no npm package)",
+    "Homebrew installs (not applicable - no formula)",
+    "Docker Hub pulls (not applicable - no image)",
+    "Issue response times (0 issues to sample)",
+    "Issue quality metrics (0 issues to sample)"
+  ],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 5,
+  "_tool_calls": 9,
+  "_usage": {
+    "turns": 5,
+    "prompt_tokens": 24918,
+    "cached_tokens": 12828,
+    "completion_tokens": 3536,
+    "total_tokens": 28454,
+    "estimated_cost_usd": 0.0932
+  },
+  "_critique": {
+    "severity": "major",
+    "issues": [
+      "Maintenance tier assigned 'OK' but violates rubric: 28 total commits in 365d is well below the 50+ commits/30d threshold for OK tier. Rubric §4.1 states OK requires '30d have 50+ commits' — this project has only 7 commits in 30d.",
+      "Maintenance tier 'OK' contradicts the rubric's Weak trigger: '30d ≤ 30 commits' is satisfied (7 commits in 30d), which should trigger Weak tier per §4.1, not OK.",
+      "Code Substance tier 'Weak' is inconsistent with rubric application: For a guidelines-only repository with no code, the rubric's Critical trigger 'no tests/ AND no CI workflows' is satisfied. The verdict acknowledges both are N/A but still assigns Weak instead of Critical. Rubric §4.2 does not provide an exemption for project type.",
+      "Adoption tier 'Critical' is correct per rubric, but the evidence string '450 README mentions on GitHub (moderate downstream references)' contradicts the Critical classification. The rubric §4.3 states Critical is triggered by 'complete lack of measurable download/install data' — which is true here — but calling 450 mentions 'moderate' undermines the severity assessment.",
+      "Community Maintainer Composition tier 'Weak' is correct (top1 60.7% > 50% threshold per rubric §4.4), but the evidence cites '33% PR external review rate (below 50% threshold)' as a Weak signal. This metric is not part of the Maintainer Composition rubric; it belongs to code review quality assessment, which is not defined in §4.4.",
+      "Trajectory modifier '+' assigned despite contradictory evidence: The verdict states '7 in 30d vs 8 in 90d total' which actually shows deceleration (7 < 8), not acceleration. Speed ratio 2.62 is calculated as 30d average vs 90d average (not 30d vs 90d total), but the evidence string misrepresents this as '7 in 30d vs 8 in 90d total', which would indicate slowdown.",
+      "Red flag 'Extremely high star count (123k) for a 3-month-old guidelines repository suggests potential artificial inflation' is speculative and not supported by the rubric. The rubric does not define star count velocity as a red flag; it only flags adoption metrics. Viral growth alone is not a rubric violation.",
+      "Verdict 'Avoid' is justified by 'Adoption Critical + 3 Weak dimensions' but the actual dimension count is: Adoption (Critical), Code Substance (Weak), Community (Weak), Differentiation (Weak) = 3 Weak + 1 Critical. However, Maintenance is 'OK' not Weak, so the claim of '3 Weak dimensions' is accurate but the reasoning should clarify that Maintenance being OK does not override the Avoid threshold."
+    ]
+  },
+  "_trace_path": "agent-runs/traces/forrestchang-andrej-karpathy-skills.json"
+}

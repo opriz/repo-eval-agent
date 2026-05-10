@@ -1,0 +1,190 @@
+{
+  "project": "stanfordnlp/dspy",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Healthy",
+  "headline": "Stanford 出品的 LM 编程框架，工程化完整、真实采用强劲、社区活跃，是 prompt engineering 向 declarative programming 演进的代表性项目",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "commit_frequency",
+          "ref": "30d/90d/365d commits",
+          "snippet": "64 / 134 / 636 commits，节奏稳定且持续加速（30d 占 90d 47.8%）"
+        },
+        {
+          "type": "release_cadence",
+          "ref": "releases",
+          "snippet": "108 个 releases，最近 3.2.1 @ 2026-05-05（3 天前），版本治理成熟"
+        },
+        {
+          "type": "pr_merge_speed",
+          "ref": "PR merge 中位",
+          "snippet": "PR merge 中位 1.7h，响应极快"
+        },
+        {
+          "type": "issue_response",
+          "ref": "Issue 首次人类响应中位",
+          "snippet": "Issue 中位响应 14.9h（< 24h），维护者活跃"
+        },
+        {
+          "type": "contributor_diversity",
+          "ref": "Top 3 / Top 10 占比",
+          "snippet": "Top 3 占 46.4%（< 50%），Top 10 占 70.7%，贡献者分散健康"
+        }
+      ]
+    },
+    "code_substance": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "test_coverage",
+          "ref": "顶层结构",
+          "snippet": "顶层 tests/ 目录存在，5 个 CI workflows，工程化完整"
+        },
+        {
+          "type": "project_structure",
+          "ref": "顶层结构",
+          "snippet": "包含 CONTRIBUTING.md、SECURITY.md、.pre-commit-config.yaml、uv.lock，工程规范齐全"
+        },
+        {
+          "type": "initial_commit",
+          "ref": "初始 commit",
+          "snippet": "2023-01-22 初始 commit 3609 行 / 295 文件，规模合理，非一次性 dump"
+        },
+        {
+          "type": "codebase_size",
+          "ref": "仓库大小",
+          "snippet": "174.6 MB，Python 主语言，包含 docs/ 文档目录"
+        }
+      ]
+    },
+    "adoption": {
+      "tier": "OK",
+      "evidence": [
+        {
+          "type": "pypi_downloads",
+          "ref": "PyPI weekly downloads",
+          "snippet": "1,751,529 weekly downloads，加权 downloads/star/week = 51.1"
+        },
+        {
+          "type": "adoption_density",
+          "ref": "计算公式",
+          "snippet": "51.1 downloads/star/week 处于 OK 档位（30-200 区间）"
+        },
+        {
+          "type": "code_references",
+          "ref": "GitHub Code Search",
+          "snippet": "from dspy 引用 2,832 文件，README mentions 6,496，下游生态活跃"
+        },
+        {
+          "type": "limitation",
+          "ref": "数据源",
+          "snippet": "⚠️ GitHub Clone count 不可获取（API 限制），实际采用可能被低估"
+        }
+      ]
+    },
+    "community": {
+      "tier": "Strong",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Strong",
+          "evidence": [
+            {
+              "type": "contributor_diversity",
+              "ref": "Top 5 contributors",
+              "snippet": "Top 5: okhat(1129), arnavsinghvi11(402), chenmoneygithub(265), isaacbmiller(210), krypticmouse(201)，Top 3 占 46.4% < 50%"
+            },
+            {
+              "type": "organization_diversity",
+              "ref": "contributor 背景",
+              "snippet": "核心贡献者来自 Stanford NLP（okhat）+ 外部独立贡献者（krypticmouse 等），组织来源多样"
+            },
+            {
+              "type": "bot_handling",
+              "ref": "Bot contributors",
+              "snippet": "已剔除 dependabot[bot](32)，占比计算基于 human contributors"
+            }
+          ]
+        },
+        "adoption_density": {
+          "tier": "OK",
+          "evidence": [
+            {
+              "type": "reference",
+              "ref": "§4.3 Adoption 维度",
+              "snippet": "直接复用 Adoption 维度档位结果：OK（51.1 downloads/star/week）"
+            }
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "innovation",
+          "ref": "项目定位",
+          "snippet": "DSPy 是 declarative self-improving language programs 的开创性框架，将 prompt engineering 转化为可优化的程序模块"
+        },
+        {
+          "type": "academic_backing",
+          "ref": "Stanford NLP",
+          "snippet": "Stanford NLP 官方项目，有学术背景支撑，非单纯工程封装"
+        },
+        {
+          "type": "unique_approach",
+          "ref": "方法论",
+          "snippet": "与 LangChain（orchestration）、LlamaIndex（RAG）定位不同，专注于 LM 程序的声明式优化与自动调优"
+        },
+        {
+          "type": "ecosystem_position",
+          "ref": "下游引用",
+          "snippet": "2,832 个 from dspy 引用，6,496 个 README mentions，已形成独立生态位"
+        }
+      ]
+    },
+    "trajectory": {
+      "modifier": "+",
+      "evidence": [
+        {
+          "type": "commit_acceleration",
+          "ref": "30d/90d 比例",
+          "snippet": "30d 64 commits 占 90d 134 的 47.8%，节奏稳定略有加速"
+        },
+        {
+          "type": "release_frequency",
+          "ref": "releases",
+          "snippet": "108 个 releases，最近 3 天前发布 3.2.1，持续迭代"
+        },
+        {
+          "type": "contributor_growth",
+          "ref": "mentionable users",
+          "snippet": "414 个 mentionable users，社区规模持续扩大"
+        }
+      ]
+    }
+  },
+  "low_substance_signals": [],
+  "ai_collab_health": "0",
+  "red_flags": [
+    {
+      "type": "soft",
+      "severity": "minor",
+      "description": "近 50 issue 中 29 个无人类响应（58%），可能存在 issue triage 压力，但中位响应时间仍健康（14.9h）"
+    }
+  ],
+  "data_sources_used": [
+    "GitHub API (commits, releases, issues, PRs, contributors)",
+    "PyPI weekly downloads (dspy)",
+    "GitHub Code Search (from dspy, README mentions)"
+  ],
+  "data_sources_unavailable": [
+    "GitHub Clone count (仅管理员可见)",
+    "GitHub Releases asset downloads (无 release 资产)",
+    "Docker Hub pulls (不适用)",
+    "Homebrew analytics (不适用)"
+  ],
+  "_raw_response": "```json\n{\n  \"project\": \"stanfordnlp/dspy\",\n  \"snapshot_date\": \"2026-05-10\",\n  \"verdict\": \"Healthy\",\n  \"headline\": \"Stanford 出品的 LM 编程框架，工程化完整、真实采用强劲、社区活跃，是 prompt engineering 向 declarative programming 演进的代表性项目\",\n  \"dimensions\": {\n    \"maintenance\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_frequency\",\n          \"ref\": \"30d/90d/365d commits\",\n          \"snippet\": \"64 / 134 / 636 commits，节奏稳定且持续加速（30d 占 90d 47.8%）\"\n        },\n        {\n          \"type\": \"release_cadence\",\n          \"ref\": \"releases\",\n          \"snippet\": \"108 个 releases，最近 3.2.1 @ 2026-05-05（3 天前），版本治理成熟\"\n        },\n        {\n          \"type\": \"pr_merge_speed\",\n          \"ref\": \"PR merge 中位\",\n          \"snippet\": \"PR merge 中位 1.7h，响应极快\"\n        },\n        {\n          \"type\": \"issue_response\",\n          \"ref\": \"Issue 首次人类响应中位\",\n          \"snippet\": \"Issue 中位响应 14.9h（< 24h），维护者活跃\"\n        },\n        {\n          \"type\": \"contributor_diversity\",\n          \"ref\": \"Top 3 / Top 10 占比\",\n          \"snippet\": \"Top 3 占 46.4%（< 50%），Top 10 占 70.7%，贡献者分散健康\"\n        }\n      ]\n    },\n    \"code_substance\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"test_coverage\",\n          \"ref\": \"顶层结构\",\n          \"snippet\": \"顶层 tests/ 目录存在，5 个 CI workflows，工程化完整\"\n        },\n        {\n          \"type\": \"project_structure\",\n          \"ref\": \"顶层结构\",\n          \"snippet\": \"包含 CONTRIBUTING.md、SECURITY.md、.pre-commit-config.yaml、uv.lock，工程规范齐全\"\n        },\n        {\n          \"type\": \"initial_commit\",\n          \"ref\": \"初始 commit\",\n          \"snippet\": \"2023-01-22 初始 commit 3609 行 / 295 文件，规模合理，非一次性 dump\"\n        },\n        {\n          \"type\": \"codebase_size\",\n          \"ref\": \"仓库大小\",\n          \"snippet\": \"174.6 MB，Python 主语言，包含 docs/ 文档目录\"\n        }\n      ]\n    },\n    \"adoption\": {\n      \"tier\": \"OK\",\n      \"evidence\": [\n        {\n          \"type\": \"pypi_downloads\",\n          \"ref\": \"PyPI weekly downloads\",\n          \"snippet\": \"1,751,529 weekly downloads，加权 downloads/star/week = 51.1\"\n        },\n        {\n          \"type\": \"adoption_density\",\n          \"ref\": \"计算公式\",\n          \"snippet\": \"51.1 downloads/star/week 处于 OK 档位（30-200 区间）\"\n        },\n        {\n          \"type\": \"code_references\",\n          \"ref\": \"GitHub Code Search\",\n          \"snippet\": \"from dspy 引用 2,832 文件，README mentions 6,496，下游生态活跃\"\n        },\n        {\n          \"type\": \"limitation\",\n          \"ref\": \"数据源\",\n          \"snippet\": \"⚠️ GitHub Clone count 不可获取（API 限制），实际采用可能被低估\"\n        }\n      ]\n    },\n    \"community\": {\n      \"tier\": \"Strong\",\n      \"sub\": {\n        \"maintainer_composition\": {\n          \"tier\": \"Strong\",\n          \"evidence\": [\n            {\n              \"type\": \"contributor_diversity\",\n              \"ref\": \"Top 5 contributors\",\n              \"snippet\": \"Top 5: okhat(1129), arnavsinghvi11(402), chenmoneygithub(265), isaacbmiller(210), krypticmouse(201)，Top 3 占 46.4% < 50%\"\n            },\n            {\n              \"type\": \"organization_diversity\",\n              \"ref\": \"contributor 背景\",\n              \"snippet\": \"核心贡献者来自 Stanford NLP（okhat）+ 外部独立贡献者（krypticmouse 等），组织来源多样\"\n            },\n            {\n              \"type\": \"bot_handling\",\n              \"ref\": \"Bot contributors\",\n              \"snippet\": \"已剔除 dependabot[bot](32)，占比计算基于 human contributors\"\n            }\n          ]\n        },\n        \"adoption_density\": {\n          \"tier\": \"OK\",\n          \"evidence\": [\n            {\n              \"type\": \"reference\",\n              \"ref\": \"§4.3 Adoption 维度\",\n              \"snippet\": \"直接复用 Adoption 维度档位结果：OK（51.1 downloads/star/week）\"\n            }\n          ]\n        }\n      }\n    },\n    \"differentiation\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"innovation\",\n          \"ref\": \"项目定位\",\n          \"snippet\": \"DSPy 是 declarative self-improving language programs 的开创性框架，将 prompt engineering 转化为可优化的程序模块\"\n        },\n        {\n          \"type\": \"academic_backing\",\n          \"ref\": \"Stanford NLP\",\n          \"snippet\": \"Stanford NLP 官方项目，有学术背景支撑，非单纯工程封装\"\n        },\n        {\n          \"type\": \"unique_approach\",\n          \"ref\": \"方法论\",\n          \"snippet\": \"与 LangChain（orchestration）、LlamaIndex（RAG）定位不同，专注于 LM 程序的声明式优化与自动调优\"\n        },\n        {\n          \"type\": \"ecosystem_position\",\n          \"ref\": \"下游引用\",\n          \"snippet\": \"2,832 个 from dspy 引用，6,496 个 README mentions，已形成独立生态位\"\n        }\n      ]\n    },\n    \"trajectory\": {\n      \"modifier\": \"+\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_acceleration\",\n          \"ref\": \"30d/90d 比例\",\n          \"snippet\": \"30d 64 commits 占 90d 134 的 47.8%，节奏稳定略有加速\"\n        },\n        {\n          \"type\": \"release_frequency\",\n          \"ref\": \"releases\",\n          \"snippet\": \"108 个 releases，最近 3 天前发布 3.2.1，持续迭代\"\n        },\n        {\n          \"type\": \"contributor_growth\",\n          \"ref\": \"mentionable users\",\n          \"snippet\": \"414 个 mentionable users，社区规模持续扩大\"\n        }\n      ]\n    }\n  },\n  \"low_substance_signals\": [],\n  \"ai_collab_health\": \"0\",\n  \"red_flags\": [\n    {\n      \"type\": \"soft\",\n      \"severity\": \"minor\",\n      \"description\": \"近 50 issue 中 29 个无人类响应（58%），可能存在 issue triage 压力，但中位响应时间仍健康（14.9h）\"\n    }\n  ],\n  \"data_sources_used\": [\n    \"GitHub API (commits, releases, issues, PRs, contributors)\",\n    \"PyPI weekly downloads (dspy)\",\n    \"GitHub Code Search (from dspy, README mentions)\"\n  ],\n  \"data_sources_unavailable\": [\n    \"GitHub Clone count (仅管理员可见)\",\n    \"GitHub Releases asset downloads (无 release 资产)\",\n    \"Docker Hub pulls (不适用)\",\n    \"Homebrew analytics (不适用)\"\n  ]\n}\n```",
+  "_model": "anthropic/claude-sonnet-4.5"
+}

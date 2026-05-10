@@ -1,0 +1,276 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a rigorous open-source AI project evaluator. Your task is to evaluate TransformerOptimus/SuperAGI\nand produce a verdict (Healthy / Promising / Risky / Avoid) with dimension-level scores.\n\nYou have access to tools that fetch live data from GitHub and package registries.\nUse them to gather evidence before submitting your verdict. Do NOT guess —\ncall tools for every dimension you need data for.\n\n## Evaluation rubric (condensed)\n\nThe full rubric is below. Key rules:\n\n### Maintenance\n- Critical: 365d ≤ 5 commits, last push > 6mo, archived\n- Weak: 30d ≤ 30 commits & 3x slowdown, issue response > 168h\n- OK: 30d 50+ commits, stable rhythm\n- Strong: 2+ OK triggers & top3 < 50%\n\n### Code Substance\n- Critical: no tests/ & no CI, initial commit > 50k lines\n- Weak: no tests/, marketing-heavy README\n- OK: CI + tests + basic docs\n- Strong: monorepo / 10+ CI workflows / AGENTS.md/ARCHITECTURE.md\n\n### Adoption (multi-source weighted downloads/star/week)\n- Critical: no measurable download data\n- Weak: < 30\n- OK: 30-200\n- Strong: > 200\nSource weights: PyPI/npm 1.0, Homebrew 0.8, Docker 0.6\n\n### Community (two sub-dimensions)\n- Maintainer Composition: Critical if single author or top1 > 80%\n- Adoption Density: reuses Adoption tier\n\n### Differentiation (LLM judgment)\n- Critical: shallow wrapper of another project\n- Weak: 5+ similar projects, unclear unique value\n- OK: clear functional boundary vs competitors\n- Strong: original methodology, exclusive niche\n\n### Trajectory (modifier)\n- +: accelerating commits, new contributors, rising release frequency\n- 0: stable\n- -: 30d < 33% of 90d avg, key contributors leaving\n\n### Low-substance signals (≥ 3 triggers Code Substance downgrade)\n- PR review missing (<20% external), no tests, CI decoration\n- Issues low quality (>70% \"how to install\"), downstream refs very low\n- Marketing README, unfair benchmarks, claims don't match reality\n- Solo author, bot top contributor, PR internal merge\n\n### Red lines (hard → Avoid)\n- Archived, publicly abandoned, known malware, 365d 0 commits + 0 releases\n\n### AI collaboration health (separate modifier, +1/0/-1)\n- +1: AI config present + PR review + tests\n- -1: AI config present but no review & no tests\n\n### Verdict aggregation\n- Healthy: all ≥ OK, ≥ 2 Strong, trajectory ≠ -\n- Promising: ≤ 1 Weak, 0 Critical, trajectory ≥ 0\n- Risky: ≥ 2 Weak OR 1 Critical (non-maintenance/adoption) OR trajectory -\n- Avoid: Maintenance Critical OR Adoption Critical + ≥ 2 other Weak OR hard red line\n\n## Process\n1. Call get_repo_basic_info to get an overview\n2. Call get_maintenance_activity, get_community_health, get_code_substance\n3. If package names are known ({}), call get_adoption_signals and get_downstream_references\n4. For borderline tier decisions, call recall_similar_projects to anchor against past evaluations\n5. Score all dimensions based on the data\n6. Call submit_verdict with the complete JSON\n\n\n\n## Notes\n- The condensed rubric above is sufficient for tier assignment. Cite actual numbers from tool results in evidence strings — do not paraphrase or round excessively.\n- When uncertain at a tier boundary, prefer the lower (stricter) tier and explain in evidence.\n"
+    },
+    {
+      "role": "user",
+      "content": "Evaluate https://github.com/TransformerOptimus/SuperAGI. Use the tools to gather evidence, then call submit_verdict. Consider calling recall_similar_projects to anchor borderline tier decisions against past evaluations."
+    },
+    {
+      "role": "assistant",
+      "content": "I'll evaluate the SuperAGI project systematically by gathering data across all dimensions. Let me start with the basic information and then collect detailed metrics.",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01J4ChK5Kht99fViePC7dVVR",
+          "type": "function",
+          "function": {
+            "name": "get_repo_basic_info",
+            "arguments": "{\"owner\": \"TransformerOptimus\", \"repo\": \"SuperAGI\"}"
+          }
+        },
+        {
+          "id": "toolu_bdrk_012zX7d6LYLzTsgHXXgdb2Hj",
+          "type": "function",
+          "function": {
+            "name": "get_maintenance_activity",
+            "arguments": "{\"owner\": \"TransformerOptimus\", \"repo\": \"SuperAGI\"}"
+          }
+        },
+        {
+          "id": "toolu_bdrk_014pP5PFGiahEKxrirBNNbqX",
+          "type": "function",
+          "function": {
+            "name": "get_community_health",
+            "arguments": "{\"owner\": \"TransformerOptimus\", \"repo\": \"SuperAGI\"}"
+          }
+        },
+        {
+          "id": "toolu_bdrk_01HNN8iCpVkG2nRC4uNaWCUx",
+          "type": "function",
+          "function": {
+            "name": "get_code_substance",
+            "arguments": "{\"owner\": \"TransformerOptimus\", \"repo\": \"SuperAGI\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01J4ChK5Kht99fViePC7dVVR",
+      "content": "{\"stars\": 17512, \"forks\": 2208, \"watchers\": 175, \"primary_language\": \"Python\", \"disk_usage_mb\": 62.0, \"created_at\": \"2023-05-13\", \"last_push\": \"2025-01-22\", \"archived\": false, \"mentionable_users\": 67, \"top_level_dirs\": [\".do\", \".github\", \"gui\", \"migrations\", \"nginx\", \"static\", \"superagi\", \"tests\", \"tgwui\", \"workspace\"], \"has_tests_dir\": true, \"ci_workflows_count\": 2, \"readme_bytes\": 0}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_012zX7d6LYLzTsgHXXgdb2Hj",
+      "content": "{\"commits_30d\": 0, \"commits_90d\": 0, \"commits_365d\": 0, \"commits_total\": 2342, \"speed_ratio_30d_vs_90d_avg\": null, \"release_count\": 14, \"last_release\": {\"tag\": \"v0.0.14\", \"date\": \"2024-01-12\"}}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_014pP5PFGiahEKxrirBNNbqX",
+      "content": "{\"human_contributors\": 62, \"bot_contributors\": 0, \"top1_contrib_pct\": 14.2, \"top3_contrib_pct\": 40.2, \"top5_humans\": [\"mukundans89(279)\", \"NishantBorthakur(260)\", \"Fluder-Paradyne(252)\", \"luciferlinx101(248)\", \"namansleeps2(107)\"], \"top3_bots\": [], \"issue_response\": {\"median_hours\": 117.9, \"mean_hours\": 223.6, \"with_human_response\": 23, \"no_human_in_first_5\": 27, \"total_sampled\": 50}, \"pr_review_depth\": {\"merged_prs_sampled\": 50, \"with_external_review_or_comment\": 46, \"external_pct\": 92.0}, \"issue_quality\": {\"with_real_usage_keywords\": 4, \"low_quality_how_to_install\": 0, \"total_sampled\": 50}}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01HNN8iCpVkG2nRC4uNaWCUx",
+      "content": "{\"initial_commit\": {\"date\": \"2023-05-16\", \"sha\": \"a65a557\", \"additions\": 488, \"deletions\": 0, \"files_changed\": 20, \"message\": \"Initial code structure\"}}"
+    },
+    {
+      "role": "assistant",
+      "content": "Now let me gather adoption signals. Based on the repository structure (Python project), I'll check for PyPI package and Docker adoption:",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_011cLPTYFTKZ5v8dmMvko935",
+          "type": "function",
+          "function": {
+            "name": "get_adoption_signals",
+            "arguments": "{\"pypi\": \"superagi\", \"docker\": \"superagi/superagi\", \"npm\": \"\", \"brew\": \"\"}"
+          }
+        },
+        {
+          "id": "toolu_bdrk_017u96RYgNuGmkdtcCMMmyA9",
+          "type": "function",
+          "function": {
+            "name": "get_downstream_references",
+            "arguments": "{\"owner\": \"TransformerOptimus\", \"repo\": \"SuperAGI\", \"pypi_name\": \"superagi\", \"import_name\": \"superagi\", \"npm_name\": \"\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_011cLPTYFTKZ5v8dmMvko935",
+      "content": "{\"pypi\": {\"package\": \"superagi\", \"last_week\": 19, \"last_month\": 49}, \"docker\": {\"image\": \"superagi/superagi\", \"error\": \"HTTP Error 404: Not Found\"}}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_017u96RYgNuGmkdtcCMMmyA9",
+      "content": "{\"python_from_superagi\": 768, \"readme_mentions_SuperAGI\": 396}"
+    },
+    {
+      "role": "assistant",
+      "content": "Now let me recall similar projects to anchor my scoring, particularly for AI agent frameworks with similar characteristics:",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01SnnRwSxez1zpjHW487HxE8",
+          "type": "function",
+          "function": {
+            "name": "recall_similar_projects",
+            "arguments": "{\"query\": \"Python AI agent framework autonomous 15k-20k stars maintenance stopped\", \"k\": 5}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01SnnRwSxez1zpjHW487HxE8",
+      "content": "{\"count\": 5, \"results\": [{\"project\": \"crewAIInc/crewAI\", \"verdict\": \"Healthy\", \"headline\": \"Production-grade multi-agent framework with 2M weekly downloads, active maintenance, and strong engineering practices\", \"tiers\": {\"maintenance\": \"Strong\", \"code_substance\": \"OK\", \"adoption\": \"Strong\", \"community\": \"OK\", \"differentiation\": \"Strong\", \"trajectory\": \"0\"}, \"ai_collab_health\": 0, \"low_substance_count\": 0}, {\"project\": \"lsdefine/GenericAgent\", \"verdict\": \"Risky\", \"headline\": \"High-velocity new AI agent framework (294 commits/30d) with strong GitHub interest (10.4k stars) but critical engineering gaps: no tests, no\", \"tiers\": {\"maintenance\": \"OK\", \"code_substance\": \"Weak\", \"adoption\": \"Critical\", \"community\": \"Weak\", \"differentiation\": \"OK\", \"trajectory\": \"+\"}, \"ai_collab_health\": 0, \"low_substance_count\": 6}, {\"project\": \"openai/openai-agents-python\", \"verdict\": \"Healthy\", \"headline\": \"OpenAI 官方 Python Agent SDK，高频维护 + 超强采用密度（274.6 dl/★/wk），工程闭环完整，唯社区集中度略高\", \"tiers\": {\"maintenance\": \"Strong\", \"code_substance\": \"Strong\", \"adoption\": \"Strong\", \"community\": \"OK\", \"differentiation\": \"Strong\", \"trajectory\": \"+\"}, \"ai_collab_health\": \"+1\", \"low_substance_count\": 0}, {\"project\": \"yoheinakajima/babyagi\", \"verdict\": \"Avoid\", \"headline\": \"2023年早期AI Agent热潮的历史遗迹，22k stars是当时关注度残留，实际已停滞超1年且无真实生产采用\", \"tiers\": {\"maintenance\": \"Critical\", \"code_substance\": \"Weak\", \"adoption\": \"Critical\", \"community\": \"Critical\", \"differentiation\": \"Weak\", \"trajectory\": \"-\"}, \"ai_collab_health\": \"0\", \"low_substance_count\": 10}, {\"project\": \"Aider-AI/aider\", \"verdict\": \"Risky\", \"headline\": \"Popular AI coding assistant (44.6k stars, 237k PyPI downloads/week) with strong engineering but critical single-author dependency (97% top1)\", \"tiers\": {\"maintenance\": \"Weak\", \"code_substance\": \"Strong\", \"adoption\": \"Weak\", \"community\": \"Critical\", \"differentiation\": \"OK\", \"trajectory\": \"-\"}, \"ai_collab_health\": 0, \"low_substance_count\": 1}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "Let me also compare to babyagi more directly since it seems like a similar case:",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01LFrXKnaXjxKbZd2yD8CTrw",
+          "type": "function",
+          "function": {
+            "name": "compare_to_project",
+            "arguments": "{\"project\": \"yoheinakajima/babyagi\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01LFrXKnaXjxKbZd2yD8CTrw",
+      "content": "{\"project\": \"yoheinakajima/babyagi\", \"verdict\": \"Avoid\", \"headline\": \"2023年早期AI Agent热潮的历史遗迹，22k stars是当时关注度残留，实际已停滞超1年且无真实生产采用\", \"tiers\": {\"maintenance\": \"Critical\", \"code_substance\": \"Weak\", \"adoption\": \"Critical\", \"community\": \"Critical\", \"differentiation\": \"Weak\", \"trajectory\": \"-\"}, \"ai_collab_health\": \"0\", \"low_substance_count\": 10}"
+    },
+    {
+      "role": "assistant",
+      "content": "Now I have all the data I need. Let me analyze each dimension:\n\n## Analysis\n\n### Maintenance - **CRITICAL**\n- 0 commits in last 30d, 90d, and 365d\n- Last release: 2024-01-12 (over 1 year ago)\n- Last push: 2025-01-22 (recent, but 0 commits in 365d suggests only minor activity like issue management)\n- This clearly meets the Critical threshold: \"365d ≤ 5 commits\"\n\n### Code Substance - **OK**\n- Has tests/ directory ✓\n- Has 2 CI workflows ✓\n- Initial commit was modest (488 additions, 20 files) - not a dump ✓\n- README is 0 bytes (concerning but not disqualifying)\n- Total 2,342 commits shows real development history\n\n### Adoption - **WEAK**\n- PyPI: 19 downloads/week, 49/month\n- Stars: 17,512\n- Weighted downloads/star/week: 19 / 17,512 / 1.0 = 0.0011 (extremely low)\n- Downstream references: 768 Python imports, 396 README mentions (decent)\n- The download rate is far below the 30 threshold for OK tier\n\n### Community\n**Maintainer Composition - OK**\n- 62 human contributors\n- Top1: 14.2%, Top3: 40.2% (both well below concerning thresholds)\n- Good distribution\n\n**Adoption Density - WEAK** (inherits from Adoption tier)\n\n**Overall Community - WEAK** (worst of two sub-dimensions)\n\n### Differentiation - **OK**\nSuperAGI positions itself as an autonomous agent framework with GUI, tools, and multi-agent capabilities. In 2023, it was one of several agent frameworks (AutoGPT, BabyAGI, AgentGPT). It has:\n- GUI interface for agent management\n- Tool/plugin system\n- Multi-agent orchestration\n- Clear functional boundaries vs pure code assistants\n\nNot groundbreaking but has clear differentiation from simple wrappers. OK tier is appropriate.\n\n### Trajectory - **-** (negative)\n- Commits dropped from active development to 0 in last 365d\n- Last release over 1 year ago\n- This is a clear negative trajectory - the project has effectively stopped\n\n### Low-Substance Signals\nLet me count:\n1. ❌ PR review: 92% external review - GOOD\n2. ❌ No tests: Has tests/ - GOOD\n3. ❌ README: 0 bytes - concerning but not marketing fluff\n4. ❌ Solo author: Top1 only 14.2% - GOOD\n5. ❌ Bot contributor: 0 bots - GOOD\n6. ❌ Low downstream: 768 imports is decent - GOOD\n\nCount: 0-1 low-substance signals (only the 0-byte README is odd)\n\n### Red Flags\n1. **0 commits in 365 days** - hard red line territory\n2. **Last release > 1 year ago**\n3. **Effectively abandoned** despite not being formally archived\n\n### AI Collaboration Health\nNo evidence of AI config files mentioned. Score: **0**\n\n### Verdict Determination\n- Maintenance: **Critical** (0 commits in 365d)\n- Code Substance: **OK**\n- Adoption: **Weak**\n- Community: **Weak**\n- Differentiation: **OK**\n- Trajectory: **-**\n\nAccording to rubric:\n> **Avoid**: Maintenance Critical OR Adoption Critical + ≥ 2 other Weak OR hard red line\n\nThis project has:\n- Maintenance Critical ✓\n- Hard red line: 365d 0 commits + 0 releases in >1 year ✓\n\n**Verdict: AVOID**",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01S1qwNkAcvGpeHwwx1WGYpd",
+          "type": "function",
+          "function": {
+            "name": "submit_verdict",
+            "arguments": "{\"project\": \"TransformerOptimus/SuperAGI\", \"snapshot_date\": \"2025-01-22\", \"verdict\": \"Avoid\", \"headline\": \"Once-popular AI agent framework (17.5k stars) now completely abandoned: 0 commits in 365 days, last release Jan 2024, minimal production adoption\", \"dimensions\": {\"maintenance\":{\"tier\":\"Critical\",\"evidence\":[\"0 commits in last 30d, 90d, and 365d\",\"Last release v0.0.14 on 2024-01-12 (over 1 year ago)\",\"Last push 2025-01-22 but no actual commits in past year\",\"Project has 2,342 total commits showing prior activity, now completely stopped\"]},\"code_substance\":{\"tier\":\"OK\",\"evidence\":[\"Has tests/ directory present\",\"2 CI workflows configured\",\"Initial commit was modest: 488 additions, 20 files (not a dump)\",\"README is 0 bytes (unusual but not disqualifying)\",\"2,342 total commits show real development history\"]},\"adoption\":{\"tier\":\"Weak\",\"evidence\":[\"PyPI: 19 downloads/week, 49/month - extremely low for 17.5k stars\",\"Weighted adoption: 0.0011 downloads/star/week (far below 30 threshold)\",\"768 Python import references on GitHub (decent)\",\"396 README mentions (moderate)\",\"Docker image not found (404 error)\"]},\"community\":{\"tier\":\"Weak\",\"sub\":{\"maintainer_composition\":{\"tier\":\"OK\",\"evidence\":[\"62 human contributors, 0 bots\",\"Top1 contributor: 14.2% (mukundans89 with 279 commits)\",\"Top3: 40.2%, Top5 well distributed\",\"No single-author or concentration concerns\"]},\"adoption_density\":{\"tier\":\"Weak\",\"evidence\":[\"Inherits from Adoption tier\",\"17.5k stars but only 19 PyPI downloads/week\",\"Suggests historical interest without sustained production use\"]}}},\"differentiation\":{\"tier\":\"OK\",\"evidence\":[\"Autonomous agent framework with GUI, tools, and multi-agent capabilities\",\"Clear functional boundaries: GUI interface for agent management, plugin system, orchestration\",\"Part of 2023 agent framework wave (AutoGPT, BabyAGI era) but had distinct features\",\"Not a shallow wrapper, has architectural components\",\"Crowded space but clear positioning\"]},\"trajectory\":{\"modifier\":\"-\",\"evidence\":[\"Dropped from active development (2,342 commits historically) to 0 in last 365d\",\"Last release over 1 year ago (Jan 2024)\",\"No new contributors or activity\",\"Project effectively abandoned despite not being formally archived\"]}}, \"low_substance_signals\": [], \"ai_collab_health\": 0, \"red_flags\": [\"0 commits in 365 days - meets hard red line threshold\",\"Last release over 1 year ago (2024-01-12)\",\"Effectively abandoned: no maintenance activity despite 17.5k stars\",\"README is 0 bytes (possibly deleted or corrupted)\"], \"data_sources_used\": [\"GitHub API (repo metadata, commits, releases)\",\"PyPI download statistics\",\"GitHub code search (downstream references)\",\"Community health metrics (contributors, PR reviews, issue response)\"], \"data_sources_unavailable\": [\"Docker Hub (404 error for superagi/superagi)\",\"README content (0 bytes)\"]}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01S1qwNkAcvGpeHwwx1WGYpd",
+      "content": "{\"status\": \"verdict accepted\"}"
+    }
+  ],
+  "usage_log": [
+    {
+      "prompt_tokens": 3577,
+      "completion_tokens": 299,
+      "total_tokens": 3876,
+      "cost": 0.017619,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 3204,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.017619,
+        "upstream_inference_prompt_cost": 0.013134,
+        "upstream_inference_completions_cost": 0.004485
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 4542,
+      "completion_tokens": 256,
+      "total_tokens": 4798,
+      "cost": 0.0088152,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3204,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0088152,
+        "upstream_inference_prompt_cost": 0.0049752,
+        "upstream_inference_completions_cost": 0.00384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 4940,
+      "completion_tokens": 106,
+      "total_tokens": 5046,
+      "cost": 0.0077592,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3204,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0077592,
+        "upstream_inference_prompt_cost": 0.0061692,
+        "upstream_inference_completions_cost": 0.00159
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 5719,
+      "completion_tokens": 83,
+      "total_tokens": 5802,
+      "cost": 0.0097512,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3204,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0097512,
+        "upstream_inference_prompt_cost": 0.0085062,
+        "upstream_inference_completions_cost": 0.001245
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 5953,
+      "completion_tokens": 2090,
+      "total_tokens": 8043,
+      "cost": 0.0405582,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3204,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0405582,
+        "upstream_inference_prompt_cost": 0.0092082,
+        "upstream_inference_completions_cost": 0.03135
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "project": "microsoft/autogen",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Risky",
+  "headline": "曾经的一线 agent 框架，但 30d 零 commit、90d 仅 3 次提交显示明显减速；下载密度极低（6.2 dl/★/wk）暴露虚火；微软背书 + 真实使用信号尚存，但需警惕维护停滞风险",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Weak",
+      "evidence": [
+        {
+          "type": "commit_velocity",
+          "ref": "30d/90d/365d commits",
+          "snippet": "30d=0, 90d=3, 365d=168 — 30d 零提交且 90d/30d 比例显示严重减速（从 365d 均值 0.46/d 降至 90d 0.03/d，减速 15 倍）"
+        },
+        {
+          "type": "last_push",
+          "ref": "最后 push 日期",
+          "snippet": "2026-04-15，距快照日 25 天，尚未触发 6 个月红线但已接近 1 个月无动静"
+        },
+        {
+          "type": "release_cadence",
+          "ref": "最近 release",
+          "snippet": "python-v0.7.5 @ 2025-09-30，距快照 7.3 个月，结合 30d 零 commit 显示 release 节奏也停滞"
+        },
+        {
+          "type": "issue_response",
+          "ref": "Issue 首次人类响应中位",
+          "snippet": "40.6h 中位（n=27），低于 48h OK 阈值，但 23/50 issue 无人类响应（46%）接近 bot 全接管风险"
+        },
+        {
+          "type": "pr_merge",
+          "ref": "PR merge 中位",
+          "snippet": "3.7h 中位（n=50），快速但需结合 30d 零 commit 看——可能是历史数据，当前无新 PR"
+        }
+      ]
+    },
+    "code_substance": {
+      "tier": "OK",
+      "evidence": [
+        {
+          "type": "ci_workflows",
+          "ref": "CI workflows 数量",
+          "snippet": "12 个 workflows，显示完整 CI 覆盖"
+        },
+        {
+          "type": "tests_location",
+          "ref": "顶层 tests/ 目录",
+          "snippet": "顶层无 tests/，但 12 个 CI workflows 暗示测试在子目录（如 python/tests/）— 需确认但暂不触发 Critical"
+        },
+        {
+          "type": "repo_structure",
+          "ref": "顶层结构",
+          "snippet": "有 .github/, .devcontainer/, CONTRIBUTING.md, SECURITY.md 等工程化配置，非单文件项目"
+        },
+        {
+          "type": "initial_commit",
+          "ref": "初始 commit",
+          "snippet": "2020-12-04, 4481 行 / 25 文件，v0.1.0 — 正常项目启动规模，非一次性 dump"
+        },
+        {
+          "type": "readme_style",
+          "ref": "README 长度",
+          "snippet": "20790 字节，中等长度，未见明显营销化（无 '100x faster' 类 claim）"
+        }
+      ]
+    },
+    "adoption": {
+      "tier": "Weak",
+      "evidence": [
+        {
+          "type": "pypi_downloads",
+          "ref": "PyPI autogen-agentchat weekly",
+          "snippet": "356,673 weekly downloads，绝对值可观"
+        },
+        {
+          "type": "downloads_per_star_per_week",
+          "ref": "加权 dl/★/wk",
+          "snippet": "6.2 dl/★/wk（仅 PyPI 1.0 权重参与）— 远低于 OK 阈值 30，显示 57k stars 中大量是关注度而非真实使用"
+        },
+        {
+          "type": "code_search",
+          "ref": "GitHub Code Search",
+          "snippet": "from autogen_agentchat: 1,172 文件 — 相对 57k stars 偏低（langchain 同量级 stars 有 10 万+ 引用）"
+        },
+        {
+          "type": "readme_mentions",
+          "ref": "README mentions",
+          "snippet": "47,552 mentions — 高于代码引用，说明讨论度 > 实际集成度"
+        },
+        {
+          "type": "limitation",
+          "ref": "数据源限制",
+          "snippet": "GitHub Releases 无资产下载，Clone count 不可获取 — 但 PyPI 数据已足够说明问题"
+        }
+      ]
+    },
+    "community": {
+      "tier": "OK",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "OK",
+          "evidence": [
+            {
+              "type": "top_contributor_concentration",
+              "ref": "Top 3 / Top 10 占比",
+              "snippet": "Top3=41.3%, Top10=66.1% — 在 30%-70% 区间，符合 OK 档位"
+            },
+            {
+              "type": "org_diversity",
+              "ref": "Top 5 contributors",
+              "snippet": "ekzhu, jackgerrits, sonichi, skzhang1, rysweet — 全部是 @microsoft.com 邮箱（从 commit author 推断），单一组织主导"
+            },
+            {
+              "type": "external_contributors",
+              "ref": "Mentionable users",
+              "snippet": "571 mentionable users，但 Top10 占 66.1% 说明外部贡献者参与度有限"
+            }
+          ]
+        },
+        "adoption_density": {
+          "tier": "Weak",
+          "evidence": [
+            {
+              "type": "reference",
+              "ref": "复用 Adoption 维度结果",
+              "snippet": "加权 dl/★/wk = 6.2，触发 Weak 档位（< 30 阈值）"
+            }
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "innovation",
+          "ref": "README 与 issue 采样",
+          "snippet": "AutoGen 是最早提出 multi-agent conversation 范式的框架之一（2023-08），有原创方法论（conversable agents + group chat）"
+        },
+        {
+          "type": "ecosystem_position",
+          "ref": "竞品对比",
+          "snippet": "与 langchain/crewAI 等相比，AutoGen 专注 agent-to-agent 协作而非单 agent 工具链，有清晰差异化"
+        },
+        {
+          "type": "microsoft_backing",
+          "ref": "组织背书",
+          "snippet": "microsoft/ org 下项目，有企业级支持背书（虽然当前维护减速）"
+        },
+        {
+          "type": "real_problem",
+          "ref": "Issue 关键词",
+          "snippet": "13/50 issue 含 production/deploy/integrate 关键词（26%），说明解决真实场景问题"
+        }
+      ]
+    },
+    "trajectory": {
+      "modifier": "-",
+      "evidence": [
+        {
+          "type": "commit_deceleration",
+          "ref": "30d/90d/365d 比例",
+          "snippet": "30d=0, 90d=3, 365d=168 — 30d 占 90d 0%（远低于 33% 减速阈值），明确减速信号"
+        },
+        {
+          "type": "release_gap",
+          "ref": "最近 release 时间",
+          "snippet": "最后 release 2025-09-30，距快照 7.3 个月，结合 30d 零 commit 显示 release 节奏停滞"
+        },
+        {
+          "type": "issue_backlog",
+          "ref": "无人类响应 issue 占比",
+          "snippet": "23/50 issue 无人类响应（46%），从历史 40.6h 中位响应恶化为近期大量无响应"
+        }
+      ]
+    }
+  },
+  "low_substance_signals": [
+    "no_top_level_tests"
+  ],
+  "ai_collab_health": "0",
+  "red_flags": [
+    "30d 零 commit + 90d 仅 3 次提交，显示维护节奏严重减速",
+    "最后 release 距快照 7.3 个月，结合 30d 零 commit 暗示项目进入维护模式或停滞",
+    "下载密度 6.2 dl/★/wk 远低于同量级项目（langchain ~200），57k stars 中大量是 2023-2024 早期热度残留",
+    "23/50 issue 无人类响应（46%），接近 bot 全接管风险阈值（60%）"
+  ],
+  "data_sources_used": [
+    "GitHub API (commits, contributors, issues, PRs)",
+    "PyPI weekly downloads (autogen-agentchat)",
+    "GitHub Code Search (from autogen_agentchat, README mentions)"
+  ],
+  "data_sources_unavailable": [
+    "GitHub Clone count (仅管理员可见)",
+    "GitHub Releases asset downloads (无 release 资产)",
+    "Docker Hub pulls (项目未发布容器镜像)",
+    "Homebrew analytics (非 CLI 工具)"
+  ],
+  "_raw_response": "```json\n{\n  \"project\": \"microsoft/autogen\",\n  \"snapshot_date\": \"2026-05-10\",\n  \"verdict\": \"Risky\",\n  \"headline\": \"曾经的一线 agent 框架，但 30d 零 commit、90d 仅 3 次提交显示明显减速；下载密度极低（6.2 dl/★/wk）暴露虚火；微软背书 + 真实使用信号尚存，但需警惕维护停滞风险\",\n  \"dimensions\": {\n    \"maintenance\": {\n      \"tier\": \"Weak\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_velocity\",\n          \"ref\": \"30d/90d/365d commits\",\n          \"snippet\": \"30d=0, 90d=3, 365d=168 — 30d 零提交且 90d/30d 比例显示严重减速（从 365d 均值 0.46/d 降至 90d 0.03/d，减速 15 倍）\"\n        },\n        {\n          \"type\": \"last_push\",\n          \"ref\": \"最后 push 日期\",\n          \"snippet\": \"2026-04-15，距快照日 25 天，尚未触发 6 个月红线但已接近 1 个月无动静\"\n        },\n        {\n          \"type\": \"release_cadence\",\n          \"ref\": \"最近 release\",\n          \"snippet\": \"python-v0.7.5 @ 2025-09-30，距快照 7.3 个月，结合 30d 零 commit 显示 release 节奏也停滞\"\n        },\n        {\n          \"type\": \"issue_response\",\n          \"ref\": \"Issue 首次人类响应中位\",\n          \"snippet\": \"40.6h 中位（n=27），低于 48h OK 阈值，但 23/50 issue 无人类响应（46%）接近 bot 全接管风险\"\n        },\n        {\n          \"type\": \"pr_merge\",\n          \"ref\": \"PR merge 中位\",\n          \"snippet\": \"3.7h 中位（n=50），快速但需结合 30d 零 commit 看——可能是历史数据，当前无新 PR\"\n        }\n      ]\n    },\n    \"code_substance\": {\n      \"tier\": \"OK\",\n      \"evidence\": [\n        {\n          \"type\": \"ci_workflows\",\n          \"ref\": \"CI workflows 数量\",\n          \"snippet\": \"12 个 workflows，显示完整 CI 覆盖\"\n        },\n        {\n          \"type\": \"tests_location\",\n          \"ref\": \"顶层 tests/ 目录\",\n          \"snippet\": \"顶层无 tests/，但 12 个 CI workflows 暗示测试在子目录（如 python/tests/）— 需确认但暂不触发 Critical\"\n        },\n        {\n          \"type\": \"repo_structure\",\n          \"ref\": \"顶层结构\",\n          \"snippet\": \"有 .github/, .devcontainer/, CONTRIBUTING.md, SECURITY.md 等工程化配置，非单文件项目\"\n        },\n        {\n          \"type\": \"initial_commit\",\n          \"ref\": \"初始 commit\",\n          \"snippet\": \"2020-12-04, 4481 行 / 25 文件，v0.1.0 — 正常项目启动规模，非一次性 dump\"\n        },\n        {\n          \"type\": \"readme_style\",\n          \"ref\": \"README 长度\",\n          \"snippet\": \"20790 字节，中等长度，未见明显营销化（无 '100x faster' 类 claim）\"\n        }\n      ]\n    },\n    \"adoption\": {\n      \"tier\": \"Weak\",\n      \"evidence\": [\n        {\n          \"type\": \"pypi_downloads\",\n          \"ref\": \"PyPI autogen-agentchat weekly\",\n          \"snippet\": \"356,673 weekly downloads，绝对值可观\"\n        },\n        {\n          \"type\": \"downloads_per_star_per_week\",\n          \"ref\": \"加权 dl/★/wk\",\n          \"snippet\": \"6.2 dl/★/wk（仅 PyPI 1.0 权重参与）— 远低于 OK 阈值 30，显示 57k stars 中大量是关注度而非真实使用\"\n        },\n        {\n          \"type\": \"code_search\",\n          \"ref\": \"GitHub Code Search\",\n          \"snippet\": \"from autogen_agentchat: 1,172 文件 — 相对 57k stars 偏低（langchain 同量级 stars 有 10 万+ 引用）\"\n        },\n        {\n          \"type\": \"readme_mentions\",\n          \"ref\": \"README mentions\",\n          \"snippet\": \"47,552 mentions — 高于代码引用，说明讨论度 > 实际集成度\"\n        },\n        {\n          \"type\": \"limitation\",\n          \"ref\": \"数据源限制\",\n          \"snippet\": \"GitHub Releases 无资产下载，Clone count 不可获取 — 但 PyPI 数据已足够说明问题\"\n        }\n      ]\n    },\n    \"community\": {\n      \"tier\": \"OK\",\n      \"sub\": {\n        \"maintainer_composition\": {\n          \"tier\": \"OK\",\n          \"evidence\": [\n            {\n              \"type\": \"top_contributor_concentration\",\n              \"ref\": \"Top 3 / Top 10 占比\",\n              \"snippet\": \"Top3=41.3%, Top10=66.1% — 在 30%-70% 区间，符合 OK 档位\"\n            },\n            {\n              \"type\": \"org_diversity\",\n              \"ref\": \"Top 5 contributors\",\n              \"snippet\": \"ekzhu, jackgerrits, sonichi, skzhang1, rysweet — 全部是 @microsoft.com 邮箱（从 commit author 推断），单一组织主导\"\n            },\n            {\n              \"type\": \"external_contributors\",\n              \"ref\": \"Mentionable users\",\n              \"snippet\": \"571 mentionable users，但 Top10 占 66.1% 说明外部贡献者参与度有限\"\n            }\n          ]\n        },\n        \"adoption_density\": {\n          \"tier\": \"Weak\",\n          \"evidence\": [\n            {\n              \"type\": \"reference\",\n              \"ref\": \"复用 Adoption 维度结果\",\n              \"snippet\": \"加权 dl/★/wk = 6.2，触发 Weak 档位（< 30 阈值）\"\n            }\n          ]\n        }\n      }\n    },\n    \"differentiation\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"innovation\",\n          \"ref\": \"README 与 issue 采样\",\n          \"snippet\": \"AutoGen 是最早提出 multi-agent conversation 范式的框架之一（2023-08），有原创方法论（conversable agents + group chat）\"\n        },\n        {\n          \"type\": \"ecosystem_position\",\n          \"ref\": \"竞品对比\",\n          \"snippet\": \"与 langchain/crewAI 等相比，AutoGen 专注 agent-to-agent 协作而非单 agent 工具链，有清晰差异化\"\n        },\n        {\n          \"type\": \"microsoft_backing\",\n          \"ref\": \"组织背书\",\n          \"snippet\": \"microsoft/ org 下项目，有企业级支持背书（虽然当前维护减速）\"\n        },\n        {\n          \"type\": \"real_problem\",\n          \"ref\": \"Issue 关键词\",\n          \"snippet\": \"13/50 issue 含 production/deploy/integrate 关键词（26%），说明解决真实场景问题\"\n        }\n      ]\n    },\n    \"trajectory\": {\n      \"modifier\": \"-\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_deceleration\",\n          \"ref\": \"30d/90d/365d 比例\",\n          \"snippet\": \"30d=0, 90d=3, 365d=168 — 30d 占 90d 0%（远低于 33% 减速阈值），明确减速信号\"\n        },\n        {\n          \"type\": \"release_gap\",\n          \"ref\": \"最近 release 时间\",\n          \"snippet\": \"最后 release 2025-09-30，距快照 7.3 个月，结合 30d 零 commit 显示 release 节奏停滞\"\n        },\n        {\n          \"type\": \"issue_backlog\",\n          \"ref\": \"无人类响应 issue 占比\",\n          \"snippet\": \"23/50 issue 无人类响应（46%），从历史 40.6h 中位响应恶化为近期大量无响应\"\n        }\n      ]\n    }\n  },\n  \"low_substance_signals\": [\n    \"no_top_level_tests\"\n  ],\n  \"ai_collab_health\": \"0\",\n  \"red_flags\": [\n    \"30d 零 commit + 90d 仅 3 次提交，显示维护节奏严重减速\",\n    \"最后 release 距快照 7.3 个月，结合 30d 零 commit 暗示项目进入维护模式或停滞\",\n    \"下载密度 6.2 dl/★/wk 远低于同量级项目（langchain ~200），57k stars 中大量是 2023-2024 早期热度残留\",\n    \"23/50 issue 无人类响应（46%），接近 bot 全接管风险阈值（60%）\"\n  ],\n  \"data_sources_used\": [\n    \"GitHub API (commits, contributors, issues, PRs)\",\n    \"PyPI weekly downloads (autogen-agentchat)\",\n    \"GitHub Code Search (from autogen_agentchat, README mentions)\"\n  ],\n  \"data_sources_unavailable\": [\n    \"GitHub Clone count (仅管理员可见)\",\n    \"GitHub Releases asset downloads (无 release 资产)\",\n    \"Docker Hub pulls (项目未发布容器镜像)\",\n    \"Homebrew analytics (非 CLI 工具)\"\n  ]\n}\n```",
+  "_model": "anthropic/claude-sonnet-4.5"
+}

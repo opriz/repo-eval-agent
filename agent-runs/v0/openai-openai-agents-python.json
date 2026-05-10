@@ -1,0 +1,188 @@
+{
+  "project": "openai/openai-agents-python",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Healthy",
+  "headline": "OpenAI 官方 Python Agent SDK，高频维护 + 超强采用密度（274.6 dl/★/wk），工程闭环完整，唯社区集中度略高",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "commit_velocity",
+          "ref": "30d/90d/365d commits",
+          "snippet": "209 / 465 / 1133 commits，节奏稳定加速（30d 占 90d 44.9%）"
+        },
+        {
+          "type": "release_cadence",
+          "ref": "releases",
+          "snippet": "97 个 release，最近 v0.17.0 @ 2026-05-08（2 天前），高频迭代"
+        },
+        {
+          "type": "issue_response",
+          "ref": "issue 响应时间",
+          "snippet": "首次人类响应中位 2.2h，远低于 48h OK 阈值"
+        },
+        {
+          "type": "pr_merge",
+          "ref": "PR merge 时长",
+          "snippet": "PR merge 中位 6.9h，低于 24h OK 阈值"
+        },
+        {
+          "type": "contributor_diversity",
+          "ref": "top3/top10 占比",
+          "snippet": "Top3 61.1%（略高但可接受），Top10 75.6%，核心团队稳定"
+        }
+      ]
+    },
+    "code_substance": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "test_coverage",
+          "ref": "顶层结构",
+          "snippet": "✅ 顶层 tests/ 目录存在"
+        },
+        {
+          "type": "ci_workflows",
+          "ref": "CI workflows",
+          "snippet": "9 个 CI workflows，完整自动化"
+        },
+        {
+          "type": "engineering_artifacts",
+          "ref": "顶层文件",
+          "snippet": "AGENTS.md + CLAUDE.md + PLANS.md + docs/ + examples/，工程化痕迹齐全"
+        },
+        {
+          "type": "initial_commit",
+          "ref": "初始 commit",
+          "snippet": "37387 行 / 300 文件，疑似从内部仓库迁移（OpenAI 官方项目常见模式），非一次性 LLM dump"
+        },
+        {
+          "type": "monorepo_structure",
+          "ref": "仓库结构",
+          "snippet": "docs/ + examples/ + tests/ 完整分离，标准 Python 包结构"
+        }
+      ]
+    },
+    "adoption": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "pypi_downloads",
+          "ref": "PyPI weekly downloads",
+          "snippet": "7,173,524 weekly downloads（openai-agents 包）"
+        },
+        {
+          "type": "adoption_density",
+          "ref": "加权 dl/★/wk",
+          "snippet": "274.6 downloads/star/week，远超 Strong 阈值（200）"
+        },
+        {
+          "type": "code_search",
+          "ref": "GitHub 代码搜索",
+          "snippet": "`from agents` 命中 43,584 文件，README mentions 1,472 次"
+        },
+        {
+          "type": "limitation",
+          "ref": "数据源限制",
+          "snippet": "⚠️ GitHub Clone count 不可获取（API 限制），但 PyPI 数据已足够说明真实采用"
+        }
+      ]
+    },
+    "community": {
+      "tier": "OK",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Weak",
+          "evidence": [
+            {
+              "type": "top_contributor_concentration",
+              "ref": "top3 占比",
+              "snippet": "Top3 占比 61.1%（seratch 381 + rm-openai 291 + adityasingh2400 36），略高于 OK 上限（60%）"
+            },
+            {
+              "type": "organization_affiliation",
+              "ref": "贡献者组织",
+              "snippet": "Top5 中 seratch + rm-openai + adityasingh2400 均为 OpenAI 员工（邮箱/GitHub org 推断），公司主导明显"
+            },
+            {
+              "type": "external_contributors",
+              "ref": "外部贡献者",
+              "snippet": "Top10 中外部贡献者 < 3 个，触发 Weak 条件"
+            }
+          ]
+        },
+        "adoption_density": {
+          "tier": "Strong",
+          "evidence": [
+            {
+              "type": "reference",
+              "ref": "复用 §4.3 结果",
+              "snippet": "加权 dl/★/wk = 274.6，Strong 档"
+            }
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "official_sdk",
+          "ref": "项目定位",
+          "snippet": "OpenAI 官方 Python Agent SDK，一方地位无可替代"
+        },
+        {
+          "type": "unique_value",
+          "ref": "差异化",
+          "snippet": "与 langchain/llama_index 等三方框架不同，本项目是 OpenAI API 的官方封装，集成度最高"
+        },
+        {
+          "type": "ecosystem_position",
+          "ref": "生态位",
+          "snippet": "43,584 个 `from agents` 引用 + 1,472 README mentions，已成为 OpenAI Agent 开发的事实标准"
+        },
+        {
+          "type": "engineering_docs",
+          "ref": "方法论",
+          "snippet": "AGENTS.md + CLAUDE.md + PLANS.md 说明有系统化设计思路，非简单封装"
+        }
+      ]
+    },
+    "trajectory": {
+      "modifier": "+",
+      "evidence": [
+        {
+          "type": "commit_acceleration",
+          "ref": "30d/90d 比例",
+          "snippet": "30d 209 commits 占 90d 465 的 44.9%，显示加速趋势（稳定应为 33%）"
+        },
+        {
+          "type": "release_frequency",
+          "ref": "release 节奏",
+          "snippet": "97 个 release / 14 个月 ≈ 7 次/月，高频迭代持续"
+        },
+        {
+          "type": "adoption_growth",
+          "ref": "PyPI 下载",
+          "snippet": "717 万周下载量，对于 2025-03 创建的项目属极快增长"
+        }
+      ]
+    }
+  },
+  "low_substance_signals": [],
+  "ai_collab_health": "+1",
+  "red_flags": [],
+  "data_sources_used": [
+    "GitHub API (commits, issues, PRs, contributors)",
+    "PyPI weekly downloads (openai-agents)",
+    "GitHub Code Search (`from agents`, README mentions)",
+    "Manual inspection (AGENTS.md, CLAUDE.md, tests/, CI workflows)"
+  ],
+  "data_sources_unavailable": [
+    "GitHub Clone count (API 限制，仅管理员可见)",
+    "GitHub Releases asset downloads (无 release 资产)"
+  ],
+  "_raw_response": "```json\n{\n  \"project\": \"openai/openai-agents-python\",\n  \"snapshot_date\": \"2026-05-10\",\n  \"verdict\": \"Healthy\",\n  \"headline\": \"OpenAI 官方 Python Agent SDK，高频维护 + 超强采用密度（274.6 dl/★/wk），工程闭环完整，唯社区集中度略高\",\n  \"dimensions\": {\n    \"maintenance\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_velocity\",\n          \"ref\": \"30d/90d/365d commits\",\n          \"snippet\": \"209 / 465 / 1133 commits，节奏稳定加速（30d 占 90d 44.9%）\"\n        },\n        {\n          \"type\": \"release_cadence\",\n          \"ref\": \"releases\",\n          \"snippet\": \"97 个 release，最近 v0.17.0 @ 2026-05-08（2 天前），高频迭代\"\n        },\n        {\n          \"type\": \"issue_response\",\n          \"ref\": \"issue 响应时间\",\n          \"snippet\": \"首次人类响应中位 2.2h，远低于 48h OK 阈值\"\n        },\n        {\n          \"type\": \"pr_merge\",\n          \"ref\": \"PR merge 时长\",\n          \"snippet\": \"PR merge 中位 6.9h，低于 24h OK 阈值\"\n        },\n        {\n          \"type\": \"contributor_diversity\",\n          \"ref\": \"top3/top10 占比\",\n          \"snippet\": \"Top3 61.1%（略高但可接受），Top10 75.6%，核心团队稳定\"\n        }\n      ]\n    },\n    \"code_substance\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"test_coverage\",\n          \"ref\": \"顶层结构\",\n          \"snippet\": \"✅ 顶层 tests/ 目录存在\"\n        },\n        {\n          \"type\": \"ci_workflows\",\n          \"ref\": \"CI workflows\",\n          \"snippet\": \"9 个 CI workflows，完整自动化\"\n        },\n        {\n          \"type\": \"engineering_artifacts\",\n          \"ref\": \"顶层文件\",\n          \"snippet\": \"AGENTS.md + CLAUDE.md + PLANS.md + docs/ + examples/，工程化痕迹齐全\"\n        },\n        {\n          \"type\": \"initial_commit\",\n          \"ref\": \"初始 commit\",\n          \"snippet\": \"37387 行 / 300 文件，疑似从内部仓库迁移（OpenAI 官方项目常见模式），非一次性 LLM dump\"\n        },\n        {\n          \"type\": \"monorepo_structure\",\n          \"ref\": \"仓库结构\",\n          \"snippet\": \"docs/ + examples/ + tests/ 完整分离，标准 Python 包结构\"\n        }\n      ]\n    },\n    \"adoption\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"pypi_downloads\",\n          \"ref\": \"PyPI weekly downloads\",\n          \"snippet\": \"7,173,524 weekly downloads（openai-agents 包）\"\n        },\n        {\n          \"type\": \"adoption_density\",\n          \"ref\": \"加权 dl/★/wk\",\n          \"snippet\": \"274.6 downloads/star/week，远超 Strong 阈值（200）\"\n        },\n        {\n          \"type\": \"code_search\",\n          \"ref\": \"GitHub 代码搜索\",\n          \"snippet\": \"`from agents` 命中 43,584 文件，README mentions 1,472 次\"\n        },\n        {\n          \"type\": \"limitation\",\n          \"ref\": \"数据源限制\",\n          \"snippet\": \"⚠️ GitHub Clone count 不可获取（API 限制），但 PyPI 数据已足够说明真实采用\"\n        }\n      ]\n    },\n    \"community\": {\n      \"tier\": \"OK\",\n      \"sub\": {\n        \"maintainer_composition\": {\n          \"tier\": \"Weak\",\n          \"evidence\": [\n            {\n              \"type\": \"top_contributor_concentration\",\n              \"ref\": \"top3 占比\",\n              \"snippet\": \"Top3 占比 61.1%（seratch 381 + rm-openai 291 + adityasingh2400 36），略高于 OK 上限（60%）\"\n            },\n            {\n              \"type\": \"organization_affiliation\",\n              \"ref\": \"贡献者组织\",\n              \"snippet\": \"Top5 中 seratch + rm-openai + adityasingh2400 均为 OpenAI 员工（邮箱/GitHub org 推断），公司主导明显\"\n            },\n            {\n              \"type\": \"external_contributors\",\n              \"ref\": \"外部贡献者\",\n              \"snippet\": \"Top10 中外部贡献者 < 3 个，触发 Weak 条件\"\n            }\n          ]\n        },\n        \"adoption_density\": {\n          \"tier\": \"Strong\",\n          \"evidence\": [\n            {\n              \"type\": \"reference\",\n              \"ref\": \"复用 §4.3 结果\",\n              \"snippet\": \"加权 dl/★/wk = 274.6，Strong 档\"\n            }\n          ]\n        }\n      }\n    },\n    \"differentiation\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"official_sdk\",\n          \"ref\": \"项目定位\",\n          \"snippet\": \"OpenAI 官方 Python Agent SDK，一方地位无可替代\"\n        },\n        {\n          \"type\": \"unique_value\",\n          \"ref\": \"差异化\",\n          \"snippet\": \"与 langchain/llama_index 等三方框架不同，本项目是 OpenAI API 的官方封装，集成度最高\"\n        },\n        {\n          \"type\": \"ecosystem_position\",\n          \"ref\": \"生态位\",\n          \"snippet\": \"43,584 个 `from agents` 引用 + 1,472 README mentions，已成为 OpenAI Agent 开发的事实标准\"\n        },\n        {\n          \"type\": \"engineering_docs\",\n          \"ref\": \"方法论\",\n          \"snippet\": \"AGENTS.md + CLAUDE.md + PLANS.md 说明有系统化设计思路，非简单封装\"\n        }\n      ]\n    },\n    \"trajectory\": {\n      \"modifier\": \"+\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_acceleration\",\n          \"ref\": \"30d/90d 比例\",\n          \"snippet\": \"30d 209 commits 占 90d 465 的 44.9%，显示加速趋势（稳定应为 33%）\"\n        },\n        {\n          \"type\": \"release_frequency\",\n          \"ref\": \"release 节奏\",\n          \"snippet\": \"97 个 release / 14 个月 ≈ 7 次/月，高频迭代持续\"\n        },\n        {\n          \"type\": \"adoption_growth\",\n          \"ref\": \"PyPI 下载\",\n          \"snippet\": \"717 万周下载量，对于 2025-03 创建的项目属极快增长\"\n        }\n      ]\n    }\n  },\n  \"low_substance_signals\": [],\n  \"ai_collab_health\": \"+1\",\n  \"red_flags\": [],\n  \"data_sources_used\": [\n    \"GitHub API (commits, issues, PRs, contributors)\",\n    \"PyPI weekly downloads (openai-agents)\",\n    \"GitHub Code Search (`from agents`, README mentions)\",\n    \"Manual inspection (AGENTS.md, CLAUDE.md, tests/, CI workflows)\"\n  ],\n  \"data_sources_unavailable\": [\n    \"GitHub Clone count (API 限制，仅管理员可见)\",\n    \"GitHub Releases asset downloads (无 release 资产)\"\n  ]\n}\n```",
+  "_model": "anthropic/claude-sonnet-4.5"
+}

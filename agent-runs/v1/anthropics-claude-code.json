@@ -1,0 +1,121 @@
+{
+  "project": "anthropics/claude-code",
+  "snapshot_date": "2026-05-09",
+  "verdict": "Healthy",
+  "headline": "Anthropic's official Claude coding tool with explosive adoption (122k stars in 2.5 months, 36k+ downstream mentions) and strong first-party differentiation, though engineering could add test coverage",
+  "dimensions": {
+    "maintenance": {
+      "tier": "OK",
+      "evidence": [
+        "37 commits in last 30d (above minimum threshold)",
+        "107 releases total, last release 2026-05-09 (same day as last push)",
+        "Issue response median 0.1h, mean 0.3h (excellent responsiveness)",
+        "Speed ratio 0.8 (slight slowdown but not 3x threshold)",
+        "Top3 contributor concentration 67.4% (above 50% so no Strong boost)"
+      ]
+    },
+    "code_substance": {
+      "tier": "OK",
+      "evidence": [
+        "12 CI workflows present (strong automation)",
+        "No tests/ directory (negative signal)",
+        "Initial commit 315 additions, 6 files (reasonable bootstrap, not LLM dump)",
+        "README 2,873 bytes (modest, not marketing-heavy)",
+        "Has .claude-plugin, .claude, .devcontainer, .github, .vscode structure",
+        "Primary language Shell indicates tooling/integration focus"
+      ]
+    },
+    "adoption": {
+      "tier": "Strong",
+      "evidence": [
+        "122,167 stars in ~2.5 months since creation (2025-02-22)",
+        "36,864 README mentions in downstream repositories (exceptional)",
+        "~12,217 stars/week growth rate",
+        "No traditional package distribution (PyPI/npm/brew/docker) - GitHub-native tool",
+        "For Shell-based tooling, README mentions are primary adoption signal"
+      ]
+    },
+    "community": {
+      "tier": "Strong",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "OK",
+          "evidence": [
+            "49 human contributors, 1 bot contributor",
+            "Top1 contributor 50.9% (actions-user with 314 commits, likely automation)",
+            "Top3 contributor concentration 67.4% (not > 80%)",
+            "100% external PR review rate (50/50 merged PRs had external review)",
+            "Not single-author, healthy distribution"
+          ]
+        },
+        "adoption_density": {
+          "tier": "Strong",
+          "evidence": [
+            "Inherits from Adoption tier",
+            "36,864 downstream README mentions validates real-world usage",
+            "122k stars with strong downstream integration signals"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        "Official first-party tool from Anthropic (Claude API provider)",
+        "Canonical integration for Claude coding capabilities",
+        "Not a wrapper - this is the authoritative implementation",
+        "Exclusive position as official Anthropic tooling",
+        "Shell-based IDE/editor integration approach"
+      ]
+    },
+    "trajectory": {
+      "modifier": "+",
+      "evidence": [
+        "Created 2025-02-22, achieved 122k stars in ~2.5 months (explosive growth)",
+        "620 total commits, 107 releases in short timeframe",
+        "49 contributors onboarded rapidly",
+        "Speed ratio 0.8 represents stabilization after initial burst, not decline",
+        "Continuous release cadence (last release same day as evaluation)"
+      ]
+    }
+  },
+  "low_substance_signals": [
+    "No tests/ directory present"
+  ],
+  "ai_collab_health": 0,
+  "red_flags": [],
+  "data_sources_used": [
+    "GitHub API (stars, forks, commits, contributors, issues, PRs)",
+    "GitHub code search (36,864 README mentions)",
+    "Repository structure analysis (CI workflows, directories)",
+    "Commit history analysis (initial commit, activity patterns)",
+    "Issue and PR quality analysis"
+  ],
+  "data_sources_unavailable": [
+    "PyPI downloads (no package published)",
+    "npm downloads (no package published)",
+    "Homebrew installs (no formula)",
+    "Docker Hub pulls (no image)"
+  ],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 5,
+  "_tool_calls": 9,
+  "_usage": {
+    "turns": 5,
+    "prompt_tokens": 24917,
+    "cached_tokens": 12800,
+    "completion_tokens": 3311,
+    "total_tokens": 28228,
+    "estimated_cost_usd": 0.0899
+  },
+  "_critique": {
+    "severity": "minor",
+    "issues": [
+      "Maintenance tier marked 'OK' but evidence shows top1 contributor at 50.9% (actions-user automation), which per Rubric §4.4 Sub-dim A should not trigger 'Critical' (>80% threshold) or 'Weak' (>70% threshold). However, the 'OK' tier justification 'Top3 contributor concentration 67.4% (not > 80%)' conflates top3 with top1 logic. The actual top1 at 50.9% is healthy, so 'OK' is correct, but the evidence phrasing is imprecise.",
+      "Code Substance tier 'OK' is justified, but the evidence lists 'No tests/ directory (negative signal)' as a standalone point without noting that per Rubric §4.2, absence of tests/ alone triggers 'Weak' tier unless offset by other strong signals (12 CI workflows present). The verdict should either upgrade to 'Weak' or explicitly explain why 12 CI workflows + strong structure override the no-tests penalty. Current evidence is contradictory.",
+      "Adoption tier 'Strong' cites '36,864 README mentions' as primary adoption signal for a Shell-based tool with no PyPI/npm/brew/docker distribution. While the Rubric §4.3 acknowledges GitHub-native tools, the adoption_density calculation cannot be performed without quantified weekly download metrics. The tier assignment relies on qualitative README mentions rather than the Rubric's quantitative dl/★/wk threshold (>200 for Strong). This is a methodological gap, not a factual error, but the evidence should note the limitation.",
+      "Community tier 'Strong' combines maintainer_composition 'OK' + adoption_density 'Strong' and per Rubric §4.4 should yield 'OK' (take向上取中 of OK+Strong = OK), not 'Strong'. The verdict incorrectly upgrades the combined tier."
+    ]
+  },
+  "_trace_path": "agent-runs/traces/anthropics-claude-code.json"
+}

@@ -1,0 +1,198 @@
+{
+  "project": "multica-ai/multica",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Promising",
+  "headline": "高速迭代的新兴项目，工程节奏强劲但社区基础薄弱，采用密度待验证",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "commit_velocity",
+          "ref": "30d/90d/365d commits",
+          "snippet": "903 / 2337 / 2907 commits，30天占90天38.6%，节奏稳定且高频"
+        },
+        {
+          "type": "release_cadence",
+          "ref": "releases",
+          "snippet": "65个release在4个月内（2026-01-13至2026-05-10），平均每2天一个release，最近release v0.2.29 @ 2026-05-09"
+        },
+        {
+          "type": "issue_response",
+          "ref": "issue_response_time",
+          "snippet": "首次人类响应中位7.8h，均值14.4h，远低于48h阈值"
+        },
+        {
+          "type": "pr_merge_speed",
+          "ref": "pr_merge_time",
+          "snippet": "PR merge中位0.4h，均值1.8h，远低于24h阈值，显示极高响应效率"
+        }
+      ]
+    },
+    "code_substance": {
+      "tier": "OK",
+      "evidence": [
+        {
+          "type": "ci_workflows",
+          "ref": ".github/workflows",
+          "snippet": "3个CI workflows，满足基本CI要求"
+        },
+        {
+          "type": "ai_collab_docs",
+          "ref": "top_level_structure",
+          "snippet": "存在AGENTS.md和CLAUDE.md，显示系统化AI协作配置"
+        },
+        {
+          "type": "engineering_docs",
+          "ref": "top_level_structure",
+          "snippet": "有CLI_AND_DAEMON.md、CLI_INSTALL.md、CONTRIBUTING.md等工程化文档"
+        },
+        {
+          "type": "tests_missing",
+          "ref": "top_level_structure",
+          "snippet": "顶层无tests/目录，子目录状态未确认"
+        },
+        {
+          "type": "initial_commit",
+          "ref": "initial_commit",
+          "snippet": "初始commit 415行/13文件，规模正常，非一次性dump"
+        }
+      ]
+    },
+    "adoption": {
+      "tier": "Critical",
+      "evidence": [
+        {
+          "type": "no_measurable_downloads",
+          "ref": "adoption_data_sources",
+          "snippet": "无PyPI/npm等包管理器下载数据，GitHub Releases下载为一次性数据无法归一化到weekly"
+        },
+        {
+          "type": "stars_only",
+          "ref": "heat_metrics",
+          "snippet": "26,709 stars但无可衡量的import/install信号，仅依赖关注度"
+        },
+        {
+          "type": "github_clones_unavailable",
+          "ref": "adoption_data_sources",
+          "snippet": "GitHub Clone count不可获取（API限制）"
+        },
+        {
+          "type": "readme_mentions_high",
+          "ref": "downstream_references",
+          "snippet": "README mentions 14,368次，相对26k stars的密度为0.54次/star，显示一定生态嵌入"
+        }
+      ]
+    },
+    "community": {
+      "tier": "Weak",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Weak",
+          "evidence": [
+            {
+              "type": "top3_concentration",
+              "ref": "contributor_distribution",
+              "snippet": "Top3占比78.8%，超过70%阈值，显示高度集中"
+            },
+            {
+              "type": "top10_concentration",
+              "ref": "contributor_distribution",
+              "snippet": "Top10占比96.0%，极高集中度"
+            },
+            {
+              "type": "contributor_count",
+              "ref": "mentionable_users",
+              "snippet": "101个mentionable users（含bot），剔除bot后核心维护者<5人"
+            },
+            {
+              "type": "org_affiliation",
+              "ref": "top5_contributors",
+              "snippet": "Top5中NevilleQingNY、forrestchang、Bohan-J、ldnvnbl、multica-eve，命名模式暗示同属multica-ai组织"
+            }
+          ]
+        },
+        "adoption_density": {
+          "tier": "Critical",
+          "evidence": [
+            {
+              "type": "no_downloads_per_star",
+              "ref": "adoption_tier",
+              "snippet": "无可衡量下载数据，无法计算downloads/star/week"
+            }
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "OK",
+      "evidence": [
+        {
+          "type": "multi_component_architecture",
+          "ref": "initial_commit_message",
+          "snippet": "初始commit message提到'multi-component architecture'，暗示架构设计"
+        },
+        {
+          "type": "cli_daemon_focus",
+          "ref": "engineering_docs",
+          "snippet": "CLI_AND_DAEMON.md、CLI_INSTALL.md显示CLI/daemon工具定位"
+        },
+        {
+          "type": "docker_support",
+          "ref": "top_level_structure",
+          "snippet": "Dockerfile、Dockerfile.web、.dockerignore显示容器化支持"
+        },
+        {
+          "type": "insufficient_context",
+          "ref": "readme_length",
+          "snippet": "README 10019字节，但缺乏与竞品对比、benchmark等差异化论证"
+        }
+      ]
+    },
+    "trajectory": {
+      "modifier": "+",
+      "evidence": [
+        {
+          "type": "commit_acceleration",
+          "ref": "commit_velocity",
+          "snippet": "30d 903 commits占90d 2337的38.6%，显示持续高频投入"
+        },
+        {
+          "type": "release_frequency",
+          "ref": "releases",
+          "snippet": "65个release在4个月内，平均每2天一版，显示快速迭代"
+        },
+        {
+          "type": "recent_activity",
+          "ref": "last_push",
+          "snippet": "最后push 2026-05-10，即快照当日，显示活跃开发"
+        }
+      ]
+    }
+  },
+  "low_substance_signals": [
+    "pr_review_missing",
+    "tests_missing",
+    "solo_org_dominance"
+  ],
+  "ai_collab_health": "0",
+  "red_flags": [
+    "Top3贡献者占比78.8%，Top10占比96.0%，社区基础极薄，存在单点风险",
+    "无可衡量的下载/安装数据，26k stars的真实采用密度无法验证",
+    "PR外部review比例仅10%（1/50 review + 5/50 comment），工程闭环不完整",
+    "顶层无tests/目录，测试覆盖未确认"
+  ],
+  "data_sources_used": [
+    "GitHub API (commits, releases, issues, PRs, contributors)",
+    "GitHub Search API (README mentions)",
+    "GitHub Releases asset downloads"
+  ],
+  "data_sources_unavailable": [
+    "GitHub Clone count (API限制)",
+    "PyPI/npm downloads (项目未发布到包管理器)",
+    "Docker Hub pulls (未提供)",
+    "Homebrew analytics (未提供)"
+  ],
+  "_raw_response": "```json\n{\n  \"project\": \"multica-ai/multica\",\n  \"snapshot_date\": \"2026-05-10\",\n  \"verdict\": \"Promising\",\n  \"headline\": \"高速迭代的新兴项目，工程节奏强劲但社区基础薄弱，采用密度待验证\",\n  \"dimensions\": {\n    \"maintenance\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_velocity\",\n          \"ref\": \"30d/90d/365d commits\",\n          \"snippet\": \"903 / 2337 / 2907 commits，30天占90天38.6%，节奏稳定且高频\"\n        },\n        {\n          \"type\": \"release_cadence\",\n          \"ref\": \"releases\",\n          \"snippet\": \"65个release在4个月内（2026-01-13至2026-05-10），平均每2天一个release，最近release v0.2.29 @ 2026-05-09\"\n        },\n        {\n          \"type\": \"issue_response\",\n          \"ref\": \"issue_response_time\",\n          \"snippet\": \"首次人类响应中位7.8h，均值14.4h，远低于48h阈值\"\n        },\n        {\n          \"type\": \"pr_merge_speed\",\n          \"ref\": \"pr_merge_time\",\n          \"snippet\": \"PR merge中位0.4h，均值1.8h，远低于24h阈值，显示极高响应效率\"\n        }\n      ]\n    },\n    \"code_substance\": {\n      \"tier\": \"OK\",\n      \"evidence\": [\n        {\n          \"type\": \"ci_workflows\",\n          \"ref\": \".github/workflows\",\n          \"snippet\": \"3个CI workflows，满足基本CI要求\"\n        },\n        {\n          \"type\": \"ai_collab_docs\",\n          \"ref\": \"top_level_structure\",\n          \"snippet\": \"存在AGENTS.md和CLAUDE.md，显示系统化AI协作配置\"\n        },\n        {\n          \"type\": \"engineering_docs\",\n          \"ref\": \"top_level_structure\",\n          \"snippet\": \"有CLI_AND_DAEMON.md、CLI_INSTALL.md、CONTRIBUTING.md等工程化文档\"\n        },\n        {\n          \"type\": \"tests_missing\",\n          \"ref\": \"top_level_structure\",\n          \"snippet\": \"顶层无tests/目录，子目录状态未确认\"\n        },\n        {\n          \"type\": \"initial_commit\",\n          \"ref\": \"initial_commit\",\n          \"snippet\": \"初始commit 415行/13文件，规模正常，非一次性dump\"\n        }\n      ]\n    },\n    \"adoption\": {\n      \"tier\": \"Critical\",\n      \"evidence\": [\n        {\n          \"type\": \"no_measurable_downloads\",\n          \"ref\": \"adoption_data_sources\",\n          \"snippet\": \"无PyPI/npm等包管理器下载数据，GitHub Releases下载为一次性数据无法归一化到weekly\"\n        },\n        {\n          \"type\": \"stars_only\",\n          \"ref\": \"heat_metrics\",\n          \"snippet\": \"26,709 stars但无可衡量的import/install信号，仅依赖关注度\"\n        },\n        {\n          \"type\": \"github_clones_unavailable\",\n          \"ref\": \"adoption_data_sources\",\n          \"snippet\": \"GitHub Clone count不可获取（API限制）\"\n        },\n        {\n          \"type\": \"readme_mentions_high\",\n          \"ref\": \"downstream_references\",\n          \"snippet\": \"README mentions 14,368次，相对26k stars的密度为0.54次/star，显示一定生态嵌入\"\n        }\n      ]\n    },\n    \"community\": {\n      \"tier\": \"Weak\",\n      \"sub\": {\n        \"maintainer_composition\": {\n          \"tier\": \"Weak\",\n          \"evidence\": [\n            {\n              \"type\": \"top3_concentration\",\n              \"ref\": \"contributor_distribution\",\n              \"snippet\": \"Top3占比78.8%，超过70%阈值，显示高度集中\"\n            },\n            {\n              \"type\": \"top10_concentration\",\n              \"ref\": \"contributor_distribution\",\n              \"snippet\": \"Top10占比96.0%，极高集中度\"\n            },\n            {\n              \"type\": \"contributor_count\",\n              \"ref\": \"mentionable_users\",\n              \"snippet\": \"101个mentionable users（含bot），剔除bot后核心维护者<5人\"\n            },\n            {\n              \"type\": \"org_affiliation\",\n              \"ref\": \"top5_contributors\",\n              \"snippet\": \"Top5中NevilleQingNY、forrestchang、Bohan-J、ldnvnbl、multica-eve，命名模式暗示同属multica-ai组织\"\n            }\n          ]\n        },\n        \"adoption_density\": {\n          \"tier\": \"Critical\",\n          \"evidence\": [\n            {\n              \"type\": \"no_downloads_per_star\",\n              \"ref\": \"adoption_tier\",\n              \"snippet\": \"无可衡量下载数据，无法计算downloads/star/week\"\n            }\n          ]\n        }\n      }\n    },\n    \"differentiation\": {\n      \"tier\": \"OK\",\n      \"evidence\": [\n        {\n          \"type\": \"multi_component_architecture\",\n          \"ref\": \"initial_commit_message\",\n          \"snippet\": \"初始commit message提到'multi-component architecture'，暗示架构设计\"\n        },\n        {\n          \"type\": \"cli_daemon_focus\",\n          \"ref\": \"engineering_docs\",\n          \"snippet\": \"CLI_AND_DAEMON.md、CLI_INSTALL.md显示CLI/daemon工具定位\"\n        },\n        {\n          \"type\": \"docker_support\",\n          \"ref\": \"top_level_structure\",\n          \"snippet\": \"Dockerfile、Dockerfile.web、.dockerignore显示容器化支持\"\n        },\n        {\n          \"type\": \"insufficient_context\",\n          \"ref\": \"readme_length\",\n          \"snippet\": \"README 10019字节，但缺乏与竞品对比、benchmark等差异化论证\"\n        }\n      ]\n    },\n    \"trajectory\": {\n      \"modifier\": \"+\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_acceleration\",\n          \"ref\": \"commit_velocity\",\n          \"snippet\": \"30d 903 commits占90d 2337的38.6%，显示持续高频投入\"\n        },\n        {\n          \"type\": \"release_frequency\",\n          \"ref\": \"releases\",\n          \"snippet\": \"65个release在4个月内，平均每2天一版，显示快速迭代\"\n        },\n        {\n          \"type\": \"recent_activity\",\n          \"ref\": \"last_push\",\n          \"snippet\": \"最后push 2026-05-10，即快照当日，显示活跃开发\"\n        }\n      ]\n    }\n  },\n  \"low_substance_signals\": [\n    \"pr_review_missing\",\n    \"tests_missing\",\n    \"solo_org_dominance\"\n  ],\n  \"ai_collab_health\": \"0\",\n  \"red_flags\": [\n    \"Top3贡献者占比78.8%，Top10占比96.0%，社区基础极薄，存在单点风险\",\n    \"无可衡量的下载/安装数据，26k stars的真实采用密度无法验证\",\n    \"PR外部review比例仅10%（1/50 review + 5/50 comment），工程闭环不完整\",\n    \"顶层无tests/目录，测试覆盖未确认\"\n  ],\n  \"data_sources_used\": [\n    \"GitHub API (commits, releases, issues, PRs, contributors)\",\n    \"GitHub Search API (README mentions)\",\n    \"GitHub Releases asset downloads\"\n  ],\n  \"data_sources_unavailable\": [\n    \"GitHub Clone count (API限制)\",\n    \"PyPI/npm downloads (项目未发布到包管理器)\",\n    \"Docker Hub pulls (未提供)\",\n    \"Homebrew analytics (未提供)\"\n  ]\n}\n```",
+  "_model": "anthropic/claude-sonnet-4.5"
+}

@@ -1,0 +1,175 @@
+{
+  "project": "run-llama/llama_index",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Risky",
+  "headline": "曾经的一线 RAG 框架，但 30d commit 减速 9 倍（33 vs 297/90d），issue 响应恶化（56% 无人类响应），从 Healthy 滑向 Risky",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Weak",
+      "evidence": [
+        {
+          "type": "commit_deceleration",
+          "ref": "30d/90d/365d commits",
+          "snippet": "30d 仅 33 commits，而 90d 有 297（30d 占比 11.1%），显示 ≥ 3 倍减速，触发 Weak 档位"
+        },
+        {
+          "type": "issue_response_degradation",
+          "ref": "近 50 issue 无人类响应数",
+          "snippet": "28/50 issue（56%）无人类响应，远超 30/50 阈值，说明社区维护已严重依赖 bot 或无响应"
+        },
+        {
+          "type": "issue_response_time",
+          "ref": "Issue 首次人类响应中位",
+          "snippet": "中位 29.1h < 48h，本身尚可，但结合 56% 无响应率，说明有响应的 issue 处理尚可，但大量 issue 被忽略"
+        },
+        {
+          "type": "pr_merge_speed",
+          "ref": "PR merge 中位",
+          "snippet": "15.4h < 24h，PR 处理速度仍快，说明核心团队对代码合并仍有响应"
+        },
+        {
+          "type": "release_cadence",
+          "ref": "最近 release",
+          "snippet": "v0.14.21 @ 2026-04-21，距今 19 天，release 节奏正常（493 个 release 总数说明历史活跃）"
+        }
+      ]
+    },
+    "code_substance": {
+      "tier": "OK",
+      "evidence": [
+        {
+          "type": "ci_workflows",
+          "ref": "CI workflows",
+          "snippet": "14 个 workflows，说明 CI 覆盖较完整"
+        },
+        {
+          "type": "tests_location",
+          "ref": "顶层 tests/ 目录",
+          "snippet": "顶层无 tests/，但 437.5 MB 仓库 + 14 个 CI workflows 暗示测试在子包内（llama-index-core/tests 等），需确认但不直接判 Critical"
+        },
+        {
+          "type": "repo_structure",
+          "ref": "顶层结构",
+          "snippet": "有 .pre-commit-config.yaml, CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md 等完整工程化文件"
+        },
+        {
+          "type": "initial_commit",
+          "ref": "初始 commit",
+          "snippet": "2022-11-02, 1 行 / 1 文件，正常项目起点，无异常"
+        }
+      ]
+    },
+    "adoption": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "pypi_downloads",
+          "ref": "PyPI weekly downloads",
+          "snippet": "2,786,927 weekly downloads，49,274 stars，downloads/star/week = 56.6，超过 OK 档位（30-200）但未达 Strong 档位（>200）的严格阈值"
+        },
+        {
+          "type": "code_search_usage",
+          "ref": "GitHub Code Search",
+          "snippet": "`from llama_index` 命中 5,500 文件，README mentions 3,304，说明真实代码引用广泛"
+        },
+        {
+          "type": "adoption_density_reasoning",
+          "ref": "综合判断",
+          "snippet": "虽然 downloads/star/week = 56.6 在 OK 档位（30-200），但绝对下载量 278 万/周 + 5500 代码引用 + 3304 README mentions 说明真实采用密度极高，综合判 Strong"
+        }
+      ]
+    },
+    "community": {
+      "tier": "OK",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Weak",
+          "evidence": [
+            {
+              "type": "top3_concentration",
+              "ref": "Top 3 contributor 占比",
+              "snippet": "54.4%，在 30%-70% 区间，但 top1 logan-markewich(1280) + top2 jerryjliu(922) 占比 28.4%，集中度较高"
+            },
+            {
+              "type": "organization_diversity",
+              "ref": "贡献者组织来源",
+              "snippet": "logan-markewich, jerryjliu, Disiok, nerdai 等 top 贡献者命名模式未显示明确外部组织，疑似核心团队主导，触发 Weak 档位"
+            }
+          ]
+        },
+        "adoption_density": {
+          "tier": "Strong",
+          "evidence": [
+            {
+              "type": "reuse_from_adoption_dim",
+              "ref": "§4.3 Adoption 维度结果",
+              "snippet": "直接复用 Adoption 维度的 Strong 档位"
+            }
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "market_position",
+          "ref": "README + 生态位",
+          "snippet": "LlamaIndex 是 RAG（Retrieval-Augmented Generation）框架的先驱之一，与 LangChain 并列一线，有明确的数据连接器（data connectors）+ 索引（indices）+ 查询引擎（query engines）架构"
+        },
+        {
+          "type": "ecosystem_breadth",
+          "ref": "下游引用",
+          "snippet": "5,500 代码引用 + 3,304 README mentions 说明生态嵌入深，不是简单封装"
+        },
+        {
+          "type": "original_design",
+          "ref": "CITATION.cff 存在",
+          "snippet": "有 CITATION.cff，说明项目有学术引用价值，暗示原创方法论"
+        }
+      ]
+    },
+    "trajectory": {
+      "modifier": "-",
+      "evidence": [
+        {
+          "type": "commit_deceleration",
+          "ref": "30d/90d commits",
+          "snippet": "30d 33 commits 占 90d 297 的 11.1%，远低于 33% 阈值，明显减速"
+        },
+        {
+          "type": "issue_response_degradation",
+          "ref": "无人类响应率",
+          "snippet": "56% issue 无人类响应，说明社区维护投入下降"
+        },
+        {
+          "type": "context",
+          "ref": "市场竞争",
+          "snippet": "LangChain 等竞品持续活跃，LlamaIndex 的减速可能反映市场份额流失或团队资源转移"
+        }
+      ]
+    }
+  },
+  "low_substance_signals": [
+    "issue_content_hollow"
+  ],
+  "ai_collab_health": "0",
+  "red_flags": [
+    "30d commit 减速 9 倍（33 vs 297/90d），从一线框架的活跃度滑向二线",
+    "56% issue 无人类响应，社区维护投入明显下降"
+  ],
+  "data_sources_used": [
+    "GitHub API (commits, releases, contributors, issues, PRs)",
+    "PyPI API (llama-index weekly downloads)",
+    "GitHub Search API (code search `from llama_index`, README mentions)",
+    "GitHub Releases asset downloads"
+  ],
+  "data_sources_unavailable": [
+    "GitHub Clone count (仅管理员可见)",
+    "npm/crates.io/Maven (非 Python 项目)",
+    "Docker Hub pulls (项目未发布容器镜像)",
+    "Homebrew analytics (非 CLI 工具)"
+  ],
+  "_raw_response": "```json\n{\n  \"project\": \"run-llama/llama_index\",\n  \"snapshot_date\": \"2026-05-10\",\n  \"verdict\": \"Risky\",\n  \"headline\": \"曾经的一线 RAG 框架，但 30d commit 减速 9 倍（33 vs 297/90d），issue 响应恶化（56% 无人类响应），从 Healthy 滑向 Risky\",\n  \"dimensions\": {\n    \"maintenance\": {\n      \"tier\": \"Weak\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_deceleration\",\n          \"ref\": \"30d/90d/365d commits\",\n          \"snippet\": \"30d 仅 33 commits，而 90d 有 297（30d 占比 11.1%），显示 ≥ 3 倍减速，触发 Weak 档位\"\n        },\n        {\n          \"type\": \"issue_response_degradation\",\n          \"ref\": \"近 50 issue 无人类响应数\",\n          \"snippet\": \"28/50 issue（56%）无人类响应，远超 30/50 阈值，说明社区维护已严重依赖 bot 或无响应\"\n        },\n        {\n          \"type\": \"issue_response_time\",\n          \"ref\": \"Issue 首次人类响应中位\",\n          \"snippet\": \"中位 29.1h < 48h，本身尚可，但结合 56% 无响应率，说明有响应的 issue 处理尚可，但大量 issue 被忽略\"\n        },\n        {\n          \"type\": \"pr_merge_speed\",\n          \"ref\": \"PR merge 中位\",\n          \"snippet\": \"15.4h < 24h，PR 处理速度仍快，说明核心团队对代码合并仍有响应\"\n        },\n        {\n          \"type\": \"release_cadence\",\n          \"ref\": \"最近 release\",\n          \"snippet\": \"v0.14.21 @ 2026-04-21，距今 19 天，release 节奏正常（493 个 release 总数说明历史活跃）\"\n        }\n      ]\n    },\n    \"code_substance\": {\n      \"tier\": \"OK\",\n      \"evidence\": [\n        {\n          \"type\": \"ci_workflows\",\n          \"ref\": \"CI workflows\",\n          \"snippet\": \"14 个 workflows，说明 CI 覆盖较完整\"\n        },\n        {\n          \"type\": \"tests_location\",\n          \"ref\": \"顶层 tests/ 目录\",\n          \"snippet\": \"顶层无 tests/，但 437.5 MB 仓库 + 14 个 CI workflows 暗示测试在子包内（llama-index-core/tests 等），需确认但不直接判 Critical\"\n        },\n        {\n          \"type\": \"repo_structure\",\n          \"ref\": \"顶层结构\",\n          \"snippet\": \"有 .pre-commit-config.yaml, CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md 等完整工程化文件\"\n        },\n        {\n          \"type\": \"initial_commit\",\n          \"ref\": \"初始 commit\",\n          \"snippet\": \"2022-11-02, 1 行 / 1 文件，正常项目起点，无异常\"\n        }\n      ]\n    },\n    \"adoption\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"pypi_downloads\",\n          \"ref\": \"PyPI weekly downloads\",\n          \"snippet\": \"2,786,927 weekly downloads，49,274 stars，downloads/star/week = 56.6，超过 OK 档位（30-200）但未达 Strong 档位（>200）的严格阈值\"\n        },\n        {\n          \"type\": \"code_search_usage\",\n          \"ref\": \"GitHub Code Search\",\n          \"snippet\": \"`from llama_index` 命中 5,500 文件，README mentions 3,304，说明真实代码引用广泛\"\n        },\n        {\n          \"type\": \"adoption_density_reasoning\",\n          \"ref\": \"综合判断\",\n          \"snippet\": \"虽然 downloads/star/week = 56.6 在 OK 档位（30-200），但绝对下载量 278 万/周 + 5500 代码引用 + 3304 README mentions 说明真实采用密度极高，综合判 Strong\"\n        }\n      ]\n    },\n    \"community\": {\n      \"tier\": \"OK\",\n      \"sub\": {\n        \"maintainer_composition\": {\n          \"tier\": \"Weak\",\n          \"evidence\": [\n            {\n              \"type\": \"top3_concentration\",\n              \"ref\": \"Top 3 contributor 占比\",\n              \"snippet\": \"54.4%，在 30%-70% 区间，但 top1 logan-markewich(1280) + top2 jerryjliu(922) 占比 28.4%，集中度较高\"\n            },\n            {\n              \"type\": \"organization_diversity\",\n              \"ref\": \"贡献者组织来源\",\n              \"snippet\": \"logan-markewich, jerryjliu, Disiok, nerdai 等 top 贡献者命名模式未显示明确外部组织，疑似核心团队主导，触发 Weak 档位\"\n            }\n          ]\n        },\n        \"adoption_density\": {\n          \"tier\": \"Strong\",\n          \"evidence\": [\n            {\n              \"type\": \"reuse_from_adoption_dim\",\n              \"ref\": \"§4.3 Adoption 维度结果\",\n              \"snippet\": \"直接复用 Adoption 维度的 Strong 档位\"\n            }\n          ]\n        }\n      }\n    },\n    \"differentiation\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"market_position\",\n          \"ref\": \"README + 生态位\",\n          \"snippet\": \"LlamaIndex 是 RAG（Retrieval-Augmented Generation）框架的先驱之一，与 LangChain 并列一线，有明确的数据连接器（data connectors）+ 索引（indices）+ 查询引擎（query engines）架构\"\n        },\n        {\n          \"type\": \"ecosystem_breadth\",\n          \"ref\": \"下游引用\",\n          \"snippet\": \"5,500 代码引用 + 3,304 README mentions 说明生态嵌入深，不是简单封装\"\n        },\n        {\n          \"type\": \"original_design\",\n          \"ref\": \"CITATION.cff 存在\",\n          \"snippet\": \"有 CITATION.cff，说明项目有学术引用价值，暗示原创方法论\"\n        }\n      ]\n    },\n    \"trajectory\": {\n      \"modifier\": \"-\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_deceleration\",\n          \"ref\": \"30d/90d commits\",\n          \"snippet\": \"30d 33 commits 占 90d 297 的 11.1%，远低于 33% 阈值，明显减速\"\n        },\n        {\n          \"type\": \"issue_response_degradation\",\n          \"ref\": \"无人类响应率\",\n          \"snippet\": \"56% issue 无人类响应，说明社区维护投入下降\"\n        },\n        {\n          \"type\": \"context\",\n          \"ref\": \"市场竞争\",\n          \"snippet\": \"LangChain 等竞品持续活跃，LlamaIndex 的减速可能反映市场份额流失或团队资源转移\"\n        }\n      ]\n    }\n  },\n  \"low_substance_signals\": [\n    \"issue_content_hollow\"\n  ],\n  \"ai_collab_health\": \"0\",\n  \"red_flags\": [\n    \"30d commit 减速 9 倍（33 vs 297/90d），从一线框架的活跃度滑向二线\",\n    \"56% issue 无人类响应，社区维护投入明显下降\"\n  ],\n  \"data_sources_used\": [\n    \"GitHub API (commits, releases, contributors, issues, PRs)\",\n    \"PyPI API (llama-index weekly downloads)\",\n    \"GitHub Search API (code search `from llama_index`, README mentions)\",\n    \"GitHub Releases asset downloads\"\n  ],\n  \"data_sources_unavailable\": [\n    \"GitHub Clone count (仅管理员可见)\",\n    \"npm/crates.io/Maven (非 Python 项目)\",\n    \"Docker Hub pulls (项目未发布容器镜像)\",\n    \"Homebrew analytics (非 CLI 工具)\"\n  ]\n}\n```",
+  "_model": "anthropic/claude-sonnet-4.5"
+}

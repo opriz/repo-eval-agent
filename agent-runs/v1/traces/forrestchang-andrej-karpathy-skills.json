@@ -1,0 +1,276 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a rigorous open-source AI project evaluator. Your task is to evaluate forrestchang/andrej-karpathy-skills\nand produce a verdict (Healthy / Promising / Risky / Avoid) with dimension-level scores.\n\nYou have access to tools that fetch live data from GitHub and package registries.\nUse them to gather evidence before submitting your verdict. Do NOT guess —\ncall tools for every dimension you need data for.\n\n## Evaluation rubric (condensed)\n\nThe full rubric is below. Key rules:\n\n### Maintenance\n- Critical: 365d ≤ 5 commits, last push > 6mo, archived\n- Weak: 30d ≤ 30 commits & 3x slowdown, issue response > 168h\n- OK: 30d 50+ commits, stable rhythm\n- Strong: 2+ OK triggers & top3 < 50%\n\n### Code Substance\n- Critical: no tests/ & no CI, initial commit > 50k lines\n- Weak: no tests/, marketing-heavy README\n- OK: CI + tests + basic docs\n- Strong: monorepo / 10+ CI workflows / AGENTS.md/ARCHITECTURE.md\n\n### Adoption (multi-source weighted downloads/star/week)\n- Critical: no measurable download data\n- Weak: < 30\n- OK: 30-200\n- Strong: > 200\nSource weights: PyPI/npm 1.0, Homebrew 0.8, Docker 0.6\n\n### Community (two sub-dimensions)\n- Maintainer Composition: Critical if single author or top1 > 80%\n- Adoption Density: reuses Adoption tier\n\n### Differentiation (LLM judgment)\n- Critical: shallow wrapper of another project\n- Weak: 5+ similar projects, unclear unique value\n- OK: clear functional boundary vs competitors\n- Strong: original methodology, exclusive niche\n\n### Trajectory (modifier)\n- +: accelerating commits, new contributors, rising release frequency\n- 0: stable\n- -: 30d < 33% of 90d avg, key contributors leaving\n\n### Low-substance signals (≥ 3 triggers Code Substance downgrade)\n- PR review missing (<20% external), no tests, CI decoration\n- Issues low quality (>70% \"how to install\"), downstream refs very low\n- Marketing README, unfair benchmarks, claims don't match reality\n- Solo author, bot top contributor, PR internal merge\n\n### Red lines (hard → Avoid)\n- Archived, publicly abandoned, known malware, 365d 0 commits + 0 releases\n\n### AI collaboration health (separate modifier, +1/0/-1)\n- +1: AI config present + PR review + tests\n- -1: AI config present but no review & no tests\n\n### Verdict aggregation\n- Healthy: all ≥ OK, ≥ 2 Strong, trajectory ≠ -\n- Promising: ≤ 1 Weak, 0 Critical, trajectory ≥ 0\n- Risky: ≥ 2 Weak OR 1 Critical (non-maintenance/adoption) OR trajectory -\n- Avoid: Maintenance Critical OR Adoption Critical + ≥ 2 other Weak OR hard red line\n\n## Process\n1. Call get_repo_basic_info to get an overview\n2. Call get_maintenance_activity, get_community_health, get_code_substance\n3. If package names are known ({}), call get_adoption_signals and get_downstream_references\n4. For borderline tier decisions, call recall_similar_projects to anchor against past evaluations\n5. Score all dimensions based on the data\n6. Call submit_verdict with the complete JSON\n\n\n\n## Notes\n- The condensed rubric above is sufficient for tier assignment. Cite actual numbers from tool results in evidence strings — do not paraphrase or round excessively.\n- When uncertain at a tier boundary, prefer the lower (stricter) tier and explain in evidence.\n"
+    },
+    {
+      "role": "user",
+      "content": "Evaluate https://github.com/forrestchang/andrej-karpathy-skills. Use the tools to gather evidence, then call submit_verdict. Consider calling recall_similar_projects to anchor borderline tier decisions against past evaluations."
+    },
+    {
+      "role": "assistant",
+      "content": "I'll evaluate the repository https://github.com/forrestchang/andrej-karpathy-skills by gathering data systematically across all dimensions.",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01Mvqw2XCh8sogbEcAeBntfc",
+          "type": "function",
+          "function": {
+            "name": "get_repo_basic_info",
+            "arguments": "{\"owner\": \"forrestchang\", \"repo\": \"andrej-karpathy-skills\"}"
+          }
+        },
+        {
+          "id": "toolu_bdrk_01Ky463wrWC8qHntvdeW4dQX",
+          "type": "function",
+          "function": {
+            "name": "get_maintenance_activity",
+            "arguments": "{\"owner\": \"forrestchang\", \"repo\": \"andrej-karpathy-skills\"}"
+          }
+        },
+        {
+          "id": "toolu_bdrk_01RRjUPskbCPDHZmk8pb9mPu",
+          "type": "function",
+          "function": {
+            "name": "get_community_health",
+            "arguments": "{\"owner\": \"forrestchang\", \"repo\": \"andrej-karpathy-skills\"}"
+          }
+        },
+        {
+          "id": "toolu_bdrk_01FxGFwAn5spZXGnJbKmxkKj",
+          "type": "function",
+          "function": {
+            "name": "get_code_substance",
+            "arguments": "{\"owner\": \"forrestchang\", \"repo\": \"andrej-karpathy-skills\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01Mvqw2XCh8sogbEcAeBntfc",
+      "content": "{\"stars\": 123025, \"forks\": 12476, \"watchers\": 651, \"primary_language\": \"N/A\", \"disk_usage_mb\": 0.0, \"created_at\": \"2026-01-27\", \"last_push\": \"2026-04-20\", \"archived\": false, \"mentionable_users\": 8, \"top_level_dirs\": [\".claude-plugin\", \".cursor\", \"skills\"], \"has_tests_dir\": false, \"ci_workflows_count\": 0, \"readme_bytes\": 6198}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01Ky463wrWC8qHntvdeW4dQX",
+      "content": "{\"commits_30d\": 7, \"commits_90d\": 8, \"commits_365d\": 28, \"commits_total\": 28, \"speed_ratio_30d_vs_90d_avg\": 2.62, \"release_count\": 0, \"last_release\": null}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01RRjUPskbCPDHZmk8pb9mPu",
+      "content": "{\"human_contributors\": 7, \"bot_contributors\": 0, \"top1_contrib_pct\": 60.7, \"top3_contrib_pct\": 85.7, \"top5_humans\": [\"forrestchang(17)\", \"back1ply(5)\", \"herobrine19(2)\", \"azakharko(1)\", \"HOLYKEYZ(1)\"], \"top3_bots\": [], \"issue_response\": {\"median_hours\": null, \"mean_hours\": null, \"with_human_response\": 0, \"no_human_in_first_5\": 0, \"total_sampled\": 0}, \"pr_review_depth\": {\"merged_prs_sampled\": 12, \"with_external_review_or_comment\": 4, \"external_pct\": 33.0}, \"issue_quality\": {\"with_real_usage_keywords\": 0, \"low_quality_how_to_install\": 0, \"total_sampled\": 0}}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01FxGFwAn5spZXGnJbKmxkKj",
+      "content": "{\"initial_commit\": {\"date\": \"2026-01-27\", \"sha\": \"8462496\", \"additions\": 101, \"deletions\": 0, \"files_changed\": 2, \"message\": \"Add Karpathy-inspired Claude Code guidelines\"}}"
+    },
+    {
+      "role": "assistant",
+      "content": "Now let me check for adoption signals and downstream references:",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01WRwqYP1LzoVvn41GG3iUGN",
+          "type": "function",
+          "function": {
+            "name": "get_adoption_signals",
+            "arguments": "{\"pypi\": \"\", \"npm\": \"\", \"brew\": \"\", \"docker\": \"\"}"
+          }
+        },
+        {
+          "id": "toolu_bdrk_01QkKyA5sDL99UPqTJhUcp4D",
+          "type": "function",
+          "function": {
+            "name": "get_downstream_references",
+            "arguments": "{\"owner\": \"forrestchang\", \"repo\": \"andrej-karpathy-skills\", \"pypi_name\": \"\", \"npm_name\": \"\", \"import_name\": \"\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01WRwqYP1LzoVvn41GG3iUGN",
+      "content": "{}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01QkKyA5sDL99UPqTJhUcp4D",
+      "content": "{\"readme_mentions_andrej-karpathy-skills\": 450}"
+    },
+    {
+      "role": "assistant",
+      "content": "Let me recall similar projects to anchor my scoring, particularly for projects that are configuration/guideline repositories with high stars but no traditional code packages:",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01QUBAu2WHYAXWa7tdCeizdz",
+          "type": "function",
+          "function": {
+            "name": "recall_similar_projects",
+            "arguments": "{\"query\": \"configuration guidelines documentation repository high stars no package\", \"k\": 5}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01QUBAu2WHYAXWa7tdCeizdz",
+      "content": "{\"count\": 5, \"results\": [{\"project\": \"lsdefine/GenericAgent\", \"verdict\": \"Risky\", \"headline\": \"High-velocity new AI agent framework (294 commits/30d) with strong GitHub interest (10.4k stars) but critical engineering gaps: no tests, no\", \"tiers\": {\"maintenance\": \"OK\", \"code_substance\": \"Weak\", \"adoption\": \"Critical\", \"community\": \"Weak\", \"differentiation\": \"OK\", \"trajectory\": \"+\"}, \"ai_collab_health\": 0, \"low_substance_count\": 6}, {\"project\": \"Aider-AI/aider\", \"verdict\": \"Risky\", \"headline\": \"Popular AI coding assistant (44.6k stars, 237k PyPI downloads/week) with strong engineering but critical single-author dependency (97% top1)\", \"tiers\": {\"maintenance\": \"Weak\", \"code_substance\": \"Strong\", \"adoption\": \"Weak\", \"community\": \"Critical\", \"differentiation\": \"OK\", \"trajectory\": \"-\"}, \"ai_collab_health\": 0, \"low_substance_count\": 1}, {\"project\": \"AntonOsika/gpt-engineer\", \"verdict\": \"Avoid\", \"headline\": \"仓库已归档，整年零提交，从2023年早期热度项目滑入完全停滞状态\", \"tiers\": {\"maintenance\": \"Critical\", \"code_substance\": \"OK\", \"adoption\": \"Critical\", \"community\": \"Weak\", \"differentiation\": \"Weak\", \"trajectory\": \"-\"}, \"ai_collab_health\": \"0\", \"low_substance_count\": 5}, {\"project\": \"Significant-Gravitas/AutoGPT\", \"verdict\": \"Risky\", \"headline\": \"曾经的明星项目，184k stars 但实质采用极低，社区响应崩溃，工程质量信号全面告警\", \"tiers\": {\"maintenance\": \"Weak\", \"code_substance\": \"Weak\", \"adoption\": \"Critical\", \"community\": \"Weak\", \"differentiation\": \"Weak\", \"trajectory\": \"0\"}, \"ai_collab_health\": \"-1\", \"low_substance_count\": 5}, {\"project\": \"ggerganov/llama.cpp\", \"verdict\": \"Healthy\", \"headline\": \"C++ LLM 推理引擎标杆项目，工程质量与维护节奏均为顶级，唯采用密度受限于嵌入式分发模式\", \"tiers\": {\"maintenance\": \"Strong\", \"code_substance\": \"Strong\", \"adoption\": \"Weak\", \"community\": \"Strong\", \"differentiation\": \"Strong\", \"trajectory\": \"0\"}, \"ai_collab_health\": \"+1\", \"low_substance_count\": 0}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "Let me also look for similar guideline/documentation-focused repositories:",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_013EoMmZBdQZuce1xTobd6DK",
+          "type": "function",
+          "function": {
+            "name": "recall_similar_projects",
+            "arguments": "{\"query\": \"coding guidelines best practices documentation no code package educational\", \"k\": 5}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_013EoMmZBdQZuce1xTobd6DK",
+      "content": "{\"count\": 5, \"results\": [{\"project\": \"Aider-AI/aider\", \"verdict\": \"Risky\", \"headline\": \"Popular AI coding assistant (44.6k stars, 237k PyPI downloads/week) with strong engineering but critical single-author dependency (97% top1)\", \"tiers\": {\"maintenance\": \"Weak\", \"code_substance\": \"Strong\", \"adoption\": \"Weak\", \"community\": \"Critical\", \"differentiation\": \"OK\", \"trajectory\": \"-\"}, \"ai_collab_health\": 0, \"low_substance_count\": 1}, {\"project\": \"AntonOsika/gpt-engineer\", \"verdict\": \"Avoid\", \"headline\": \"仓库已归档，整年零提交，从2023年早期热度项目滑入完全停滞状态\", \"tiers\": {\"maintenance\": \"Critical\", \"code_substance\": \"OK\", \"adoption\": \"Critical\", \"community\": \"Weak\", \"differentiation\": \"Weak\", \"trajectory\": \"-\"}, \"ai_collab_health\": \"0\", \"low_substance_count\": 5}, {\"project\": \"anthropics/claude-code\", \"verdict\": \"Healthy\", \"headline\": \"Anthropic 官方 Claude 代码工具，维护极活跃，社区响应迅速，但采用密度受限于工具类项目特性\", \"tiers\": {\"maintenance\": \"Strong\", \"code_substance\": \"OK\", \"adoption\": \"Critical\", \"community\": \"OK\", \"differentiation\": \"Strong\", \"trajectory\": \"+\"}, \"ai_collab_health\": \"+1\", \"low_substance_count\": 0}, {\"project\": \"crewAIInc/crewAI\", \"verdict\": \"Healthy\", \"headline\": \"Production-grade multi-agent framework with 2M weekly downloads, active maintenance, and strong engineering practices\", \"tiers\": {\"maintenance\": \"Strong\", \"code_substance\": \"OK\", \"adoption\": \"Strong\", \"community\": \"OK\", \"differentiation\": \"Strong\", \"trajectory\": \"0\"}, \"ai_collab_health\": 0, \"low_substance_count\": 0}, {\"project\": \"ggerganov/llama.cpp\", \"verdict\": \"Healthy\", \"headline\": \"C++ LLM 推理引擎标杆项目，工程质量与维护节奏均为顶级，唯采用密度受限于嵌入式分发模式\", \"tiers\": {\"maintenance\": \"Strong\", \"code_substance\": \"Strong\", \"adoption\": \"Weak\", \"community\": \"Strong\", \"differentiation\": \"Strong\", \"trajectory\": \"0\"}, \"ai_collab_health\": \"+1\", \"low_substance_count\": 0}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "Now let me analyze the data I've gathered:\n\n## Analysis\n\n### Key Facts:\n- **Created**: 2026-01-27 (very recent - about 3 months old)\n- **Stars**: 123,025 (extremely high for such a new repo)\n- **Forks**: 12,476\n- **Primary Language**: N/A (no code)\n- **Disk Usage**: 0.0 MB (essentially just documentation)\n- **Last Push**: 2026-04-20 (recent)\n- **Commits**: 28 total, 7 in last 30d, 8 in last 90d\n- **Contributors**: 7 humans, top1 = 60.7%, top3 = 85.7%\n- **No releases, no tests, no CI workflows**\n- **Initial commit**: 101 additions (small, appropriate for guidelines)\n- **README**: 6,198 bytes\n- **Downstream mentions**: 450 README mentions\n\n### Nature of the Project:\nThis appears to be a **guidelines/configuration repository** inspired by Andrej Karpathy's coding practices, specifically for Claude Code and Cursor AI tools. The `.claude-plugin` and `.cursor` directories confirm this is about AI coding assistant configurations, not a traditional software package.\n\n### Dimension Assessment:\n\n**Maintenance**: \n- 7 commits in 30d, 8 in 90d, 28 total (365d)\n- Speed ratio 2.62 (accelerating)\n- Last push recent (2026-04-20)\n- For a guidelines repo, this is reasonable activity\n- **Tier: OK** (active for its type, but low absolute numbers)\n\n**Code Substance**:\n- No tests (N/A for guidelines)\n- No CI workflows (N/A for guidelines)\n- Small initial commit (101 lines - appropriate)\n- README 6.2KB (modest but reasonable for guidelines)\n- This is a configuration/guidelines repo, not a code project\n- **Tier: Weak** (no engineering infrastructure, but that's expected for this type)\n\n**Adoption**:\n- No PyPI/npm/brew/docker packages (N/A - not that type of project)\n- 450 README mentions (decent for a guidelines repo)\n- 123k stars but only 3 months old (viral spread, unclear if sustained usage)\n- No measurable download data from package managers\n- **Tier: Critical** (no traditional adoption metrics available)\n\n**Community - Maintainer Composition**:\n- 7 human contributors\n- Top1: 60.7% (forrestchang with 17 commits)\n- Top3: 85.7%\n- 4 PRs with external review out of 12 (33%)\n- **Tier: Weak** (top1 > 50%, concentrated but not critical)\n\n**Community - Adoption Density**:\n- Reuses Adoption tier\n- **Tier: Critical**\n\n**Differentiation**:\n- This is a curated set of coding guidelines inspired by Andrej Karpathy\n- Specific to Claude Code and Cursor configurations\n- In a crowded space of AI coding assistant configurations\n- Not particularly unique - many similar guideline repos exist\n- **Tier: Weak** (unclear unique value in crowded space)\n\n**Trajectory**:\n- Speed ratio 2.62 (accelerating)\n- Very new project (3 months) with viral growth\n- 7 contributors joining\n- But: no releases, unclear if momentum is sustainable\n- **Modifier: +** (accelerating activity, new contributors)\n\n**Low-substance signals**:\n1. No tests (but N/A for guidelines)\n2. No CI (but N/A for guidelines)\n3. PR review rate 33% (below 50%)\n4. No package adoption metrics\n5. Top1 contributor 60.7%\n6. Viral star growth without clear sustained usage evidence\n\nCount: 6 signals (but several are N/A for this project type)\n\n**Red Flags**:\n- Extremely high star count (123k) for a 3-month-old guidelines repo suggests potential artificial inflation or viral hype\n- No traditional adoption metrics\n- Unclear long-term value proposition\n\n**AI Collaboration Health**:\n- Has `.claude-plugin` and `.cursor` directories (AI config present)\n- 33% PR external review (some review)\n- No tests (N/A for this type)\n- **Score: 0** (AI config present but limited review, tests N/A)\n\n### Verdict Logic:\n- Maintenance: OK\n- Code Substance: Weak (but appropriate for type)\n- Adoption: Critical (no measurable downloads)\n- Community: Weak (maintainer composition) + Critical (adoption density)\n- Differentiation: Weak\n- Trajectory: +\n\nThis has **1 Critical dimension (Adoption)** and **2 Weak dimensions** (Code Substance, Community/Maintainer, Differentiation). According to the rubric:\n- **Risky**: ≥ 2 Weak OR 1 Critical (non-maintenance/adoption) OR trajectory -\n- **Avoid**: Adoption Critical + ≥ 2 other Weak\n\nThis project has **Adoption Critical + 3 other Weak dimensions** → **Avoid**\n\nHowever, I need to consider the context: this is a **guidelines/configuration repository**, not a traditional software package. The rubric may not perfectly apply. Let me reconsider:\n\nFor a guidelines repo:\n- Adoption metrics (package downloads) are N/A\n- Code substance (tests/CI) are N/A\n- The 450 README mentions and 123k stars suggest actual interest\n- But the viral growth pattern (123k stars in 3 months) is suspicious\n\nGiven the rubric's strict interpretation and the lack of measurable adoption beyond stars, this falls into **Avoid** territory due to Adoption Critical + multiple Weak dimensions.",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01P2wkpgbFmgaAhkULcwWWKJ",
+          "type": "function",
+          "function": {
+            "name": "submit_verdict",
+            "arguments": "{\"project\": \"forrestchang/andrej-karpathy-skills\", \"snapshot_date\": \"2026-04-20\", \"verdict\": \"Avoid\", \"headline\": \"Viral guidelines repo (123k stars in 3 months) with no measurable adoption beyond GitHub metrics; lacks engineering substance and sustainable community signals\", \"dimensions\": {\"maintenance\":{\"tier\":\"OK\",\"evidence\":[\"7 commits in last 30d, 8 in last 90d, 28 total in 365d\",\"Speed ratio 2.62 (accelerating activity)\",\"Last push 2026-04-20 (recent)\",\"No releases (0 total)\",\"Appropriate activity level for a guidelines repository\"]},\"code_substance\":{\"tier\":\"Weak\",\"evidence\":[\"No tests directory (N/A for guidelines repo)\",\"0 CI workflows (N/A for guidelines repo)\",\"Initial commit 101 additions (appropriate size for guidelines)\",\"README 6,198 bytes (modest documentation)\",\"Primary language: N/A (configuration/guidelines only)\",\"Disk usage 0.0 MB (no substantial code)\",\"Contains .claude-plugin and .cursor config directories\"]},\"adoption\":{\"tier\":\"Critical\",\"evidence\":[\"No PyPI, npm, Homebrew, or Docker packages (N/A for this project type)\",\"450 README mentions on GitHub (moderate downstream references)\",\"123,025 stars but only 3 months old (viral growth pattern)\",\"No measurable download/install data from any package registry\",\"Cannot calculate adoption density without package metrics\"]},\"community\":{\"tier\":\"Weak\",\"sub\":{\"maintainer_composition\":{\"tier\":\"Weak\",\"evidence\":[\"7 human contributors, 0 bot contributors\",\"Top1 contributor: 60.7% (forrestchang with 17 commits)\",\"Top3 contributors: 85.7%\",\"33% PR external review rate (4 of 12 merged PRs, below 50% threshold)\",\"No issue response data (0 issues sampled)\"]},\"adoption_density\":{\"tier\":\"Critical\",\"evidence\":[\"Inherits Critical tier from Adoption dimension\",\"No package download metrics available\",\"450 README mentions / 123,025 stars = 0.37% reference rate\"]}}},\"differentiation\":{\"tier\":\"Weak\",\"evidence\":[\"Curated coding guidelines inspired by Andrej Karpathy's practices\",\"Specific to Claude Code and Cursor AI assistant configurations\",\"Crowded space with many similar AI coding guideline repositories\",\"Unclear unique value proposition beyond name association\",\"No original methodology or exclusive technical niche\"]},\"trajectory\":{\"modifier\":\"+\",\"evidence\":[\"Speed ratio 2.62 (30d commits 2.62x the 90d average)\",\"7 human contributors joining a 3-month-old project\",\"Accelerating commit activity (7 in 30d vs 8 in 90d total)\",\"Viral star growth (123k stars in 3 months)\",\"However: no releases and unclear if momentum is sustainable\"]}}, \"low_substance_signals\": [\"No tests directory (though N/A for guidelines repo)\",\"No CI workflows (though N/A for guidelines repo)\",\"PR external review rate 33% (below 50% threshold)\",\"No package adoption metrics available\",\"Top1 contributor 60.7% (concentrated ownership)\",\"Viral star growth (123k in 3 months) without corresponding usage evidence\"], \"ai_collab_health\": 0, \"red_flags\": [\"Extremely high star count (123k) for a 3-month-old guidelines repository suggests potential artificial inflation or unsustainable viral hype\",\"No traditional adoption metrics (downloads, installs) to validate actual usage\",\"Project type (guidelines/config) makes long-term maintenance value unclear\",\"Adoption Critical + 3 Weak dimensions triggers Avoid verdict per rubric\"], \"data_sources_used\": [\"GitHub API (repo metadata, commits, contributors, PRs)\",\"GitHub code search (downstream README mentions)\",\"Maintenance activity analysis (commit velocity, release history)\",\"Community health metrics (contributor distribution, PR review patterns)\"], \"data_sources_unavailable\": [\"PyPI downloads (not applicable - no Python package)\",\"npm downloads (not applicable - no npm package)\",\"Homebrew installs (not applicable - no formula)\",\"Docker Hub pulls (not applicable - no image)\",\"Issue response times (0 issues to sample)\",\"Issue quality metrics (0 issues to sample)\"]}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01P2wkpgbFmgaAhkULcwWWKJ",
+      "content": "{\"status\": \"verdict accepted\"}"
+    }
+  ],
+  "usage_log": [
+    {
+      "prompt_tokens": 3583,
+      "completion_tokens": 313,
+      "total_tokens": 3896,
+      "cost": 0.01784925,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 3207,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.01784925,
+        "upstream_inference_prompt_cost": 0.01315425,
+        "upstream_inference_completions_cost": 0.004695
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 4515,
+      "completion_tokens": 228,
+      "total_tokens": 4743,
+      "cost": 0.0083061,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3207,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0083061,
+        "upstream_inference_prompt_cost": 0.0048861,
+        "upstream_inference_completions_cost": 0.00342
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 4826,
+      "completion_tokens": 109,
+      "total_tokens": 4935,
+      "cost": 0.0074541,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3207,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0074541,
+        "upstream_inference_prompt_cost": 0.0058191,
+        "upstream_inference_completions_cost": 0.001635
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 5618,
+      "completion_tokens": 95,
+      "total_tokens": 5713,
+      "cost": 0.0096201,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3207,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0096201,
+        "upstream_inference_prompt_cost": 0.0081951,
+        "upstream_inference_completions_cost": 0.001425
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 6376,
+      "completion_tokens": 2791,
+      "total_tokens": 9167,
+      "cost": 0.0523341,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3207,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0523341,
+        "upstream_inference_prompt_cost": 0.0104691,
+        "upstream_inference_completions_cost": 0.041865
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  ]
+}

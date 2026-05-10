@@ -1,0 +1,184 @@
+{
+  "project": "forrestchang/andrej-karpathy-skills",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Avoid",
+  "headline": "12万 star 的 AI 协作配置模板，但无可执行代码、无下游采用、无工程闭环——纯文档资源不适用本 Rubric",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Weak",
+      "evidence": [
+        {
+          "type": "commit_activity",
+          "ref": "30d/90d/365d commits",
+          "snippet": "7/8/28 commits，最后 push 2026-04-20，节奏极慢且 30d/90d 比例 87.5% 显示近期减速"
+        },
+        {
+          "type": "release",
+          "ref": "releases",
+          "snippet": "0 个 release，项目存在 3.5 个月但从未走过版本治理流程"
+        },
+        {
+          "type": "contributor_concentration",
+          "ref": "top3/top10",
+          "snippet": "Top3 占比 85.7%，接近单作者主导（forrestchang 17/28 commits = 60.7%）"
+        },
+        {
+          "type": "pr_merge_speed",
+          "ref": "PR merge median",
+          "snippet": "PR merge 中位 6.5h，速度尚可，但样本仅 12 个"
+        }
+      ]
+    },
+    "code_substance": {
+      "tier": "Critical",
+      "evidence": [
+        {
+          "type": "repo_structure",
+          "ref": "顶层结构",
+          "snippet": "仓库大小 0.0 MB，主语言 N/A，顶层仅 .claude-plugin/.cursor/CLAUDE.md/CURSOR.md/EXAMPLES.md/README 等配置文档，无可执行代码"
+        },
+        {
+          "type": "tests",
+          "ref": "tests/",
+          "snippet": "顶层无 tests/ 目录，且仓库结构显示无任何代码模块需要测试"
+        },
+        {
+          "type": "ci",
+          "ref": "CI workflows",
+          "snippet": "0 个 CI workflows，无自动化质量把关"
+        },
+        {
+          "type": "initial_commit",
+          "ref": "2026-01-27",
+          "snippet": "初始 commit 101 行/2 文件，内容为 'Add Karpathy-inspired Claude Code guidelines'，确认为纯文档项目"
+        }
+      ]
+    },
+    "adoption": {
+      "tier": "Critical",
+      "evidence": [
+        {
+          "type": "downloads",
+          "ref": "多源加权",
+          "snippet": "无 GitHub Releases 资产，无包管理器分发（非代码库），Clone count API 不可获取——完全无可衡量的下载/安装数据"
+        },
+        {
+          "type": "stars_only",
+          "ref": "122,751 stars",
+          "snippet": "12.2 万 star 纯属关注度信号，无对应的真实采用数据支撑"
+        },
+        {
+          "type": "readme_mentions",
+          "ref": "GitHub Code Search",
+          "snippet": "README mentions 452 次，但这是引用文档资源而非代码依赖，不构成工程意义上的 adoption"
+        }
+      ]
+    },
+    "community": {
+      "tier": "Weak",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Weak",
+          "evidence": [
+            {
+              "type": "contributor_count",
+              "ref": "mentionable users",
+              "snippet": "仅 8 个 mentionable users，核心维护者 < 5"
+            },
+            {
+              "type": "top3_concentration",
+              "ref": "top3 占比",
+              "snippet": "Top3 占比 85.7%（forrestchang 60.7% + back1ply 17.9% + herobrine19 7.1%），接近单作者主导"
+            },
+            {
+              "type": "organization",
+              "ref": "contributor emails",
+              "snippet": "Top3 贡献者无明显组织归属信息，疑似个人项目"
+            }
+          ]
+        },
+        "adoption_density": {
+          "tier": "Critical",
+          "evidence": [
+            {
+              "type": "density_calculation",
+              "ref": "§4.3",
+              "snippet": "直接复用 Adoption 维度结果：无可衡量下载数据 → Critical"
+            }
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "OK",
+      "evidence": [
+        {
+          "type": "unique_value",
+          "ref": "README 内容",
+          "snippet": "提供 Andrej Karpathy 风格的 AI 协作配置模板（CLAUDE.md/CURSOR.md），在 AI 辅助编程配置领域有明确定位"
+        },
+        {
+          "type": "competition",
+          "ref": "同类项目",
+          "snippet": "AI 协作配置模板类项目较少，但本质是文档资源而非工程项目，与传统开源项目不在同一评估维度"
+        },
+        {
+          "type": "problem_validity",
+          "ref": "解决的问题",
+          "snippet": "AI 协作配置标准化是真实需求，但 12 万 star 主要来自 Karpathy 个人影响力而非项目本身的工程价值"
+        }
+      ]
+    },
+    "trajectory": {
+      "modifier": "-",
+      "evidence": [
+        {
+          "type": "commit_trend",
+          "ref": "30d/90d ratio",
+          "snippet": "30d 7 commits / 90d 8 commits = 87.5%，显示近期活跃度集中在最近 30 天，但绝对数量极低（7 commits/月）"
+        },
+        {
+          "type": "last_activity",
+          "ref": "最后 push",
+          "snippet": "最后 push 2026-04-20，距快照日期 20 天，结合低 commit 数显示项目进入维护模式"
+        },
+        {
+          "type": "contributor_growth",
+          "ref": "新贡献者",
+          "snippet": "总 contributors 仅 8 人，90 天内无明显新增"
+        }
+      ]
+    }
+  },
+  "low_substance_signals": [
+    "no_tests",
+    "no_ci",
+    "no_release_process",
+    "no_downstream_code_usage",
+    "single_author_dominant",
+    "pr_no_external_review",
+    "zero_production_issues"
+  ],
+  "ai_collab_health": "0",
+  "red_flags": [
+    "仓库大小 0.0 MB 且主语言 N/A——确认为纯文档项目，无可执行代码",
+    "12.2 万 star 但无任何可衡量的真实采用数据（无下载、无代码引用、无生产使用 issue）——典型的关注度与实质严重脱节",
+    "0 个 release + 0 个 CI + 0 个 tests——完全未走工程化流程",
+    "README mentions 452 次但全部是引用文档资源而非代码依赖——不构成工程意义上的 adoption",
+    "项目本质是 AI 协作配置模板集合，不适用本 Rubric 的代码工程评估框架"
+  ],
+  "data_sources_used": [
+    "GitHub API (commits, contributors, PRs, issues)",
+    "GitHub Code Search (README mentions)",
+    "Repository structure analysis"
+  ],
+  "data_sources_unavailable": [
+    "GitHub Clone count (仅管理员可见)",
+    "PyPI/npm/crates.io (非代码库，无包分发)",
+    "GitHub Releases downloads (无 release 资产)",
+    "Docker Hub pulls (非容器化项目)",
+    "Homebrew analytics (非 CLI 工具)"
+  ],
+  "_raw_response": "```json\n{\n  \"project\": \"forrestchang/andrej-karpathy-skills\",\n  \"snapshot_date\": \"2026-05-10\",\n  \"verdict\": \"Avoid\",\n  \"headline\": \"12万 star 的 AI 协作配置模板，但无可执行代码、无下游采用、无工程闭环——纯文档资源不适用本 Rubric\",\n  \"dimensions\": {\n    \"maintenance\": {\n      \"tier\": \"Weak\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_activity\",\n          \"ref\": \"30d/90d/365d commits\",\n          \"snippet\": \"7/8/28 commits，最后 push 2026-04-20，节奏极慢且 30d/90d 比例 87.5% 显示近期减速\"\n        },\n        {\n          \"type\": \"release\",\n          \"ref\": \"releases\",\n          \"snippet\": \"0 个 release，项目存在 3.5 个月但从未走过版本治理流程\"\n        },\n        {\n          \"type\": \"contributor_concentration\",\n          \"ref\": \"top3/top10\",\n          \"snippet\": \"Top3 占比 85.7%，接近单作者主导（forrestchang 17/28 commits = 60.7%）\"\n        },\n        {\n          \"type\": \"pr_merge_speed\",\n          \"ref\": \"PR merge median\",\n          \"snippet\": \"PR merge 中位 6.5h，速度尚可，但样本仅 12 个\"\n        }\n      ]\n    },\n    \"code_substance\": {\n      \"tier\": \"Critical\",\n      \"evidence\": [\n        {\n          \"type\": \"repo_structure\",\n          \"ref\": \"顶层结构\",\n          \"snippet\": \"仓库大小 0.0 MB，主语言 N/A，顶层仅 .claude-plugin/.cursor/CLAUDE.md/CURSOR.md/EXAMPLES.md/README 等配置文档，无可执行代码\"\n        },\n        {\n          \"type\": \"tests\",\n          \"ref\": \"tests/\",\n          \"snippet\": \"顶层无 tests/ 目录，且仓库结构显示无任何代码模块需要测试\"\n        },\n        {\n          \"type\": \"ci\",\n          \"ref\": \"CI workflows\",\n          \"snippet\": \"0 个 CI workflows，无自动化质量把关\"\n        },\n        {\n          \"type\": \"initial_commit\",\n          \"ref\": \"2026-01-27\",\n          \"snippet\": \"初始 commit 101 行/2 文件，内容为 'Add Karpathy-inspired Claude Code guidelines'，确认为纯文档项目\"\n        }\n      ]\n    },\n    \"adoption\": {\n      \"tier\": \"Critical\",\n      \"evidence\": [\n        {\n          \"type\": \"downloads\",\n          \"ref\": \"多源加权\",\n          \"snippet\": \"无 GitHub Releases 资产，无包管理器分发（非代码库），Clone count API 不可获取——完全无可衡量的下载/安装数据\"\n        },\n        {\n          \"type\": \"stars_only\",\n          \"ref\": \"122,751 stars\",\n          \"snippet\": \"12.2 万 star 纯属关注度信号，无对应的真实采用数据支撑\"\n        },\n        {\n          \"type\": \"readme_mentions\",\n          \"ref\": \"GitHub Code Search\",\n          \"snippet\": \"README mentions 452 次，但这是引用文档资源而非代码依赖，不构成工程意义上的 adoption\"\n        }\n      ]\n    },\n    \"community\": {\n      \"tier\": \"Weak\",\n      \"sub\": {\n        \"maintainer_composition\": {\n          \"tier\": \"Weak\",\n          \"evidence\": [\n            {\n              \"type\": \"contributor_count\",\n              \"ref\": \"mentionable users\",\n              \"snippet\": \"仅 8 个 mentionable users，核心维护者 < 5\"\n            },\n            {\n              \"type\": \"top3_concentration\",\n              \"ref\": \"top3 占比\",\n              \"snippet\": \"Top3 占比 85.7%（forrestchang 60.7% + back1ply 17.9% + herobrine19 7.1%），接近单作者主导\"\n            },\n            {\n              \"type\": \"organization\",\n              \"ref\": \"contributor emails\",\n              \"snippet\": \"Top3 贡献者无明显组织归属信息，疑似个人项目\"\n            }\n          ]\n        },\n        \"adoption_density\": {\n          \"tier\": \"Critical\",\n          \"evidence\": [\n            {\n              \"type\": \"density_calculation\",\n              \"ref\": \"§4.3\",\n              \"snippet\": \"直接复用 Adoption 维度结果：无可衡量下载数据 → Critical\"\n            }\n          ]\n        }\n      }\n    },\n    \"differentiation\": {\n      \"tier\": \"OK\",\n      \"evidence\": [\n        {\n          \"type\": \"unique_value\",\n          \"ref\": \"README 内容\",\n          \"snippet\": \"提供 Andrej Karpathy 风格的 AI 协作配置模板（CLAUDE.md/CURSOR.md），在 AI 辅助编程配置领域有明确定位\"\n        },\n        {\n          \"type\": \"competition\",\n          \"ref\": \"同类项目\",\n          \"snippet\": \"AI 协作配置模板类项目较少，但本质是文档资源而非工程项目，与传统开源项目不在同一评估维度\"\n        },\n        {\n          \"type\": \"problem_validity\",\n          \"ref\": \"解决的问题\",\n          \"snippet\": \"AI 协作配置标准化是真实需求，但 12 万 star 主要来自 Karpathy 个人影响力而非项目本身的工程价值\"\n        }\n      ]\n    },\n    \"trajectory\": {\n      \"modifier\": \"-\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_trend\",\n          \"ref\": \"30d/90d ratio\",\n          \"snippet\": \"30d 7 commits / 90d 8 commits = 87.5%，显示近期活跃度集中在最近 30 天，但绝对数量极低（7 commits/月）\"\n        },\n        {\n          \"type\": \"last_activity\",\n          \"ref\": \"最后 push\",\n          \"snippet\": \"最后 push 2026-04-20，距快照日期 20 天，结合低 commit 数显示项目进入维护模式\"\n        },\n        {\n          \"type\": \"contributor_growth\",\n          \"ref\": \"新贡献者\",\n          \"snippet\": \"总 contributors 仅 8 人，90 天内无明显新增\"\n        }\n      ]\n    }\n  },\n  \"low_substance_signals\": [\n    \"no_tests\",\n    \"no_ci\",\n    \"no_release_process\",\n    \"no_downstream_code_usage\",\n    \"single_author_dominant\",\n    \"pr_no_external_review\",\n    \"zero_production_issues\"\n  ],\n  \"ai_collab_health\": \"0\",\n  \"red_flags\": [\n    \"仓库大小 0.0 MB 且主语言 N/A——确认为纯文档项目，无可执行代码\",\n    \"12.2 万 star 但无任何可衡量的真实采用数据（无下载、无代码引用、无生产使用 issue）——典型的关注度与实质严重脱节\",\n    \"0 个 release + 0 个 CI + 0 个 tests——完全未走工程化流程\",\n    \"README mentions 452 次但全部是引用文档资源而非代码依赖——不构成工程意义上的 adoption\",\n    \"项目本质是 AI 协作配置模板集合，不适用本 Rubric 的代码工程评估框架\"\n  ],\n  \"data_sources_used\": [\n    \"GitHub API (commits, contributors, PRs, issues)\",\n    \"GitHub Code Search (README mentions)\",\n    \"Repository structure analysis\"\n  ],\n  \"data_sources_unavailable\": [\n    \"GitHub Clone count (仅管理员可见)\",\n    \"PyPI/npm/crates.io (非代码库，无包分发)\",\n    \"GitHub Releases downloads (无 release 资产)\",\n    \"Docker Hub pulls (非容器化项目)\",\n    \"Homebrew analytics (非 CLI 工具)\"\n  ]\n}\n```",
+  "_model": "anthropic/claude-sonnet-4.5"
+}

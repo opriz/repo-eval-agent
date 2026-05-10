@@ -1,0 +1,114 @@
+{
+  "project": "crewAIInc/crewAI",
+  "snapshot_date": "2026-05-09",
+  "verdict": "Healthy",
+  "headline": "Leading multi-agent orchestration framework with 51k stars, strong maintenance (152 commits/30d), excellent adoption (2M PyPI downloads/week, 4k downstream imports), and healthy diverse community (98 contributors, top1 27.3%)",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Strong",
+      "evidence": [
+        "152 commits in last 30 days (well above 50 threshold)",
+        "Speed ratio 1.08 (stable, no slowdown)",
+        "187 total releases, last release 2026-05-08 (1 day ago)",
+        "Top3 contributor concentration 58.2% (reasonable distribution)",
+        "Last push 2026-05-09 (today)"
+      ]
+    },
+    "code_substance": {
+      "tier": "OK",
+      "evidence": [
+        "14 CI workflows (excellent automation infrastructure)",
+        "No tests/ directory at top level (concerning)",
+        "Initial commit clean: 1 line, not a dump",
+        "README 34,984 bytes (substantial documentation)",
+        "Organized structure: .github, docs, lib directories",
+        "227 MB disk usage indicates substantial codebase"
+      ]
+    },
+    "adoption": {
+      "tier": "OK",
+      "evidence": [
+        "PyPI: 2,004,252 downloads/week",
+        "51,063 GitHub stars",
+        "Adoption density: 39.2 downloads/star/week (in 30-200 OK range)",
+        "4,096 downstream Python import references",
+        "12,848 README mentions across GitHub"
+      ]
+    },
+    "community": {
+      "tier": "Strong",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Strong",
+          "evidence": [
+            "98 human contributors (diverse community)",
+            "Top1 contributor: 27.3% (joaomdmoura, well below 50% threshold)",
+            "Top3 contributors: 58.2% (healthy distribution)",
+            "Minimal bot activity: 2 bots with 51 total commits",
+            "Issue response median: 6.6 hours (excellent)",
+            "100% PR external review rate (50 sampled PRs)"
+          ]
+        },
+        "adoption_density": {
+          "tier": "OK",
+          "evidence": [
+            "Reuses Adoption tier",
+            "39.2 downloads/star/week places in OK range (30-200)"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "OK",
+      "evidence": [
+        "Role-based multi-agent orchestration with 'crew' metaphor",
+        "Distinct from LangChain's chain-based approach and AutoGPT's autonomous loops",
+        "Focuses on collaborative agent workflows with defined roles and tasks",
+        "Operates in crowded AI agent framework space (LangChain, AutoGen, LangGraph)",
+        "Clear functional boundary but not exclusive niche"
+      ]
+    },
+    "trajectory": {
+      "modifier": "0",
+      "evidence": [
+        "30d commits (152) vs 90d average (141.3): 1.08x ratio (slight acceleration)",
+        "Consistent release cadence: 187 releases, most recent yesterday",
+        "Stable contributor growth: 98 human contributors",
+        "No signs of slowdown or contributor exodus",
+        "Acceleration not dramatic enough for + modifier"
+      ]
+    }
+  },
+  "low_substance_signals": [],
+  "ai_collab_health": 0,
+  "red_flags": [],
+  "data_sources_used": [
+    "GitHub API",
+    "PyPI downloads",
+    "GitHub code search"
+  ],
+  "data_sources_unavailable": [],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 5,
+  "_tool_calls": 9,
+  "_usage": {
+    "turns": 5,
+    "prompt_tokens": 24821,
+    "cached_tokens": 12924,
+    "completion_tokens": 2820,
+    "total_tokens": 27641,
+    "estimated_cost_usd": 0.0819
+  },
+  "_critique": {
+    "severity": "minor",
+    "issues": [
+      "Code Substance tier marked 'OK' but evidence states 'No tests/ directory at top level (concerning)' — per Rubric §4.2, absence of tests/ without CI workflows should trigger 'Weak' tier. However, 14 CI workflows are present, which may compensate. The tier assignment is borderline but defensible; the evidence phrasing is slightly contradictory.",
+      "Trajectory modifier set to '0' with evidence stating '30d commits (152) vs 90d average (141.3): 1.08x ratio (slight acceleration)' — per Rubric §4.6, acceleration should trigger '+' modifier. The verdict acknowledges 'Acceleration not dramatic enough for + modifier' but 1.08x meets the stated condition of 'commit ratio showing acceleration'. This is a judgment call but appears to violate the rubric threshold.",
+      "Adoption tier marked 'OK' with adoption_density 39.2 downloads/star/week — per Rubric §4.3, this falls in the 30-200 OK range, which is correct. However, 2M PyPI downloads/week is exceptionally high in absolute terms and may warrant reconsideration of whether 'OK' adequately reflects the strength of adoption relative to peer projects shown in tool results (e.g., openai-agents-python at 274.6 dl/★/wk marked 'Strong'). The calculation appears correct but the tier may understate relative adoption strength."
+    ]
+  },
+  "_trace_path": "agent-runs/traces/crewAIInc-crewAI.json",
+  "_eval_args": {
+    "pypi": "crewai"
+  }
+}

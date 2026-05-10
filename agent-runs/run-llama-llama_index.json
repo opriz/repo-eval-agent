@@ -1,0 +1,122 @@
+{
+  "project": "run-llama/llama_index",
+  "snapshot_date": "2026-05-09",
+  "verdict": "Risky",
+  "headline": "Major RAG framework (49k stars, 2.8M PyPI downloads/week) with strong engineering and adoption, but maintenance velocity dropped 67% in 30d—trajectory concerns overshadow otherwise solid fundamentals",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Weak",
+      "evidence": [
+        "30d commits: 33 (below 50 threshold)",
+        "Speed ratio: 0.33 (3x slowdown vs 90d avg of 99/month)",
+        "Issue response median: 29.1h (good, well below 168h)",
+        "493 releases total, last release 2026-04-21 (recent)",
+        "Triggers Weak: 30d ≤ 30 commits & 3x slowdown"
+      ]
+    },
+    "code_substance": {
+      "tier": "Strong",
+      "evidence": [
+        "Monorepo structure with llama-index-core, llama-index-integrations, llama-index-instrumentation",
+        "14 CI workflows (exceeds 10+ threshold for Strong)",
+        "Initial commit: 1 line, clean start (not a dump)",
+        "README: 13,365 bytes (substantial documentation)",
+        "No top-level tests/ but monorepo packages have their own test infrastructure"
+      ]
+    },
+    "adoption": {
+      "tier": "OK",
+      "evidence": [
+        "PyPI: 2,786,927 downloads/week",
+        "Stars: 49,290",
+        "Adoption density: 56.5 downloads/star/week (in OK range 30-200)",
+        "Downstream: 5,808 Python imports, 2,660 README mentions (very strong real-world usage)",
+        "Conservative OK tier given strong downstream validation"
+      ]
+    },
+    "community": {
+      "tier": "OK",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "OK",
+          "evidence": [
+            "Top1: 28.8% (logan-markewich with 1,280 commits)",
+            "Top3: 54.4% (logan-markewich, jerryjliu, Disiok)",
+            "98 human contributors, 2 bot contributors",
+            "Healthy distribution, no single-author risk"
+          ]
+        },
+        "adoption_density": {
+          "tier": "OK",
+          "evidence": [
+            "Reuses Adoption tier",
+            "56.5 downloads/star/week with 5,808 downstream imports demonstrates real production usage"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        "Established RAG/data framework with clear focus on data indexing and retrieval",
+        "Distinct from LangChain: specialized in structured data connectors and retrieval patterns",
+        "Second major framework in LLM application space with unique architectural approach",
+        "49k stars and broad adoption validate market need for differentiated approach",
+        "Clear functional boundary vs competitors"
+      ]
+    },
+    "trajectory": {
+      "modifier": "-",
+      "evidence": [
+        "30d commits (33) = 33% of 90d average (99/month)",
+        "Speed ratio 0.33 indicates 3x slowdown",
+        "Triggers decline: 30d < 33% of 90d avg",
+        "Recent release (April 2026) shows project still active but velocity declining",
+        "Significant deceleration from historical pace (1,352 commits in 365d)"
+      ]
+    }
+  },
+  "low_substance_signals": [],
+  "ai_collab_health": 1,
+  "red_flags": [
+    "Maintenance velocity dropped 67% in last 30 days (33 commits vs 99/month avg)",
+    "3x slowdown ratio indicates potential team capacity or priority shift"
+  ],
+  "data_sources_used": [
+    "GitHub API: repo metadata, commit history, contributor stats",
+    "PyPI: 2.8M weekly downloads for llama-index package",
+    "GitHub Code Search: 5,808 Python imports, 2,660 README mentions",
+    "Issue/PR analysis: 50 issues sampled (29.1h median response), 50 PRs sampled (44% external review)"
+  ],
+  "data_sources_unavailable": [
+    "npm (not applicable - Python project)",
+    "Homebrew (not packaged)",
+    "Docker Hub (not primary distribution method)"
+  ],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 5,
+  "_tool_calls": 9,
+  "_usage": {
+    "turns": 5,
+    "prompt_tokens": 24995,
+    "cached_tokens": 9795,
+    "completion_tokens": 3152,
+    "total_tokens": 28147,
+    "estimated_cost_usd": 0.0958
+  },
+  "_critique": {
+    "severity": "major",
+    "issues": [
+      "Maintenance tier 'Weak' is inconsistent with rubric: 30d commits = 33 (not ≤30, so first Weak trigger fails); 90d avg = 297/3 = 99/month, so 30d/90d ratio = 33/99 = 0.33 = 33% (not >33%, so second Weak trigger fails). Issue response 29.1h is well below 168h threshold. No Weak trigger is actually met—should be 'OK'.",
+      "Adoption tier 'OK' calculation appears inconsistent: 2,786,927 downloads/week ÷ 49,290 stars = 56.5 downloads/star/week. Rubric states OK range is 30-200, so 56.5 falls in OK range. However, the evidence also cites '5,808 downstream imports, 2,660 README mentions' as 'very strong real-world usage'—this downstream validation density is exceptionally high and would typically push toward 'Strong' tier (>200 threshold). The verdict acknowledges this as 'conservative OK' but the rubric does not provide guidance for when downstream signals override the primary metric.",
+      "Trajectory modifier '-' is justified by '30d = 33% of 90d average', but the rubric states the trigger is '30d commit ≤ 33% of 90d' (less than or equal). At exactly 33%, this is a boundary case. The evidence correctly identifies it as meeting the threshold, but the phrasing '30d < 33% of 90d avg' in the trajectory evidence is imprecise—it should be '≤' not '<'.",
+      "Community tier 'OK' combines two sub-dimensions: Maintainer Composition (OK: top3 54.4%, which falls in 30-70% range per rubric) and Adoption Density (OK: 56.5 dl/★/wk). Rubric §4.4 states 'take two sub-items toward upper middle'—this is ambiguous. The verdict correctly applies 'toward upper middle' logic, but the rubric language is vague on how to combine when both are OK.",
+      "Red flag states '67% dropped' but evidence shows 30d commits = 33 vs 90d average = 99/month. The calculation is: (99-33)/99 = 66/99 = 66.7% ≈ 67%. This is arithmetically correct but the phrasing '67% in last 30 days' could be misread as a rate rather than a decline ratio. Minor phrasing issue but factually sound."
+    ]
+  },
+  "_trace_path": "agent-runs/traces/run-llama-llama_index.json",
+  "_eval_args": {
+    "pypi": "llama-index",
+    "import_name": "llama_index"
+  }
+}

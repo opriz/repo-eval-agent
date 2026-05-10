@@ -1,0 +1,185 @@
+{
+  "project": "ggerganov/llama.cpp",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Healthy",
+  "headline": "C++ LLM 推理引擎标杆项目，工程质量与维护节奏均为顶级，唯采用密度受限于嵌入式分发模式",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "commit_velocity",
+          "ref": "30d/90d/365d commits",
+          "snippet": "355 / 1121 / 3762 commits，节奏稳定且高频（30d 日均 11.8 次提交）"
+        },
+        {
+          "type": "release_cadence",
+          "ref": "releases",
+          "snippet": "6034 个 releases，最近 release b9093 @ 2026-05-09（昨日），极高发布频率"
+        },
+        {
+          "type": "issue_response",
+          "ref": "issue median response",
+          "snippet": "首次人类响应中位 2.4h，远低于 48h OK 阈值"
+        },
+        {
+          "type": "pr_merge",
+          "ref": "PR merge time",
+          "snippet": "PR merge 中位 17.6h，低于 24h OK 阈值"
+        },
+        {
+          "type": "contributor_diversity",
+          "ref": "top3/top10 ratio",
+          "snippet": "Top3 占比 40.1%（< 50%），Top10 占比 63.5%，贡献者分散健康"
+        }
+      ]
+    },
+    "code_substance": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "test_coverage",
+          "ref": "tests/ directory",
+          "snippet": "顶层存在 tests/ 目录"
+        },
+        {
+          "type": "ci_maturity",
+          "ref": "CI workflows",
+          "snippet": "37 个 CI workflows，覆盖多平台多场景"
+        },
+        {
+          "type": "engineering_artifacts",
+          "ref": "top-level structure",
+          "snippet": "完整工程化配置：.clang-format, .clang-tidy, .pre-commit-config.yaml, AGENTS.md, .gemini 等"
+        },
+        {
+          "type": "codebase_scale",
+          "ref": "repo size & commits",
+          "snippet": "386.4 MB 仓库，9094 commits，初始 commit 13094 行 C++ 代码（移植自 llama 原始实现）"
+        },
+        {
+          "type": "architecture_docs",
+          "ref": "README & docs",
+          "snippet": "30KB README，技术导向，含编译指南、模型支持列表、性能 benchmark"
+        }
+      ]
+    },
+    "adoption": {
+      "tier": "Weak",
+      "evidence": [
+        {
+          "type": "downloads_per_star",
+          "ref": "Homebrew + Releases",
+          "snippet": "加权 downloads/star/week ≈ 0.1（Homebrew 90d 81,649 installs → 6,280/wk，权重 0.8）"
+        },
+        {
+          "type": "downstream_references",
+          "ref": "GitHub Code Search",
+          "snippet": "README mentions 19,456 个文件，说明生态嵌入广泛"
+        },
+        {
+          "type": "limitation_note",
+          "ref": "static embedding",
+          "snippet": "⚠️ llama.cpp 被 Ollama、LM Studio、Jan 等下游静态链接/内嵌，传统下载渠道无法捕获真实采用规模，实际采用远高于指标显示"
+        },
+        {
+          "type": "data_unavailable",
+          "ref": "GitHub Clone count",
+          "snippet": "GitHub Clone count 不可获取（API 限制），无法补充直接 git clone 使用数据"
+        }
+      ]
+    },
+    "community": {
+      "tier": "Strong",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Strong",
+          "evidence": [
+            {
+              "type": "contributor_diversity",
+              "ref": "top contributors",
+              "snippet": "Top3 占比 40.1%（< 40% Strong 阈值），Top5 包含 ggerganov(作者)、ngxson、JohannesGaessler、slaren、jeffbolznv，无明显单一组织垄断"
+            },
+            {
+              "type": "mentionable_users",
+              "ref": "community size",
+              "snippet": "1,657 mentionable users，社区规模大"
+            }
+          ]
+        },
+        "adoption_density": {
+          "tier": "Weak",
+          "evidence": [
+            {
+              "type": "inherited_from_adoption",
+              "ref": "§4.3 Adoption dimension",
+              "snippet": "直接继承 Adoption 维度的 Weak 档位（加权 dl/★/wk < 30）"
+            }
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "unique_value",
+          "ref": "C++ inference engine",
+          "snippet": "纯 C++ 实现的 LLM 推理引擎，无 Python 依赖，可嵌入任意平台（iOS/Android/WASM/嵌入式）"
+        },
+        {
+          "type": "performance_focus",
+          "ref": "quantization & optimization",
+          "snippet": "原创量化方法（GGUF 格式）与 CPU/Metal/CUDA 优化，性能为同类项目标杆"
+        },
+        {
+          "type": "ecosystem_position",
+          "ref": "downstream adoption",
+          "snippet": "被 Ollama、LM Studio、Jan 等主流工具作为推理后端，事实上的 C++ LLM 推理标准"
+        },
+        {
+          "type": "no_direct_competitor",
+          "ref": "market position",
+          "snippet": "同类 C++ 推理引擎（如 llama2.c）规模与生态均不在同一量级"
+        }
+      ]
+    },
+    "trajectory": {
+      "modifier": "0",
+      "evidence": [
+        {
+          "type": "commit_ratio",
+          "ref": "30d/90d/365d",
+          "snippet": "30d/90d = 31.7%，90d/365d = 29.8%，节奏稳定无明显加速或减速"
+        },
+        {
+          "type": "release_frequency",
+          "ref": "releases",
+          "snippet": "6034 releases 在 3 年内（日均 5.5 个），最近仍保持昨日发布，频率未衰减"
+        },
+        {
+          "type": "issue_activity",
+          "ref": "issue response time",
+          "snippet": "Issue 响应中位 2.4h 保持在极低水平，无拉长趋势"
+        }
+      ]
+    }
+  },
+  "low_substance_signals": [],
+  "ai_collab_health": "+1",
+  "red_flags": [],
+  "data_sources_used": [
+    "GitHub API (commits, releases, issues, PRs, contributors)",
+    "Homebrew analytics (90d installs)",
+    "GitHub Releases asset downloads",
+    "GitHub Code Search (README mentions)"
+  ],
+  "data_sources_unavailable": [
+    "GitHub Clone count (仅管理员可见)",
+    "PyPI/npm downloads (非 Python/JS 项目)",
+    "Docker Hub pulls (项目未发布官方镜像)",
+    "下游嵌入项目的实际部署量（Ollama/LM Studio/Jan 等的用户数）"
+  ],
+  "_raw_response": "```json\n{\n  \"project\": \"ggerganov/llama.cpp\",\n  \"snapshot_date\": \"2026-05-10\",\n  \"verdict\": \"Healthy\",\n  \"headline\": \"C++ LLM 推理引擎标杆项目，工程质量与维护节奏均为顶级，唯采用密度受限于嵌入式分发模式\",\n  \"dimensions\": {\n    \"maintenance\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_velocity\",\n          \"ref\": \"30d/90d/365d commits\",\n          \"snippet\": \"355 / 1121 / 3762 commits，节奏稳定且高频（30d 日均 11.8 次提交）\"\n        },\n        {\n          \"type\": \"release_cadence\",\n          \"ref\": \"releases\",\n          \"snippet\": \"6034 个 releases，最近 release b9093 @ 2026-05-09（昨日），极高发布频率\"\n        },\n        {\n          \"type\": \"issue_response\",\n          \"ref\": \"issue median response\",\n          \"snippet\": \"首次人类响应中位 2.4h，远低于 48h OK 阈值\"\n        },\n        {\n          \"type\": \"pr_merge\",\n          \"ref\": \"PR merge time\",\n          \"snippet\": \"PR merge 中位 17.6h，低于 24h OK 阈值\"\n        },\n        {\n          \"type\": \"contributor_diversity\",\n          \"ref\": \"top3/top10 ratio\",\n          \"snippet\": \"Top3 占比 40.1%（< 50%），Top10 占比 63.5%，贡献者分散健康\"\n        }\n      ]\n    },\n    \"code_substance\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"test_coverage\",\n          \"ref\": \"tests/ directory\",\n          \"snippet\": \"顶层存在 tests/ 目录\"\n        },\n        {\n          \"type\": \"ci_maturity\",\n          \"ref\": \"CI workflows\",\n          \"snippet\": \"37 个 CI workflows，覆盖多平台多场景\"\n        },\n        {\n          \"type\": \"engineering_artifacts\",\n          \"ref\": \"top-level structure\",\n          \"snippet\": \"完整工程化配置：.clang-format, .clang-tidy, .pre-commit-config.yaml, AGENTS.md, .gemini 等\"\n        },\n        {\n          \"type\": \"codebase_scale\",\n          \"ref\": \"repo size & commits\",\n          \"snippet\": \"386.4 MB 仓库，9094 commits，初始 commit 13094 行 C++ 代码（移植自 llama 原始实现）\"\n        },\n        {\n          \"type\": \"architecture_docs\",\n          \"ref\": \"README & docs\",\n          \"snippet\": \"30KB README，技术导向，含编译指南、模型支持列表、性能 benchmark\"\n        }\n      ]\n    },\n    \"adoption\": {\n      \"tier\": \"Weak\",\n      \"evidence\": [\n        {\n          \"type\": \"downloads_per_star\",\n          \"ref\": \"Homebrew + Releases\",\n          \"snippet\": \"加权 downloads/star/week ≈ 0.1（Homebrew 90d 81,649 installs → 6,280/wk，权重 0.8）\"\n        },\n        {\n          \"type\": \"downstream_references\",\n          \"ref\": \"GitHub Code Search\",\n          \"snippet\": \"README mentions 19,456 个文件，说明生态嵌入广泛\"\n        },\n        {\n          \"type\": \"limitation_note\",\n          \"ref\": \"static embedding\",\n          \"snippet\": \"⚠️ llama.cpp 被 Ollama、LM Studio、Jan 等下游静态链接/内嵌，传统下载渠道无法捕获真实采用规模，实际采用远高于指标显示\"\n        },\n        {\n          \"type\": \"data_unavailable\",\n          \"ref\": \"GitHub Clone count\",\n          \"snippet\": \"GitHub Clone count 不可获取（API 限制），无法补充直接 git clone 使用数据\"\n        }\n      ]\n    },\n    \"community\": {\n      \"tier\": \"Strong\",\n      \"sub\": {\n        \"maintainer_composition\": {\n          \"tier\": \"Strong\",\n          \"evidence\": [\n            {\n              \"type\": \"contributor_diversity\",\n              \"ref\": \"top contributors\",\n              \"snippet\": \"Top3 占比 40.1%（< 40% Strong 阈值），Top5 包含 ggerganov(作者)、ngxson、JohannesGaessler、slaren、jeffbolznv，无明显单一组织垄断\"\n            },\n            {\n              \"type\": \"mentionable_users\",\n              \"ref\": \"community size\",\n              \"snippet\": \"1,657 mentionable users，社区规模大\"\n            }\n          ]\n        },\n        \"adoption_density\": {\n          \"tier\": \"Weak\",\n          \"evidence\": [\n            {\n              \"type\": \"inherited_from_adoption\",\n              \"ref\": \"§4.3 Adoption dimension\",\n              \"snippet\": \"直接继承 Adoption 维度的 Weak 档位（加权 dl/★/wk < 30）\"\n            }\n          ]\n        }\n      }\n    },\n    \"differentiation\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"unique_value\",\n          \"ref\": \"C++ inference engine\",\n          \"snippet\": \"纯 C++ 实现的 LLM 推理引擎，无 Python 依赖，可嵌入任意平台（iOS/Android/WASM/嵌入式）\"\n        },\n        {\n          \"type\": \"performance_focus\",\n          \"ref\": \"quantization & optimization\",\n          \"snippet\": \"原创量化方法（GGUF 格式）与 CPU/Metal/CUDA 优化，性能为同类项目标杆\"\n        },\n        {\n          \"type\": \"ecosystem_position\",\n          \"ref\": \"downstream adoption\",\n          \"snippet\": \"被 Ollama、LM Studio、Jan 等主流工具作为推理后端，事实上的 C++ LLM 推理标准\"\n        },\n        {\n          \"type\": \"no_direct_competitor\",\n          \"ref\": \"market position\",\n          \"snippet\": \"同类 C++ 推理引擎（如 llama2.c）规模与生态均不在同一量级\"\n        }\n      ]\n    },\n    \"trajectory\": {\n      \"modifier\": \"0\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_ratio\",\n          \"ref\": \"30d/90d/365d\",\n          \"snippet\": \"30d/90d = 31.7%，90d/365d = 29.8%，节奏稳定无明显加速或减速\"\n        },\n        {\n          \"type\": \"release_frequency\",\n          \"ref\": \"releases\",\n          \"snippet\": \"6034 releases 在 3 年内（日均 5.5 个），最近仍保持昨日发布，频率未衰减\"\n        },\n        {\n          \"type\": \"issue_activity\",\n          \"ref\": \"issue response time\",\n          \"snippet\": \"Issue 响应中位 2.4h 保持在极低水平，无拉长趋势\"\n        }\n      ]\n    }\n  },\n  \"low_substance_signals\": [],\n  \"ai_collab_health\": \"+1\",\n  \"red_flags\": [],\n  \"data_sources_used\": [\n    \"GitHub API (commits, releases, issues, PRs, contributors)\",\n    \"Homebrew analytics (90d installs)\",\n    \"GitHub Releases asset downloads\",\n    \"GitHub Code Search (README mentions)\"\n  ],\n  \"data_sources_unavailable\": [\n    \"GitHub Clone count (仅管理员可见)\",\n    \"PyPI/npm downloads (非 Python/JS 项目)\",\n    \"Docker Hub pulls (项目未发布官方镜像)\",\n    \"下游嵌入项目的实际部署量（Ollama/LM Studio/Jan 等的用户数）\"\n  ]\n}\n```",
+  "_model": "anthropic/claude-sonnet-4.5"
+}

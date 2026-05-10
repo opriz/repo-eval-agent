@@ -1,0 +1,194 @@
+{
+  "project": "anthropics/claude-code",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Healthy",
+  "headline": "Anthropic 官方 Claude 代码工具，维护极活跃，社区响应迅速，但采用密度受限于工具类项目特性",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "commit_frequency",
+          "ref": "30d/90d/365d commits",
+          "snippet": "37/139/593 commits，节奏稳定，最后 push 2026-05-09（昨日）"
+        },
+        {
+          "type": "release_cadence",
+          "ref": "releases",
+          "snippet": "107 个 releases，最近 v2.1.138 @ 2026-05-09，发版极频繁"
+        },
+        {
+          "type": "issue_response",
+          "ref": "issue_response_time",
+          "snippet": "Issue 首次人类响应中位 0.1h（6 分钟），均值 0.3h，响应极快"
+        },
+        {
+          "type": "pr_merge",
+          "ref": "pr_merge_time",
+          "snippet": "PR merge 中位 0.8h，快速合并"
+        },
+        {
+          "type": "contributor_distribution",
+          "ref": "top3_ratio",
+          "snippet": "Top 3 占比 67.4%，Top 10 占比 83.3%，集中度较高但可接受（官方项目特征）"
+        }
+      ]
+    },
+    "code_substance": {
+      "tier": "OK",
+      "evidence": [
+        {
+          "type": "ci_workflows",
+          "ref": "github_workflows",
+          "snippet": "12 个 CI workflows，工程化完善"
+        },
+        {
+          "type": "tests_missing",
+          "ref": "top_level_structure",
+          "snippet": "顶层无 tests/ 目录（可能在子目录，但未确认）"
+        },
+        {
+          "type": "repo_structure",
+          "ref": "top_level_dirs",
+          "snippet": "有 .claude-plugin、.devcontainer、examples、plugins 等完整结构"
+        },
+        {
+          "type": "initial_commit",
+          "ref": "first_commit",
+          "snippet": "初始 commit 315 行/6 文件，正常起步规模"
+        },
+        {
+          "type": "readme_style",
+          "ref": "readme_length",
+          "snippet": "README 2873 字节，技术性描述为主，无明显营销化"
+        }
+      ]
+    },
+    "adoption": {
+      "tier": "Critical",
+      "evidence": [
+        {
+          "type": "downloads_unavailable",
+          "ref": "data_sources",
+          "snippet": "无 PyPI/npm 等包管理器数据（Shell 工具类项目），GitHub Releases 仅 4,785 downloads（一次性累计），Clone count 不可获取"
+        },
+        {
+          "type": "stars_only",
+          "ref": "github_metrics",
+          "snippet": "122,115 stars / 20,187 forks，仅有关注度信号，无可衡量的周期性下载数据"
+        },
+        {
+          "type": "readme_mentions",
+          "ref": "code_search",
+          "snippet": "README mentions 37,376 个文件，说明生态嵌入度高"
+        },
+        {
+          "type": "limitation",
+          "ref": "tool_nature",
+          "snippet": "Shell 工具类项目天然缺乏包管理器下载数据，当前 Rubric 对此类项目会低估采用度"
+        }
+      ]
+    },
+    "community": {
+      "tier": "OK",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Weak",
+          "evidence": [
+            {
+              "type": "top_contributor_concentration",
+              "ref": "top3_ratio",
+              "snippet": "Top 3 占比 67.4%，集中度较高"
+            },
+            {
+              "type": "organization_dominance",
+              "ref": "contributor_list",
+              "snippet": "Top 5 中 actions-user(314)、ant-kurt(32)、bogini(21) 疑似 Anthropic 内部账号，组织主导明显"
+            },
+            {
+              "type": "external_contributors",
+              "ref": "top10_diversity",
+              "snippet": "Top 10 占比 83.3%，外部贡献者占比较低"
+            }
+          ]
+        },
+        "adoption_density": {
+          "tier": "Critical",
+          "evidence": [
+            {
+              "type": "no_periodic_downloads",
+              "ref": "adoption_metrics",
+              "snippet": "无周期性下载数据，仅有 GitHub Releases 一次性下载 4,785 次"
+            },
+            {
+              "type": "stars_vs_downloads",
+              "ref": "downloads_per_star",
+              "snippet": "122k stars 但无法计算 downloads/star/week，采用密度无法量化"
+            }
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "official_project",
+          "ref": "repo_owner",
+          "snippet": "Anthropic 官方项目，Claude 代码工具的权威实现"
+        },
+        {
+          "type": "unique_positioning",
+          "ref": "project_nature",
+          "snippet": "作为 Claude API 的官方代码工具集成，具有独占性和权威性"
+        },
+        {
+          "type": "ecosystem_integration",
+          "ref": "readme_mentions",
+          "snippet": "37,376 个 README mentions，生态嵌入度极高"
+        },
+        {
+          "type": "plugin_architecture",
+          "ref": "repo_structure",
+          "snippet": "有 .claude-plugin、plugins/ 目录，支持插件扩展"
+        }
+      ]
+    },
+    "trajectory": {
+      "modifier": "+",
+      "evidence": [
+        {
+          "type": "commit_acceleration",
+          "ref": "commit_ratios",
+          "snippet": "30d/90d 比例 37/139 = 26.6%，90d/365d 比例 139/593 = 23.4%，节奏稳定略有加速"
+        },
+        {
+          "type": "release_frequency",
+          "ref": "releases",
+          "snippet": "107 个 releases 在 15 个月内（约 7 个/月），发版频率极高且持续"
+        },
+        {
+          "type": "recent_activity",
+          "ref": "last_push",
+          "snippet": "最后 push 昨日（2026-05-09），活跃度极高"
+        }
+      ]
+    }
+  },
+  "low_substance_signals": [],
+  "ai_collab_health": "+1",
+  "red_flags": [],
+  "data_sources_used": [
+    "GitHub API (commits, releases, issues, PRs, contributors)",
+    "GitHub Search API (README mentions)",
+    "GitHub Releases asset downloads"
+  ],
+  "data_sources_unavailable": [
+    "GitHub Clone count (仅管理员可见)",
+    "PyPI/npm downloads (不适用于 Shell 工具)",
+    "Docker Hub pulls (未发布容器镜像)",
+    "Homebrew analytics (未确认是否发布)"
+  ],
+  "_raw_response": "```json\n{\n  \"project\": \"anthropics/claude-code\",\n  \"snapshot_date\": \"2026-05-10\",\n  \"verdict\": \"Healthy\",\n  \"headline\": \"Anthropic 官方 Claude 代码工具，维护极活跃，社区响应迅速，但采用密度受限于工具类项目特性\",\n  \"dimensions\": {\n    \"maintenance\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_frequency\",\n          \"ref\": \"30d/90d/365d commits\",\n          \"snippet\": \"37/139/593 commits，节奏稳定，最后 push 2026-05-09（昨日）\"\n        },\n        {\n          \"type\": \"release_cadence\",\n          \"ref\": \"releases\",\n          \"snippet\": \"107 个 releases，最近 v2.1.138 @ 2026-05-09，发版极频繁\"\n        },\n        {\n          \"type\": \"issue_response\",\n          \"ref\": \"issue_response_time\",\n          \"snippet\": \"Issue 首次人类响应中位 0.1h（6 分钟），均值 0.3h，响应极快\"\n        },\n        {\n          \"type\": \"pr_merge\",\n          \"ref\": \"pr_merge_time\",\n          \"snippet\": \"PR merge 中位 0.8h，快速合并\"\n        },\n        {\n          \"type\": \"contributor_distribution\",\n          \"ref\": \"top3_ratio\",\n          \"snippet\": \"Top 3 占比 67.4%，Top 10 占比 83.3%，集中度较高但可接受（官方项目特征）\"\n        }\n      ]\n    },\n    \"code_substance\": {\n      \"tier\": \"OK\",\n      \"evidence\": [\n        {\n          \"type\": \"ci_workflows\",\n          \"ref\": \"github_workflows\",\n          \"snippet\": \"12 个 CI workflows，工程化完善\"\n        },\n        {\n          \"type\": \"tests_missing\",\n          \"ref\": \"top_level_structure\",\n          \"snippet\": \"顶层无 tests/ 目录（可能在子目录，但未确认）\"\n        },\n        {\n          \"type\": \"repo_structure\",\n          \"ref\": \"top_level_dirs\",\n          \"snippet\": \"有 .claude-plugin、.devcontainer、examples、plugins 等完整结构\"\n        },\n        {\n          \"type\": \"initial_commit\",\n          \"ref\": \"first_commit\",\n          \"snippet\": \"初始 commit 315 行/6 文件，正常起步规模\"\n        },\n        {\n          \"type\": \"readme_style\",\n          \"ref\": \"readme_length\",\n          \"snippet\": \"README 2873 字节，技术性描述为主，无明显营销化\"\n        }\n      ]\n    },\n    \"adoption\": {\n      \"tier\": \"Critical\",\n      \"evidence\": [\n        {\n          \"type\": \"downloads_unavailable\",\n          \"ref\": \"data_sources\",\n          \"snippet\": \"无 PyPI/npm 等包管理器数据（Shell 工具类项目），GitHub Releases 仅 4,785 downloads（一次性累计），Clone count 不可获取\"\n        },\n        {\n          \"type\": \"stars_only\",\n          \"ref\": \"github_metrics\",\n          \"snippet\": \"122,115 stars / 20,187 forks，仅有关注度信号，无可衡量的周期性下载数据\"\n        },\n        {\n          \"type\": \"readme_mentions\",\n          \"ref\": \"code_search\",\n          \"snippet\": \"README mentions 37,376 个文件，说明生态嵌入度高\"\n        },\n        {\n          \"type\": \"limitation\",\n          \"ref\": \"tool_nature\",\n          \"snippet\": \"Shell 工具类项目天然缺乏包管理器下载数据，当前 Rubric 对此类项目会低估采用度\"\n        }\n      ]\n    },\n    \"community\": {\n      \"tier\": \"OK\",\n      \"sub\": {\n        \"maintainer_composition\": {\n          \"tier\": \"Weak\",\n          \"evidence\": [\n            {\n              \"type\": \"top_contributor_concentration\",\n              \"ref\": \"top3_ratio\",\n              \"snippet\": \"Top 3 占比 67.4%，集中度较高\"\n            },\n            {\n              \"type\": \"organization_dominance\",\n              \"ref\": \"contributor_list\",\n              \"snippet\": \"Top 5 中 actions-user(314)、ant-kurt(32)、bogini(21) 疑似 Anthropic 内部账号，组织主导明显\"\n            },\n            {\n              \"type\": \"external_contributors\",\n              \"ref\": \"top10_diversity\",\n              \"snippet\": \"Top 10 占比 83.3%，外部贡献者占比较低\"\n            }\n          ]\n        },\n        \"adoption_density\": {\n          \"tier\": \"Critical\",\n          \"evidence\": [\n            {\n              \"type\": \"no_periodic_downloads\",\n              \"ref\": \"adoption_metrics\",\n              \"snippet\": \"无周期性下载数据，仅有 GitHub Releases 一次性下载 4,785 次\"\n            },\n            {\n              \"type\": \"stars_vs_downloads\",\n              \"ref\": \"downloads_per_star\",\n              \"snippet\": \"122k stars 但无法计算 downloads/star/week，采用密度无法量化\"\n            }\n          ]\n        }\n      }\n    },\n    \"differentiation\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"official_project\",\n          \"ref\": \"repo_owner\",\n          \"snippet\": \"Anthropic 官方项目，Claude 代码工具的权威实现\"\n        },\n        {\n          \"type\": \"unique_positioning\",\n          \"ref\": \"project_nature\",\n          \"snippet\": \"作为 Claude API 的官方代码工具集成，具有独占性和权威性\"\n        },\n        {\n          \"type\": \"ecosystem_integration\",\n          \"ref\": \"readme_mentions\",\n          \"snippet\": \"37,376 个 README mentions，生态嵌入度极高\"\n        },\n        {\n          \"type\": \"plugin_architecture\",\n          \"ref\": \"repo_structure\",\n          \"snippet\": \"有 .claude-plugin、plugins/ 目录，支持插件扩展\"\n        }\n      ]\n    },\n    \"trajectory\": {\n      \"modifier\": \"+\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_acceleration\",\n          \"ref\": \"commit_ratios\",\n          \"snippet\": \"30d/90d 比例 37/139 = 26.6%，90d/365d 比例 139/593 = 23.4%，节奏稳定略有加速\"\n        },\n        {\n          \"type\": \"release_frequency\",\n          \"ref\": \"releases\",\n          \"snippet\": \"107 个 releases 在 15 个月内（约 7 个/月），发版频率极高且持续\"\n        },\n        {\n          \"type\": \"recent_activity\",\n          \"ref\": \"last_push\",\n          \"snippet\": \"最后 push 昨日（2026-05-09），活跃度极高\"\n        }\n      ]\n    }\n  },\n  \"low_substance_signals\": [],\n  \"ai_collab_health\": \"+1\",\n  \"red_flags\": [],\n  \"data_sources_used\": [\n    \"GitHub API (commits, releases, issues, PRs, contributors)\",\n    \"GitHub Search API (README mentions)\",\n    \"GitHub Releases asset downloads\"\n  ],\n  \"data_sources_unavailable\": [\n    \"GitHub Clone count (仅管理员可见)\",\n    \"PyPI/npm downloads (不适用于 Shell 工具)\",\n    \"Docker Hub pulls (未发布容器镜像)\",\n    \"Homebrew analytics (未确认是否发布)\"\n  ]\n}\n```",
+  "_model": "anthropic/claude-sonnet-4.5"
+}

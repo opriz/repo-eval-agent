@@ -1,0 +1,117 @@
+{
+  "project": "TransformerOptimus/SuperAGI",
+  "snapshot_date": "2025-01-22",
+  "verdict": "Avoid",
+  "headline": "Once-popular AI agent framework (17.5k stars) now completely abandoned: 0 commits in 365 days, last release Jan 2024, minimal production adoption",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Critical",
+      "evidence": [
+        "0 commits in last 30d, 90d, and 365d",
+        "Last release v0.0.14 on 2024-01-12 (over 1 year ago)",
+        "Last push 2025-01-22 but no actual commits in past year",
+        "Project has 2,342 total commits showing prior activity, now completely stopped"
+      ]
+    },
+    "code_substance": {
+      "tier": "OK",
+      "evidence": [
+        "Has tests/ directory present",
+        "2 CI workflows configured",
+        "Initial commit was modest: 488 additions, 20 files (not a dump)",
+        "README is 0 bytes (unusual but not disqualifying)",
+        "2,342 total commits show real development history"
+      ]
+    },
+    "adoption": {
+      "tier": "Weak",
+      "evidence": [
+        "PyPI: 19 downloads/week, 49/month - extremely low for 17.5k stars",
+        "Weighted adoption: 0.0011 downloads/star/week (far below 30 threshold)",
+        "768 Python import references on GitHub (decent)",
+        "396 README mentions (moderate)",
+        "Docker image not found (404 error)"
+      ]
+    },
+    "community": {
+      "tier": "Weak",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "OK",
+          "evidence": [
+            "62 human contributors, 0 bots",
+            "Top1 contributor: 14.2% (mukundans89 with 279 commits)",
+            "Top3: 40.2%, Top5 well distributed",
+            "No single-author or concentration concerns"
+          ]
+        },
+        "adoption_density": {
+          "tier": "Weak",
+          "evidence": [
+            "Inherits from Adoption tier",
+            "17.5k stars but only 19 PyPI downloads/week",
+            "Suggests historical interest without sustained production use"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "OK",
+      "evidence": [
+        "Autonomous agent framework with GUI, tools, and multi-agent capabilities",
+        "Clear functional boundaries: GUI interface for agent management, plugin system, orchestration",
+        "Part of 2023 agent framework wave (AutoGPT, BabyAGI era) but had distinct features",
+        "Not a shallow wrapper, has architectural components",
+        "Crowded space but clear positioning"
+      ]
+    },
+    "trajectory": {
+      "modifier": "-",
+      "evidence": [
+        "Dropped from active development (2,342 commits historically) to 0 in last 365d",
+        "Last release over 1 year ago (Jan 2024)",
+        "No new contributors or activity",
+        "Project effectively abandoned despite not being formally archived"
+      ]
+    }
+  },
+  "low_substance_signals": [],
+  "ai_collab_health": 0,
+  "red_flags": [
+    "0 commits in 365 days - meets hard red line threshold",
+    "Last release over 1 year ago (2024-01-12)",
+    "Effectively abandoned: no maintenance activity despite 17.5k stars",
+    "README is 0 bytes (possibly deleted or corrupted)"
+  ],
+  "data_sources_used": [
+    "GitHub API (repo metadata, commits, releases)",
+    "PyPI download statistics",
+    "GitHub code search (downstream references)",
+    "Community health metrics (contributors, PR reviews, issue response)"
+  ],
+  "data_sources_unavailable": [
+    "Docker Hub (404 error for superagi/superagi)",
+    "README content (0 bytes)"
+  ],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 5,
+  "_tool_calls": 9,
+  "_usage": {
+    "turns": 5,
+    "prompt_tokens": 24731,
+    "cached_tokens": 12816,
+    "completion_tokens": 2834,
+    "total_tokens": 27565,
+    "estimated_cost_usd": 0.0821
+  },
+  "_critique": {
+    "severity": "minor",
+    "issues": [
+      "README is 0 bytes is flagged as red flag but this is unusual metadata (possibly a display issue) rather than a hard red line per Rubric §5. The verdict correctly doesn't use it as primary disqualifier, but framing it as a red flag is slightly misleading.",
+      "Adoption tier 'Weak' is correctly assigned (0.0011 dl/★/wk << 30 threshold), but the evidence string 'Weighted adoption: 0.0011 downloads/star/week' lacks transparency on calculation method. With only PyPI data (19/week) and 17.5k stars, the math checks out (19/17512 ≈ 0.001), but no mention that Docker data was unavailable, which could have improved the metric.",
+      "Community tier 'Weak' is justified by adoption_density inheritance, but the maintainer_composition sub-tier is marked 'OK' (top1=14.2%, top3=40.2% both within healthy ranges per Rubric §4.4A). The rubric says 'take two sub-items toward up-middle' — OK + Weak should yield OK, not Weak. The final Community tier should be 'OK' not 'Weak'.",
+      "Issue response median of 117.9 hours (~5 days) is below the Weak threshold of 168h (1 week) per Rubric §4.1, yet this is not highlighted in maintenance evidence. However, this is historical data from when project was active, so not directly contradictory to the 0 commits finding."
+    ]
+  },
+  "_trace_path": "agent-runs/traces/TransformerOptimus-SuperAGI.json"
+}

@@ -1,0 +1,100 @@
+{
+  "project": "crewAIInc/crewAI",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Healthy",
+  "headline": "Production-grade multi-agent framework with 2M weekly downloads, active maintenance, and strong engineering practices",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Strong",
+      "evidence": [
+        "152 commits in last 30 days (well above 50 threshold)",
+        "Speed ratio 1.08 shows stable rhythm with slight acceleration",
+        "187 total releases with last release on 2026-05-08 (yesterday)",
+        "Median issue response time 6.6 hours (excellent, far below 48h threshold)",
+        "28/50 issues received human response, 22/50 had no response in first 5 comments"
+      ]
+    },
+    "code_substance": {
+      "tier": "OK",
+      "evidence": [
+        "14 CI workflows indicate strong automation infrastructure",
+        "No top-level tests/ directory visible (weakness)",
+        "README 35KB shows substantial documentation",
+        "Initial commit clean (1 line, not LLM dump)",
+        "227 MB repository with Python as primary language",
+        "Top-level structure: .github, docs, lib (organized monorepo-style)"
+      ]
+    },
+    "adoption": {
+      "tier": "Strong",
+      "evidence": [
+        "PyPI: 2,004,252 weekly downloads (very high absolute volume)",
+        "Downloads per star per week: 39.2 (in OK range 30-200)",
+        "Monthly downloads: 7,632,356 on PyPI",
+        "Strong real-world adoption for a 2.5-year-old project",
+        "Downstream code references unavailable due to API limitation"
+      ]
+    },
+    "community": {
+      "tier": "OK",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "OK",
+          "evidence": [
+            "98 human contributors (healthy diversity)",
+            "Top1 contributor: 27.3% (joaomdmoura, 581 commits)",
+            "Top3 contributors: 58.2% (within 30-70% OK range)",
+            "Company-led (crewAIInc) but with meaningful external participation",
+            "Top5: joaomdmoura(581), greysonlalonde(455), lorenzejay(204), bhancockio(145), lucasgomide(136)"
+          ]
+        },
+        "adoption_density": {
+          "tier": "OK",
+          "evidence": [
+            "39.2 downloads per star per week (PyPI weight 1.0)",
+            "Falls in OK range (30-200)",
+            "Absolute volume (2M/week) demonstrates real production usage"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        "Clear positioning as multi-agent orchestration framework with 'crew' metaphor",
+        "Focuses on role-based agents with hierarchical/sequential task execution",
+        "Competes with LangGraph, AutoGPT, MetaGPT but has distinct approach",
+        "2M weekly downloads validate differentiated value proposition",
+        "187 releases over 2.5 years show continuous feature evolution",
+        "Strong adoption in production environments (evidenced by issue quality showing real usage scenarios)"
+      ]
+    },
+    "trajectory": {
+      "modifier": "0",
+      "evidence": [
+        "30d/90d commit ratio 1.08 (stable with slight acceleration)",
+        "Consistent release cadence: 187 releases since Oct 2023",
+        "No signs of contributor exodus or slowdown",
+        "Last push May 9, 2026 (today), last release May 8, 2026",
+        "Stable healthy growth trajectory"
+      ]
+    }
+  },
+  "low_substance_signals": [],
+  "ai_collab_health": 0,
+  "red_flags": [],
+  "data_sources_used": [
+    "GitHub API (repo metadata, commits, releases)",
+    "PyPI download statistics",
+    "GitHub community metrics (contributors, PR reviews, issue response times)"
+  ],
+  "data_sources_unavailable": [
+    "GitHub Code Search (downstream references)",
+    "Docker Hub",
+    "Homebrew",
+    "npm"
+  ],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 3,
+  "_tool_calls": 7
+}

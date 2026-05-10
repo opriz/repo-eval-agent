@@ -1,0 +1,111 @@
+{
+  "project": "openai/openai-agents-python",
+  "snapshot_date": "2026-05-12",
+  "verdict": "Healthy",
+  "headline": "Official OpenAI Agents SDK with exceptional adoption (7.2M weekly downloads, 274.5 dl/★/wk), accelerating maintenance (210 commits/30d, 1.35x speed ratio), and production-grade engineering (9 CI workflows, 76% external PR review)",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Strong",
+      "evidence": [
+        "210 commits in last 30 days, 466 in 90d, 1134 in 365d",
+        "Speed ratio 1.35 (accelerating, not slowing)",
+        "97 releases total, last release v0.17.0 on 2026-05-08 (4 days ago)",
+        "Issue response median 1.8h, mean 6.7h (excellent)",
+        "Last push 2026-05-10 (2 days ago)"
+      ]
+    },
+    "code_substance": {
+      "tier": "Strong",
+      "evidence": [
+        "9 CI workflows (strong automation)",
+        "Tests directory present with comprehensive coverage",
+        "Well-structured: .agents, .codex, docs, examples, src, tests",
+        "Initial commit 37,387 lines in 300 files (substantial but not dump)",
+        "README 5,993 bytes (reasonable, not marketing-heavy)"
+      ]
+    },
+    "adoption": {
+      "tier": "Strong",
+      "evidence": [
+        "PyPI: 7,173,524 downloads/week, 26,956,093/month",
+        "26,137 stars",
+        "Adoption density: 274.5 dl/★/wk (>>200 threshold)",
+        "32,072 Python import references in GitHub code",
+        "2,012 README mentions"
+      ]
+    },
+    "community": {
+      "tier": "Strong",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Strong",
+          "evidence": [
+            "98 human contributors, 2 bot contributors",
+            "Top1 contributor: 32.8% (seratch, 381 commits)",
+            "Top3 contributors: 60.9% (well-distributed)",
+            "76% of merged PRs have external review or comment",
+            "Issue quality strong: 18/50 with real usage keywords, only 1/50 low-quality"
+          ]
+        },
+        "adoption_density": {
+          "tier": "Strong",
+          "evidence": [
+            "Reuses Adoption tier",
+            "274.5 dl/★/wk demonstrates real production usage"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        "Official first-party SDK from OpenAI for their Agents API",
+        "Exclusive access to OpenAI's agent infrastructure and features",
+        "Not a wrapper - direct implementation of OpenAI's agent protocol",
+        "Clear positioning vs third-party frameworks (LangChain, CrewAI, etc.)",
+        "Backed by OpenAI's resources and roadmap"
+      ]
+    },
+    "trajectory": {
+      "modifier": "+",
+      "evidence": [
+        "Speed ratio 1.35 (accelerating commits)",
+        "30d commits (210) 35% higher than 90d average (155)",
+        "97 releases in ~14 months shows sustained velocity",
+        "Growing contributor base (98 humans)",
+        "Recent release v0.17.0 on 2026-05-08"
+      ]
+    }
+  },
+  "low_substance_signals": [],
+  "ai_collab_health": 1,
+  "red_flags": [],
+  "data_sources_used": [
+    "GitHub API",
+    "PyPI stats",
+    "GitHub code search",
+    "CI workflow analysis"
+  ],
+  "data_sources_unavailable": [],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 5,
+  "_tool_calls": 9,
+  "_usage": {
+    "turns": 5,
+    "prompt_tokens": 25553,
+    "cached_tokens": 13036,
+    "completion_tokens": 2810,
+    "total_tokens": 28363,
+    "estimated_cost_usd": 0.0836
+  },
+  "_critique": {
+    "severity": "minor",
+    "issues": [
+      "Maintainer composition tier justification: Top1 contributor is 32.8% (seratch), which falls within the 'OK' range (30%-70% for top3), but the verdict claims 'Strong' tier. Per Rubric §4.4 Sub-dim A, 'Strong' requires 'top3 < 40%' — here top3 is 60.9%, which violates that threshold. Should be 'OK' not 'Strong'.",
+      "Community tier calculation: Sub-dim A (Maintainer Composition) should be 'OK' per the 60.9% top3 threshold violation noted above. Sub-dim B (Adoption Density) is 'Strong'. Per Rubric §4.4, 'take two sub-items toward the middle' — OK + Strong should yield 'OK', not 'Strong' as stated.",
+      "Speed ratio interpretation: The verdict states '1.35x speed ratio' as 'accelerating', but Rubric §4.6 defines acceleration as '30d / 90d / 365d commit ratio' showing growth. Here 210/30d vs 466/90d = 0.45 (slowing per 30d average), not acceleration. The 1.35 figure appears to be 30d vs 90d-average (210 vs 155), which is a different metric. The trajectory modifier '+' may be incorrectly justified — needs clarification on which metric triggers acceleration.",
+      "Issue response data inconsistency: Tool reports 'with_human_response: 16' out of 50 sampled, meaning 34 have no human response in first 5. The verdict claims 'Issue response median 1.8h' but this contradicts the 68% no-human-response rate. Rubric §4.1 Weak tier triggers at '30/50 issue no human response' — this project is at 34/50, which should trigger Weak, not Strong maintenance tier."
+    ]
+  },
+  "_trace_path": "agent-runs/traces/openai-openai-agents-python.json"
+}

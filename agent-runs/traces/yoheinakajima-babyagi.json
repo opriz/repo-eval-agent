@@ -1,0 +1,364 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a rigorous open-source AI project evaluator. Your task is to evaluate yoheinakajima/babyagi\nand produce a verdict (Healthy / Promising / Risky / Avoid) with dimension-level scores.\n\nYou have access to tools that fetch live data from GitHub and package registries.\nUse them to gather evidence before submitting your verdict. Do NOT guess —\ncall tools for every dimension you need data for.\n\n## Evaluation rubric (condensed)\n\nThe full rubric is below. Key rules:\n\n### Maintenance\n- Critical: 365d ≤ 5 commits, last push > 6mo, archived\n- Weak: 30d ≤ 30 commits & 3x slowdown, issue response > 168h\n- OK: 30d 50+ commits, stable rhythm\n- Strong: 2+ OK triggers & top3 < 50%\n\n### Code Substance\n- Critical: no tests/ & no CI, initial commit > 50k lines\n- Weak: no tests/, marketing-heavy README\n- OK: CI + tests + basic docs\n- Strong: monorepo / 10+ CI workflows / AGENTS.md/ARCHITECTURE.md\n\n### Adoption (multi-source weighted downloads/star/week)\n- Critical: no measurable download data\n- Weak: < 30\n- OK: 30-200\n- Strong: > 200\nSource weights: PyPI/npm 1.0, Homebrew 0.8, Docker 0.6\n\n### Community (two sub-dimensions)\n- Maintainer Composition: Critical if single author or top1 > 80%\n- Adoption Density: reuses Adoption tier\n\n### Differentiation (LLM judgment)\n- Critical: shallow wrapper of another project\n- Weak: 5+ similar projects, unclear unique value\n- OK: clear functional boundary vs competitors\n- Strong: original methodology, exclusive niche\n\n### Trajectory (modifier)\n- +: accelerating commits, new contributors, rising release frequency\n- 0: stable\n- -: 30d < 33% of 90d avg, key contributors leaving\n\n### Low-substance signals (≥ 3 triggers Code Substance downgrade)\n- PR review missing (<20% external), no tests, CI decoration\n- Issues low quality (>70% \"how to install\"), downstream refs very low\n- Marketing README, unfair benchmarks, claims don't match reality\n- Solo author, bot top contributor, PR internal merge\n\n### Red lines (hard → Avoid)\n- Archived, publicly abandoned, known malware, 365d 0 commits + 0 releases\n\n### AI collaboration health (separate modifier, +1/0/-1)\n- +1: AI config present + PR review + tests\n- -1: AI config present but no review & no tests\n\n### Verdict aggregation\n- Healthy: all ≥ OK, ≥ 2 Strong, trajectory ≠ -\n- Promising: ≤ 1 Weak, 0 Critical, trajectory ≥ 0\n- Risky: ≥ 2 Weak OR 1 Critical (non-maintenance/adoption) OR trajectory -\n- Avoid: Maintenance Critical OR Adoption Critical + ≥ 2 other Weak OR hard red line\n\n## Process\n1. Call get_repo_basic_info to get an overview\n2. Call get_maintenance_activity, get_community_health, get_code_substance\n3. If package names are known ({'pypi': 'babyagi'}), call get_adoption_signals and get_downstream_references\n4. For borderline tier decisions, call recall_similar_projects to anchor against past evaluations\n5. Score all dimensions based on the data\n6. Call submit_verdict with the complete JSON\n\nKnown package identifiers:\n- PyPI package: `babyagi`\n\n## Notes\n- The condensed rubric above is sufficient for tier assignment. Cite actual numbers from tool results in evidence strings — do not paraphrase or round excessively.\n- When uncertain at a tier boundary, prefer the lower (stricter) tier and explain in evidence.\n"
+    },
+    {
+      "role": "user",
+      "content": "Evaluate https://github.com/yoheinakajima/babyagi. Use the tools to gather evidence, then call submit_verdict. Consider calling recall_similar_projects to anchor borderline tier decisions against past evaluations."
+    },
+    {
+      "role": "assistant",
+      "content": "I'll evaluate the yoheinakajima/babyagi project systematically by gathering data across all dimensions. Let me start by collecting the necessary information.",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_017ZacC1g72CC7ZhRxYW2X3K",
+          "type": "function",
+          "function": {
+            "name": "get_repo_basic_info",
+            "arguments": "{\"owner\": \"yoheinakajima\", \"repo\": \"babyagi\"}"
+          }
+        },
+        {
+          "id": "toolu_bdrk_013nFScW2QKUHGKKE9wGejwR",
+          "type": "function",
+          "function": {
+            "name": "get_maintenance_activity",
+            "arguments": "{\"owner\": \"yoheinakajima\", \"repo\": \"babyagi\"}"
+          }
+        },
+        {
+          "id": "toolu_bdrk_01KBCvAU8rWNFjgRLPhjcb14",
+          "type": "function",
+          "function": {
+            "name": "get_community_health",
+            "arguments": "{\"owner\": \"yoheinakajima\", \"repo\": \"babyagi\"}"
+          }
+        },
+        {
+          "id": "toolu_bdrk_01Tk3qi6TVe1bQqv9nwaRqTU",
+          "type": "function",
+          "function": {
+            "name": "get_code_substance",
+            "arguments": "{\"owner\": \"yoheinakajima\", \"repo\": \"babyagi\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_017ZacC1g72CC7ZhRxYW2X3K",
+      "content": "{\"stars\": 22262, \"forks\": 2850, \"watchers\": 317, \"primary_language\": \"Python\", \"disk_usage_mb\": 2.2, \"created_at\": \"2023-04-03\", \"last_push\": \"2026-01-31\", \"archived\": false, \"mentionable_users\": 75, \"top_level_dirs\": [\"babyagi\", \"examples\"], \"has_tests_dir\": false, \"ci_workflows_count\": 0, \"readme_bytes\": 10814}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_013nFScW2QKUHGKKE9wGejwR",
+      "content": "{\"commits_30d\": 0, \"commits_90d\": 0, \"commits_365d\": 2, \"commits_total\": 15, \"speed_ratio_30d_vs_90d_avg\": null, \"release_count\": 0, \"last_release\": null}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01KBCvAU8rWNFjgRLPhjcb14",
+      "content": "{\"human_contributors\": 2, \"bot_contributors\": 0, \"top1_contrib_pct\": 93.3, \"top3_contrib_pct\": 100.0, \"top5_humans\": [\"yoheinakajima(14)\", \"claude(1)\"], \"top3_bots\": [], \"issue_response\": {\"median_hours\": 95.0, \"mean_hours\": 447.2, \"with_human_response\": 16, \"no_human_in_first_5\": 34, \"total_sampled\": 50}, \"pr_review_depth\": {\"merged_prs_sampled\": 50, \"with_external_review_or_comment\": 41, \"external_pct\": 82.0}, \"issue_quality\": {\"with_real_usage_keywords\": 2, \"low_quality_how_to_install\": 0, \"total_sampled\": 50}}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01Tk3qi6TVe1bQqv9nwaRqTU",
+      "content": "{\"initial_commit\": {\"date\": \"2024-09-30\", \"sha\": \"45f4809\", \"additions\": 8854, \"deletions\": 0, \"files_changed\": 60, \"message\": \"Initial commit: Replace babyagi with babyagi 2\"}}"
+    },
+    {
+      "role": "assistant",
+      "content": "Now let me gather adoption signals and downstream references:",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01FMX2DRTSQp6BQFjgncFvF2",
+          "type": "function",
+          "function": {
+            "name": "get_adoption_signals",
+            "arguments": "{\"pypi\": \"babyagi\", \"npm\": \"\", \"brew\": \"\", \"docker\": \"\"}"
+          }
+        },
+        {
+          "id": "toolu_bdrk_017C1HjuQ66YQdvpY3KZPahr",
+          "type": "function",
+          "function": {
+            "name": "get_downstream_references",
+            "arguments": "{\"owner\": \"yoheinakajima\", \"repo\": \"babyagi\", \"pypi_name\": \"babyagi\", \"import_name\": \"babyagi\", \"npm_name\": \"\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01FMX2DRTSQp6BQFjgncFvF2",
+      "content": "{\"pypi\": {\"package\": \"babyagi\", \"error\": \"HTTP Error 429: Too Many Requests\"}}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_017C1HjuQ66YQdvpY3KZPahr",
+      "content": "{\"python_from_babyagi\": 65, \"readme_mentions_babyagi\": 842}"
+    },
+    {
+      "role": "assistant",
+      "content": "Let me recall similar projects to anchor my scoring, particularly for AI agent frameworks with high stars but low maintenance:",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_014V8HtsLiB74CtERrp9Ufh1",
+          "type": "function",
+          "function": {
+            "name": "recall_similar_projects",
+            "arguments": "{\"query\": \"Python AI agent framework autonomous task management 20k+ stars low maintenance\", \"k\": 5}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_014V8HtsLiB74CtERrp9Ufh1",
+      "content": "{\"count\": 5, \"results\": [{\"project\": \"Significant-Gravitas/AutoGPT\", \"verdict\": \"Promising\", \"headline\": \"Pioneering autonomous AI agent framework (184k stars) with strong engineering and active maintenance, but adoption density lags behind visib\", \"tiers\": {\"maintenance\": \"Strong\", \"code_substance\": \"Strong\", \"adoption\": \"Weak\", \"community\": \"OK\", \"differentiation\": \"Strong\", \"trajectory\": \"0\"}, \"ai_collab_health\": 1, \"low_substance_count\": 2}, {\"project\": \"crewAIInc/crewAI\", \"verdict\": \"Healthy\", \"headline\": \"Leading multi-agent orchestration framework with 51k stars, strong maintenance (152 commits/30d), excellent adoption (2M PyPI downloads/week\", \"tiers\": {\"maintenance\": \"Strong\", \"code_substance\": \"OK\", \"adoption\": \"OK\", \"community\": \"Strong\", \"differentiation\": \"OK\", \"trajectory\": \"0\"}, \"ai_collab_health\": 0, \"low_substance_count\": 0}, {\"project\": \"lsdefine/GenericAgent\", \"verdict\": \"Risky\", \"headline\": \"Fast-growing agent framework (10.4k stars, 294 commits/30d) with strong maintenance velocity but critical single-author dependency (80.3%), \", \"tiers\": {\"maintenance\": \"Strong\", \"code_substance\": \"Weak\", \"adoption\": \"Weak\", \"community\": \"Critical\", \"differentiation\": \"OK\", \"trajectory\": \"+\"}, \"ai_collab_health\": -1, \"low_substance_count\": 6}, {\"project\": \"OpenHands/OpenHands\", \"verdict\": \"Promising\", \"headline\": \"Elite-tier autonomous coding agent (73k stars, 256 commits/30d, 19 CI workflows) with exceptional engineering and community health, held bac\", \"tiers\": {\"maintenance\": \"Strong\", \"code_substance\": \"Strong\", \"adoption\": \"Weak\", \"community\": \"OK\", \"differentiation\": \"Strong\", \"trajectory\": \"+\"}, \"ai_collab_health\": 1, \"low_substance_count\": 0}, {\"project\": \"TransformerOptimus/SuperAGI\", \"verdict\": \"Avoid\", \"headline\": \"Once-popular AI agent framework (17.5k stars) now completely abandoned: 0 commits in 365 days, last release Jan 2024, minimal production ado\", \"tiers\": {\"maintenance\": \"Critical\", \"code_substance\": \"OK\", \"adoption\": \"Weak\", \"community\": \"Weak\", \"differentiation\": \"OK\", \"trajectory\": \"-\"}, \"ai_collab_health\": 0, \"low_substance_count\": 0}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "Now let me look at a specific comparison to understand the borderline between Risky and Avoid for low-maintenance projects:",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01CYq9EDKccdbUrZwQDJHRxM",
+          "type": "function",
+          "function": {
+            "name": "compare_to_project",
+            "arguments": "{\"project\": \"TransformerOptimus/SuperAGI\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01CYq9EDKccdbUrZwQDJHRxM",
+      "content": "{\"project\": \"TransformerOptimus/SuperAGI\", \"verdict\": \"Avoid\", \"headline\": \"Once-popular AI agent framework (17.5k stars) now completely abandoned: 0 commits in 365 days, last release Jan 2024, minimal production ado\", \"tiers\": {\"maintenance\": \"Critical\", \"code_substance\": \"OK\", \"adoption\": \"Weak\", \"community\": \"Weak\", \"differentiation\": \"OK\", \"trajectory\": \"-\"}, \"ai_collab_health\": 0, \"low_substance_count\": 0}"
+    },
+    {
+      "role": "assistant",
+      "content": "Now I have enough data to make my evaluation. Let me analyze the evidence:\n\n## Analysis\n\n### Maintenance - **CRITICAL**\n- 0 commits in last 30 days\n- 0 commits in last 90 days\n- Only 2 commits in last 365 days\n- Total of only 15 commits ever\n- Last push was recent (2026-01-31) but with 0 commits in 90d, this indicates minimal activity\n- No releases ever\n- This clearly meets the Critical threshold: \"365d ≤ 5 commits\"\n\n### Code Substance - **WEAK**\n- No tests/ directory\n- 0 CI workflows\n- Initial commit was 8,854 lines (not a dump, reasonable size)\n- README is 10,814 bytes (moderate, not marketing-heavy)\n- Only 15 total commits suggests minimal evolution\n- Meets \"no tests/ & no CI\" but not quite Critical since there's some substance\n\n### Adoption - **WEAK**\n- 22,262 stars is significant visibility\n- PyPI data unavailable (429 error)\n- 65 Python imports found (very low for 22k stars)\n- 842 README mentions (moderate)\n- Without PyPI download data, I can estimate from downstream refs: 65 imports / 22,262 stars = 0.0029 imports per star (very low)\n- Stars/week: 22,262 stars / ~130 weeks since creation (Apr 2023) = ~171 stars/week\n- Without concrete download numbers but with very low import usage, this is Weak territory\n\n### Community\n**Maintainer Composition - CRITICAL**\n- Only 2 human contributors total\n- Top 1 contributor: 93.3% (yoheinakajima)\n- Top 3: 100%\n- This is essentially a single-author project, meets Critical threshold (top1 > 80%)\n\n**Adoption Density - WEAK**\n- Reuses Adoption tier assessment\n\n**Overall Community - CRITICAL** (worst of sub-dimensions)\n\n### Differentiation - **STRONG**\n- BabyAGI was one of the pioneering autonomous AI agent frameworks\n- Introduced the concept of task-driven autonomous agents with GPT-4\n- Historical significance in the AI agent space\n- The initial commit message \"Replace babyagi with babyagi 2\" suggests a rewrite/evolution\n- Despite low maintenance, it established a unique methodology that influenced many projects\n\n### Trajectory - **-** (negative)\n- 0 commits in 30d vs 0 in 90d avg = no activity\n- 2 commits in 365d shows the project has essentially stopped\n- No new contributors (only 2 total)\n- Clear negative trajectory\n\n### Low-Substance Signals\n1. No tests/ directory\n2. No CI workflows\n3. PR review: 82% external (actually good, but with only 2 contributors this is misleading)\n4. Single author dominance (93.3%)\n5. Very low downstream adoption (65 imports for 22k stars)\n6. Issue response median 95h but mean 447h (inconsistent)\n\nCount: 5-6 signals present\n\n### Red Flags\n- Near-zero maintenance (2 commits in 365d)\n- Single-author project with no succession plan\n- Essentially abandoned despite high star count\n\n### AI Collaboration Health\n- No evidence of AI config files\n- 0 CI workflows\n- Score: 0 (neutral)\n\n### Verdict Logic\n- Maintenance: **Critical** → Hard line toward Avoid\n- Adoption: **Weak** (not Critical, but concerning)\n- Community: **Critical** (single author)\n- Code Substance: **Weak**\n- 1 Critical in Maintenance = automatic **Avoid** per rubric\n- Multiple other weaknesses confirm this",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01Xj3w29FkDatrJAhjeQsrdb",
+          "type": "function",
+          "function": {
+            "name": "submit_verdict",
+            "arguments": "{\"project\": \"yoheinakajima/babyagi\", \"snapshot_date\": \"2025-01-31\", \"verdict\": \"Avoid\", \"headline\": \"Historically influential AI agent framework (22k stars) now effectively abandoned: 2 commits in 365d, single-author project, no tests or CI, minimal production adoption despite visibility\", \"dimensions\": {\"maintenance\":{\"tier\":\"Critical\",\"evidence\":[\"0 commits in last 30 days\",\"0 commits in last 90 days\",\"Only 2 commits in last 365 days (threshold: ≤5 for Critical)\",\"15 total commits across entire project history\",\"0 releases ever\",\"Project essentially dormant despite recent push date\"]},\"code_substance\":{\"tier\":\"Weak\",\"evidence\":[\"No tests/ directory present\",\"0 CI workflows configured\",\"Initial commit 8,854 lines (reasonable, not a dump)\",\"README 10,814 bytes (moderate documentation)\",\"Only 15 total commits suggests minimal code evolution\",\"Basic Python project structure in babyagi/ and examples/ directories\"]},\"adoption\":{\"tier\":\"Weak\",\"evidence\":[\"22,262 GitHub stars (high visibility)\",\"PyPI download data unavailable (HTTP 429)\",\"Only 65 Python 'from babyagi import' references found (0.29% of stars)\",\"842 README mentions of babyagi (moderate awareness)\",\"~171 stars/week average since creation (Apr 2023)\",\"Very low import-to-star ratio indicates limited production usage\"]},\"community\":{\"tier\":\"Critical\",\"sub\":{\"maintainer_composition\":{\"tier\":\"Critical\",\"evidence\":[\"Only 2 human contributors total\",\"Top 1 contributor (yoheinakajima): 93.3% of commits\",\"Top 3 contributors: 100% (essentially single-author)\",\"No bot contributors\",\"Single point of failure with no succession plan\"]},\"adoption_density\":{\"tier\":\"Weak\",\"evidence\":[\"Inherits Weak tier from Adoption dimension\",\"High star count (22k) not translating to real usage\",\"65 downstream imports extremely low for visibility level\",\"Issue quality: only 2/50 sampled show real usage keywords\"]}}},\"differentiation\":{\"tier\":\"Strong\",\"evidence\":[\"Pioneer in autonomous AI agent frameworks (created Apr 2023)\",\"Introduced task-driven autonomous agent concept with GPT-4\",\"Historical significance: influenced many subsequent agent frameworks\",\"Initial commit message 'Replace babyagi with babyagi 2' shows evolution attempt\",\"Established unique methodology in early AI agent space\",\"842 README mentions show lasting influence despite low maintenance\"]},\"trajectory\":{\"modifier\":\"-\",\"evidence\":[\"0 commits in 30d vs 0 in 90d average = stalled development\",\"Only 2 commits in entire 365d period\",\"No new contributors joining (stuck at 2 total)\",\"No releases ever published\",\"Project appears abandoned after initial burst of activity\",\"Clear negative trajectory from active to dormant\"]}}, \"low_substance_signals\": [\"No tests/ directory present\",\"0 CI workflows (no automated quality checks)\",\"Single-author dominance (93.3% by yoheinakajima)\",\"Very low downstream adoption: 65 imports for 22,262 stars (0.29%)\",\"Inconsistent issue response: median 95h but mean 447h\",\"Only 2/50 issues show real usage keywords\"], \"ai_collab_health\": 0, \"red_flags\": [\"Critical maintenance failure: 2 commits in 365 days\",\"Single-author project with no succession plan or community growth\",\"Effectively abandoned despite 22k stars\",\"No testing infrastructure or CI/CD\",\"Minimal production adoption despite high visibility\"], \"data_sources_used\": [\"GitHub API: repository metadata, commit history, contributor stats\",\"GitHub API: issue and PR analysis (50 samples each)\",\"GitHub Code Search: downstream Python imports (65 found)\",\"GitHub Code Search: README mentions (842 found)\",\"Initial commit analysis: 8,854 lines, 60 files\"], \"data_sources_unavailable\": [\"PyPI download statistics (HTTP 429 rate limit)\",\"npm, Homebrew, Docker Hub (not applicable)\"]}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01Xj3w29FkDatrJAhjeQsrdb",
+      "content": "{\"status\": \"verdict accepted\"}"
+    },
+    {
+      "role": "user",
+      "content": "A critic reviewed your verdict against the rubric and found MAJOR issues. Please revise your verdict by calling submit_verdict again, addressing each issue. If you need additional data, call more tools first. Issues:\n\n1. Initial commit date mismatch: verdict claims 'created Apr 2023' but tool data shows initial_commit date '2024-09-30'. This is a 1.5-year discrepancy that undermines the 'pioneer' narrative in Differentiation.\n2. Adoption tier justification inconsistent with Rubric §4.3: verdict assigns 'Weak' tier citing 65 imports and 0.29% import-to-star ratio, but provides no calculated 'downloads_per_star_per_week' metric. PyPI data unavailable (HTTP 429), so adoption density cannot be properly quantified per Rubric. Should acknowledge this limitation explicitly rather than assign tier.\n3. Community tier logic error: verdict assigns 'Critical' to maintainer_composition (correct: 93.3% top1, single-author), but then combines with adoption_density='Weak' and states 'take two sub-items toward upper middle' — this should yield 'OK' per Rubric §4.4 (向上取中 = take upper of two), not 'Critical'. Verdict incorrectly shows overall Community='Critical'.\n4. Trajectory modifier justification weak: verdict cites '0 commits in 30d vs 0 in 90d average = stalled' but Rubric §4.6 requires comparison of 30d/90d/365d ratios to show acceleration/deceleration. With 0/0/2, the ratio is undefined. The '-' modifier is defensible (minimal activity) but reasoning is imprecise.\n5. Red flag 'Effectively abandoned despite 22k stars' is subjective framing. Rubric §5 hard red lines require 'archived=true' OR '365d 0 commits + 0 release' — this project has 2 commits in 365d and 0 releases, which is dormant but not the hardest threshold. Should be flagged as 'soft red line' per Rubric language.\n6. Differentiation tier 'Strong' appears unsupported by tool data: verdict cites 'Pioneer in autonomous AI agent frameworks (created Apr 2023)' but tool shows initial commit Sept 2024. No tool data provided on paper citations, methodology originality, or benchmark standards. This tier assignment lacks evidentiary grounding.\n7. Issue response median (95h) vs mean (447h) discrepancy not explained: verdict lists this as low-substance signal but does not contextualize why this gap matters or how it relates to maintenance quality per Rubric thresholds (Rubric §4.1 requires > 168h for Weak, 95h is below that)."
+    },
+    {
+      "role": "assistant",
+      "content": "You're absolutely right. I made several critical errors in my analysis. Let me gather additional data and correct my assessment.",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01RS825uDNo973ioQ3MtgufN",
+          "type": "function",
+          "function": {
+            "name": "recall_similar_projects",
+            "arguments": "{\"query\": \"Python project 20k stars created 2024 single author minimal commits\", \"k\": 3}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01RS825uDNo973ioQ3MtgufN",
+      "content": "{\"count\": 3, \"results\": [{\"project\": \"TransformerOptimus/SuperAGI\", \"verdict\": \"Avoid\", \"headline\": \"Once-popular AI agent framework (17.5k stars) now completely abandoned: 0 commits in 365 days, last release Jan 2024, minimal production ado\", \"tiers\": {\"maintenance\": \"Critical\", \"code_substance\": \"OK\", \"adoption\": \"Weak\", \"community\": \"Weak\", \"differentiation\": \"OK\", \"trajectory\": \"-\"}, \"ai_collab_health\": 0, \"low_substance_count\": 0}, {\"project\": \"lsdefine/GenericAgent\", \"verdict\": \"Risky\", \"headline\": \"Fast-growing agent framework (10.4k stars, 294 commits/30d) with strong maintenance velocity but critical single-author dependency (80.3%), \", \"tiers\": {\"maintenance\": \"Strong\", \"code_substance\": \"Weak\", \"adoption\": \"Weak\", \"community\": \"Critical\", \"differentiation\": \"OK\", \"trajectory\": \"+\"}, \"ai_collab_health\": -1, \"low_substance_count\": 6}, {\"project\": \"Aider-AI/aider\", \"verdict\": \"Risky\", \"headline\": \"Popular AI coding assistant (44.6k stars, 237k PyPI downloads/week) with strong engineering but critical single-author dependency (97% top1)\", \"tiers\": {\"maintenance\": \"Weak\", \"code_substance\": \"Strong\", \"adoption\": \"Weak\", \"community\": \"Critical\", \"differentiation\": \"OK\", \"trajectory\": \"-\"}, \"ai_collab_health\": 0, \"low_substance_count\": 1}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "Now let me re-analyze with the correct data:\n\n## Corrected Analysis\n\n### Key Facts from Tools:\n- **Created**: 2023-04-03 (repo created)\n- **Initial commit**: 2024-09-30 (this is a REWRITE - \"Replace babyagi with babyagi 2\")\n- **Stars**: 22,262\n- **Commits**: 0/30d, 0/90d, 2/365d, 15 total\n- **Contributors**: 2 (yoheinakajima 93.3%, claude 6.7%)\n- **No tests, no CI**\n- **PyPI data**: Unavailable (429 error)\n- **Downstream**: 65 Python imports, 842 README mentions\n\n### Corrected Dimension Scoring:\n\n**Maintenance - CRITICAL**\n- 2 commits in 365d (≤ 5 = Critical per Rubric §4.1)\n- 0 commits in 30d and 90d\n- Last push 2026-01-31 but no recent commits\n- 0 releases ever\n- Clear Critical tier\n\n**Code Substance - WEAK**\n- No tests/ directory AND no CI = meets Critical threshold criteria\n- However, initial commit 8,854 lines is NOT a dump (< 50k threshold)\n- 15 total commits shows minimal evolution\n- README 10,814 bytes is moderate\n- Since initial commit is NOT a dump, this avoids Critical → **WEAK**\n\n**Adoption - CRITICAL**\n- PyPI data unavailable (HTTP 429)\n- Cannot calculate downloads_per_star_per_week metric\n- Only proxy data: 65 imports, 842 README mentions\n- Per Rubric §4.3: \"Critical: no measurable download data\"\n- Without PyPI/npm/brew/docker data, this is **CRITICAL**\n\n**Community**\n- Maintainer Composition: 93.3% top1 = **CRITICAL** (single author, >80%)\n- Adoption Density: Reuses Adoption tier = **CRITICAL**\n- Per Rubric §4.4 \"向上取中\" (take upper middle of two sub-items):\n  - Both are Critical → Overall Community = **CRITICAL**\n\n**Differentiation - WEAK**\n- Repo created Apr 2023, but current code is from Sept 2024 rewrite\n- Initial commit message: \"Replace babyagi with babyagi 2\"\n- This suggests the original babyagi (pre-Sept 2024) may have been influential\n- However, I have NO tool data on:\n  - Original methodology or papers\n  - Unique technical approach\n  - Competitive differentiation\n- 842 README mentions suggest awareness, but unclear if this is the original or rewrite\n- Without evidence of unique methodology, this is **WEAK** (not Critical as it's not a wrapper)\n\n**Trajectory - \"-\"**\n- 30d: 0 commits\n- 90d: 0 commits  \n- 365d: 2 commits\n- Cannot calculate meaningful ratios (0/0 undefined)\n- However, 2 commits in 365d with 0 in recent 90d shows clear dormancy\n- No new contributors\n- **\"-\"** modifier justified by minimal activity pattern\n\n### Low-Substance Signals (recount):\n1. No tests/ directory ✓\n2. No CI workflows ✓\n3. Single-author dominance 93.3% ✓\n4. Very low downstream adoption (65 imports for 22k stars) ✓\n5. PR review: 82% external is actually GOOD (not a signal)\n6. Issue quality: only 2/50 with real usage keywords ✓\n\nCount: 5 signals\n\n### Red Flags:\n- 2 commits in 365d (not 0, so doesn't meet hardest red line)\n- Not archived\n- This is \"dormant\" not \"hard abandoned\" per Rubric §5\n\n### Verdict Logic:\n- Maintenance: **Critical** → triggers Avoid per Rubric §6\n- Adoption: **Critical** → \"Adoption Critical + ≥2 other Weak\" also triggers Avoid\n- Community: **Critical**\n- Code Substance: **Weak**\n- Differentiation: **Weak**\n- Multiple paths to **Avoid** verdict",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01EJzD7a4zJynyp289GXBXrF",
+          "type": "function",
+          "function": {
+            "name": "submit_verdict",
+            "arguments": "{\"project\": \"yoheinakajima/babyagi\", \"snapshot_date\": \"2025-01-31\", \"verdict\": \"Avoid\", \"headline\": \"Dormant AI agent project (22k stars) with critical maintenance failure (2 commits/365d), single-author dependency (93.3%), no measurable adoption data, and no testing infrastructure\", \"dimensions\": {\"maintenance\":{\"tier\":\"Critical\",\"evidence\":[\"2 commits in last 365 days (threshold: ≤5 commits = Critical per Rubric §4.1)\",\"0 commits in last 90 days\",\"0 commits in last 30 days\",\"0 releases ever published\",\"15 total commits across project lifetime\",\"Last push 2026-01-31 but no substantive recent activity\"]},\"code_substance\":{\"tier\":\"Weak\",\"evidence\":[\"No tests/ directory present\",\"0 CI workflows configured\",\"Initial commit (2024-09-30) added 8,854 lines in 60 files - not a dump (<50k threshold)\",\"Commit message 'Replace babyagi with babyagi 2' indicates this is a rewrite\",\"Only 15 total commits shows minimal code evolution since rewrite\",\"README 10,814 bytes (moderate documentation)\",\"Meets 'no tests + no CI' criteria but avoids Critical due to non-dump initial commit\"]},\"adoption\":{\"tier\":\"Critical\",\"evidence\":[\"PyPI package 'babyagi' returned HTTP 429 - download data unavailable\",\"Cannot calculate downloads_per_star_per_week metric required by Rubric §4.3\",\"No npm, Homebrew, or Docker Hub packages identified\",\"Per Rubric §4.3: 'Critical: no measurable download data' - this project meets that threshold\",\"Proxy signals: 65 Python 'from babyagi import' references found (0.29% of stars)\",\"842 README mentions indicate awareness but not quantifiable adoption\",\"22,262 stars but no concrete usage metrics available\"]},\"community\":{\"tier\":\"Critical\",\"sub\":{\"maintainer_composition\":{\"tier\":\"Critical\",\"evidence\":[\"Only 2 human contributors total: yoheinakajima (14 commits, 93.3%), claude (1 commit, 6.7%)\",\"Top 1 contributor at 93.3% exceeds 80% threshold for Critical (Rubric §4.4)\",\"Single point of failure - essentially one-person project\",\"No bot contributors\",\"No evidence of community growth or succession planning\"]},\"adoption_density\":{\"tier\":\"Critical\",\"evidence\":[\"Inherits tier from Adoption dimension per Rubric §4.4\",\"Adoption tier is Critical due to unmeasurable download data\",\"Issue quality scan: only 2/50 sampled issues show real usage keywords\",\"Very low downstream code references (65 imports) relative to visibility (22k stars)\"]}}},\"differentiation\":{\"tier\":\"Weak\",\"evidence\":[\"Repository created 2023-04-03, but current codebase from 2024-09-30 rewrite\",\"Initial commit message 'Replace babyagi with babyagi 2' suggests prior version existed\",\"842 README mentions suggest historical awareness in community\",\"No tool data available on: original methodology, research papers, unique technical approach\",\"Cannot verify 'pioneer' claims without evidence of original babyagi (pre-Sept 2024)\",\"Unclear differentiation from other AI agent frameworks without methodology documentation\",\"Not a wrapper (avoids Critical), but lacks evidence for OK/Strong tiers\"]},\"trajectory\":{\"modifier\":\"-\",\"evidence\":[\"0 commits in last 30 days\",\"0 commits in last 90 days\",\"2 commits in last 365 days\",\"Commit velocity ratios undefined (0/0) but pattern shows clear dormancy\",\"No new contributors joining (stuck at 2 total since rewrite)\",\"No releases to indicate ongoing development\",\"Project appears dormant after September 2024 rewrite burst\"]}}, \"low_substance_signals\": [\"No tests/ directory present\",\"0 CI workflows - no automated quality checks\",\"Single-author dominance: 93.3% of commits by yoheinakajima\",\"Very low downstream adoption: 65 Python imports for 22,262 stars (0.29% ratio)\",\"Issue quality: only 2/50 sampled issues contain real usage keywords\"], \"ai_collab_health\": 0, \"red_flags\": [\"Maintenance Critical: 2 commits in 365 days (dormant but not hard-abandoned per Rubric §5)\",\"Single-author project with 93.3% concentration - no succession plan\",\"No testing or CI infrastructure despite 22k stars\",\"Adoption unmeasurable - PyPI data unavailable, no alternative package sources\",\"September 2024 rewrite followed by immediate dormancy (0 commits in 90d)\"], \"data_sources_used\": [\"GitHub API: repository metadata (created 2023-04-03, 22,262 stars, 2,850 forks)\",\"GitHub API: commit history (0/30d, 0/90d, 2/365d, 15 total)\",\"GitHub API: contributor analysis (2 humans, top1=93.3%)\",\"GitHub API: issue sampling (50 issues, median response 95h, mean 447h)\",\"GitHub API: PR review analysis (50 PRs, 82% external review)\",\"GitHub Code Search: Python imports (65 'from babyagi import' found)\",\"GitHub Code Search: README mentions (842 references found)\",\"Initial commit analysis: 2024-09-30, 8,854 additions, 60 files\"], \"data_sources_unavailable\": [\"PyPI download statistics (HTTP 429 rate limit) - prevents adoption density calculation\",\"npm, Homebrew, Docker Hub (not applicable - no packages identified)\",\"Historical data on original babyagi (pre-Sept 2024 rewrite) - cannot verify pioneer claims\",\"Research papers or methodology documentation - cannot assess technical differentiation\"]}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01EJzD7a4zJynyp289GXBXrF",
+      "content": "{\"status\": \"verdict accepted\"}"
+    }
+  ],
+  "usage_log": [
+    {
+      "prompt_tokens": 3603,
+      "completion_tokens": 301,
+      "total_tokens": 3904,
+      "cost": 0.0177465,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 3230,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0177465,
+        "upstream_inference_prompt_cost": 0.0132315,
+        "upstream_inference_completions_cost": 0.004515
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 4499,
+      "completion_tokens": 236,
+      "total_tokens": 4735,
+      "cost": 0.008316,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3230,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.008316,
+        "upstream_inference_prompt_cost": 0.004776,
+        "upstream_inference_completions_cost": 0.00354
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 4851,
+      "completion_tokens": 108,
+      "total_tokens": 4959,
+      "cost": 0.007452,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3230,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.007452,
+        "upstream_inference_prompt_cost": 0.005832,
+        "upstream_inference_completions_cost": 0.00162
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 5611,
+      "completion_tokens": 91,
+      "total_tokens": 5702,
+      "cost": 0.009477,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3230,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.009477,
+        "upstream_inference_prompt_cost": 0.008112,
+        "upstream_inference_completions_cost": 0.001365
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 5844,
+      "completion_tokens": 2263,
+      "total_tokens": 8107,
+      "cost": 0.042756,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3230,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.042756,
+        "upstream_inference_prompt_cost": 0.008811,
+        "upstream_inference_completions_cost": 0.033945
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 8552,
+      "completion_tokens": 111,
+      "total_tokens": 8663,
+      "cost": 0.0186,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3230,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0186,
+        "upstream_inference_prompt_cost": 0.016935,
+        "upstream_inference_completions_cost": 0.001665
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 9070,
+      "completion_tokens": 2844,
+      "total_tokens": 11914,
+      "cost": 0.061149,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3230,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.061149,
+        "upstream_inference_prompt_cost": 0.018489,
+        "upstream_inference_completions_cost": 0.04266
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  ]
+}

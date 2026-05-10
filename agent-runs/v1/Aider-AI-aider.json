@@ -1,0 +1,127 @@
+{
+  "project": "Aider-AI/aider",
+  "snapshot_date": "2025-04-25",
+  "verdict": "Risky",
+  "headline": "Popular AI coding assistant (44.6k stars, 237k PyPI downloads/week) with strong engineering but critical single-author dependency (97% top1) and slowing maintenance (0.53x speed ratio)",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Weak",
+      "evidence": [
+        "30d commits: 13 (below 30 threshold)",
+        "Speed ratio 0.53 (47% slowdown vs 90d avg of 24.3 commits)",
+        "365d commits: 452 (healthy annual activity)",
+        "Issue response median: 5.1 hours (excellent)",
+        "Last release: 2025-08-09 (8+ months ago, 93 total releases)",
+        "Meets Weak criteria: 30d ≤ 30 commits with significant slowdown"
+      ]
+    },
+    "code_substance": {
+      "tier": "Strong",
+      "evidence": [
+        "10 CI workflows (Strong indicator per rubric)",
+        "Tests directory present with comprehensive test suite",
+        "Initial commit: 78 lines (organic start, not LLM dump)",
+        "Well-organized structure: tests/, benchmark/, docker/, scripts/",
+        "README 12.4 KB (reasonable documentation, not marketing-heavy)",
+        "Monorepo-style organization with multiple functional directories"
+      ]
+    },
+    "adoption": {
+      "tier": "Weak",
+      "evidence": [
+        "PyPI (aider-chat): 236,842 downloads/week",
+        "Stars: 44,612",
+        "Weighted downloads/star/week: 5.31 (236,842 / 44,612)",
+        "Threshold: Weak < 30, this scores 5.31",
+        "Downstream: 740 Python import references, 19,456 README mentions",
+        "Strong absolute numbers but low density per star"
+      ]
+    },
+    "community": {
+      "tier": "Critical",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Critical",
+          "evidence": [
+            "Top1 contributor: 97.0% (paul-gauthier: 12,647 commits)",
+            "Top3 contributors: 97.6%",
+            "Extreme single-author concentration (threshold: >80% = Critical)",
+            "100 human contributors total, but 97% from one person",
+            "Next contributor: ei-grad with only 47 commits"
+          ]
+        },
+        "adoption_density": {
+          "tier": "Weak",
+          "evidence": [
+            "Reuses Adoption tier per rubric",
+            "5.31 weighted downloads/star/week"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "OK",
+      "evidence": [
+        "AI pair programming CLI tool with git integration",
+        "Crowded space: competes with Cursor, GitHub Copilot, Continue, etc.",
+        "Clear functional boundary: terminal-first, git-native workflow",
+        "Unique features: multi-model support, benchmark suite for code editing",
+        "Not a shallow wrapper, has original implementation",
+        "OK tier: clear functional boundary vs competitors in established category"
+      ]
+    },
+    "trajectory": {
+      "modifier": "-",
+      "evidence": [
+        "30d commits (13) vs 90d avg (24.3): 53% of recent average",
+        "Speed ratio: 0.53 (significant slowdown)",
+        "Last release 8+ months ago despite 93 historical releases",
+        "Maintenance velocity declining",
+        "Still active but slowing trend is clear"
+      ]
+    }
+  },
+  "low_substance_signals": [
+    "Top1 contributor at 97.0% (extreme single-author concentration)"
+  ],
+  "ai_collab_health": 0,
+  "red_flags": [
+    "97% single-author dependency (paul-gauthier) - extreme bus factor risk",
+    "Maintenance slowdown: 0.53x speed ratio (30d vs 90d avg)",
+    "No releases for 8+ months despite 93 historical releases",
+    "Top3 contributors control 97.6% of codebase"
+  ],
+  "data_sources_used": [
+    "GitHub API (repo metadata, commits, contributors)",
+    "PyPI download statistics (aider-chat package)",
+    "GitHub code search (downstream references)",
+    "GitHub issues and PR analysis"
+  ],
+  "data_sources_unavailable": [
+    "npm (not applicable - Python project)",
+    "Homebrew (package name unknown)",
+    "Docker Hub (image name unknown)"
+  ],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 4,
+  "_tool_calls": 8,
+  "_usage": {
+    "turns": 4,
+    "prompt_tokens": 18849,
+    "cached_tokens": 13040,
+    "completion_tokens": 3205,
+    "total_tokens": 22054,
+    "estimated_cost_usd": 0.0694
+  },
+  "_critique": {
+    "severity": "major",
+    "issues": [
+      "Last release date contradiction: verdict states '2025-08-09 (8+ months ago)' but snapshot_date is '2025-04-25'. August 9, 2025 is 3.5 months AFTER April 25, 2025, not before. This is a temporal impossibility.",
+      "Adoption tier assignment violates rubric: verdict assigns 'Weak' tier with threshold '<30', but calculated metric is 5.31 downloads/star/week. Per rubric §4.3, this should be 'Critical' (no measurable adoption density relative to stars), not 'Weak'. The rubric states Critical is triggered when 'completely no measurable download/install data' - while aider has absolute downloads, the density metric of 5.31 is far below the 30 threshold for Weak, suggesting Critical is more appropriate.",
+      "Community tier logic error: verdict assigns 'Critical' overall, but the rubric §4.4 states 'take two sub-items and round up to middle'. With maintainer_composition='Critical' and adoption_density='Weak', the rubric says to take '向上取中' (round up to middle), which would be 'OK', not 'Critical'. The verdict appears to have applied the maintainer_composition tier directly without the required sub-item averaging.",
+      "Maintenance tier evidence inconsistency: verdict cites '30d commits: 13 (below 30 threshold)' as meeting Weak criteria, but the rubric §4.1 Weak trigger is '30d ≤ 30 commits AND 90d/30d ratio ≥ 3x slowdown'. The speed_ratio provided is 0.53 (30d vs 90d average), which means 90d/30d = 1/0.53 ≈ 1.89x, NOT ≥3x. This does not meet the stated Weak threshold. The second Weak trigger (Issue response >168h) is not met (5.1h median). Maintenance should be 'OK' based on rubric thresholds.",
+      "Adoption calculation methodology unclear: verdict states 'Weighted downloads/star/week: 5.31 (236,842 / 44,612)' but this is a simple ratio, not a weekly normalization. The rubric §4.3 requires 'downloads_per_star_per_week (normalized to weekly across time windows)'. The calculation shown appears to be missing the temporal normalization step and should clarify the time window used."
+    ]
+  },
+  "_trace_path": "agent-runs/traces/Aider-AI-aider.json"
+}

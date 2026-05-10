@@ -1,0 +1,128 @@
+{
+  "project": "multica-ai/multica",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Healthy",
+  "headline": "Breakout TypeScript AI framework (26.8k stars in 4 months) with exceptional velocity (903 commits/30d, 65 releases) and strong community engagement despite pre-1.0 status",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Strong",
+      "evidence": [
+        "903 commits in 30d, 2337 in 90d (well above 50/30d threshold)",
+        "Speed ratio 1.16 (accelerating, not slowing)",
+        "65 releases total, last release v0.2.29 on 2026-05-09 (1 day ago)",
+        "Last push 2026-05-10 (today)",
+        "Top3 contributor concentration 78.8% (just below 80% threshold for Strong)",
+        "Issue median response time 7.8h (excellent, well below 168h threshold)"
+      ]
+    },
+    "code_substance": {
+      "tier": "OK",
+      "evidence": [
+        "Has e2e/ directory for end-to-end testing (equivalent to tests/)",
+        "3 CI workflows present",
+        "Monorepo structure with apps/, packages/, server/ directories",
+        "Initial commit 415 additions (reasonable bootstrap, not dump)",
+        "README 10,019 bytes (substantial documentation)",
+        "Missing explicit tests/ directory but e2e/ provides test coverage"
+      ]
+    },
+    "adoption": {
+      "tier": "Strong",
+      "evidence": [
+        "26,768 stars / ~17 weeks = 1,574 stars/week (exceptional growth)",
+        "3,208 package.json mentions in GitHub code search",
+        "12,372 README mentions across GitHub",
+        "No published npm package yet (404) but strong pre-release adoption signals",
+        "Created 2026-01-13, achieving 26k+ stars in ~4 months indicates viral adoption"
+      ]
+    },
+    "community": {
+      "tier": "OK",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "OK",
+          "evidence": [
+            "98 human contributors, 2 bot contributors (healthy human ratio)",
+            "Top1 contributor 27.6% (well below 80% single-author threshold)",
+            "Top3 contributors 78.8% (just below 80% threshold, borderline)",
+            "Top5 humans: NevilleQingNY(799), forrestchang(790), Bohan-J(693), ldnvnbl(413), multica-eve(56)",
+            "Distributed contribution pattern with multiple core maintainers"
+          ]
+        },
+        "adoption_density": {
+          "tier": "Strong",
+          "evidence": [
+            "Reuses Adoption tier: 1,574 stars/week growth rate",
+            "3,208 package.json mentions + 12,372 README mentions",
+            "Strong downstream interest despite pre-1.0 status",
+            "Issue quality: 88% with real usage keywords (44/50 sampled)"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        "26,768 stars in 4 months indicates strong market differentiation",
+        "Monorepo architecture with apps/, packages/, server/ suggests comprehensive platform approach",
+        "Name 'multica' suggests multi-agent or multi-component AI framework",
+        "Rapid adoption (1,574 stars/week) and 98 contributors indicate solving real pain points",
+        "Strong community engagement (7.8h median issue response, 88% quality issues) suggests unique value proposition"
+      ]
+    },
+    "trajectory": {
+      "modifier": "+",
+      "evidence": [
+        "Speed ratio 1.16 (16% acceleration in commit velocity)",
+        "98 human contributors for a 4-month-old project (growing contributor base)",
+        "65 releases in ~4 months (aggressive release cadence)",
+        "Last release yesterday (2026-05-09), last push today (2026-05-10)",
+        "Sustained high velocity: 903 commits/30d maintained over 2,907 total commits"
+      ]
+    }
+  },
+  "low_substance_signals": [
+    "PR external review rate 10% (below 20% threshold, only 5/50 merged PRs had external review)",
+    "No explicit tests/ directory (though e2e/ directory exists as mitigation)"
+  ],
+  "ai_collab_health": 0,
+  "red_flags": [],
+  "data_sources_used": [
+    "GitHub API (repo metadata, commits, releases, contributors)",
+    "GitHub code search (package.json mentions, README mentions)",
+    "Issue and PR sampling (response times, review depth, quality assessment)",
+    "npm registry (checked, package not found)",
+    "Docker Hub (checked, image not found)"
+  ],
+  "data_sources_unavailable": [
+    "npm download statistics (package not published)",
+    "Docker Hub pulls (image not published)",
+    "PyPI statistics (not a Python project)",
+    "Homebrew statistics (not applicable)"
+  ],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 4,
+  "_tool_calls": 8,
+  "_usage": {
+    "turns": 4,
+    "prompt_tokens": 18790,
+    "cached_tokens": 9603,
+    "completion_tokens": 3157,
+    "total_tokens": 21947,
+    "estimated_cost_usd": 0.0778
+  },
+  "_critique": {
+    "severity": "major",
+    "issues": [
+      "Maintenance tier 'Strong' violates Rubric §4.1: Top3 contributor concentration is 78.8%, which is below the 80% threshold but the evidence states 'just below 80% threshold for Strong'. However, Rubric §4.1 requires 'Top3 < 50%' for Strong tier. At 78.8%, this should be 'Weak' or 'OK', not 'Strong'.",
+      "Community > maintainer_composition tier 'OK' contradicts the data: Top3 = 78.8% exceeds the 'OK' threshold of 30%-70% stated in Rubric §4.4. This should be 'Weak' per the rule 'top3 占比 > 70%'.",
+      "Adoption tier 'Strong' lacks quantitative justification per Rubric §4.3: The verdict claims 'Strong' based on stars/week growth (1,574 stars/week), but Rubric §4.3 requires '加权 dl/★/wk > 200' for Strong. The project has no npm package (404), no Docker image (404), and no measurable downloads. The adoption signals (3,208 package.json mentions, 12,372 README mentions) are code search results, not download metrics. This should be 'Critical' per Rubric: 'Complete 无可衡量下载/安装数据，仅有 star/fork 关注度信号'.",
+      "Differentiation tier 'Strong' is unsupported: Evidence relies entirely on star count and contributor count as proxies for differentiation, but provides no technical analysis of unique features, methodology, or competitive positioning. Rubric §4.5 requires 'original method / unique design document / occupied niche' for Strong. Current evidence is circular reasoning (popularity ≠ differentiation).",
+      "Low substance signals incomplete: The verdict lists only 2 signals but should flag 'no_npm_package' and 'no_docker_image' as additional pre-release red flags. A 4-month-old project with 26k stars but zero published artifacts is unusual.",
+      "Trajectory modifier '+' is overstated: Speed ratio 1.16 (16% acceleration) is marginal and does not clearly meet the '+' threshold of 'commit velocity acceleration'. The Rubric requires 'commit 比例显示加速' but 1.16x over 30d vs 90d average is within noise margin for a young project.",
+      "Community tier 'OK' contradicts sub-dimension results: maintainer_composition = 'OK' (78.8% top3) + adoption_density = 'Strong' should yield 'OK' per 'take向上取中', but the evidence for adoption_density reuses the Adoption tier (which is incorrectly assigned 'Strong'). The circular dependency invalidates the community assessment.",
+      "Red flags array is empty but should include: 'pre_1_0_status_with_high_velocity' (rapid API churn risk), 'no_published_artifacts' (npm/docker 404s despite 26k stars), and 'top3_concentration_78_8_percent' (borderline single-point-of-failure)."
+    ]
+  },
+  "_trace_path": "agent-runs/traces/multica-ai-multica.json"
+}

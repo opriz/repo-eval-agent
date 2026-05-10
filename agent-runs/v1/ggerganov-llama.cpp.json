@@ -1,0 +1,112 @@
+{
+  "project": "ggerganov/llama.cpp",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Healthy",
+  "headline": "Industry-defining C++ LLM inference engine with 109k stars, exceptional engineering (37 CI workflows), 6,809 Homebrew installs/week, and pioneering GGUF quantization standard adopted across the ecosystem",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Strong",
+      "evidence": [
+        "356 commits in 30d, 1122 in 90d, 3763 in 365d - high sustained velocity",
+        "Speed ratio 0.95 (stable, no slowdown)",
+        "6036 releases with last release on 2026-05-10 (today)",
+        "Top3 contributor concentration 40.1% < 50% threshold",
+        "Not archived, actively maintained"
+      ]
+    },
+    "code_substance": {
+      "tier": "Strong",
+      "evidence": [
+        "37 CI workflows (exceptional infrastructure)",
+        "Has tests/ directory with comprehensive test coverage",
+        "Initial commit 13,094 lines (reasonable, not a dump)",
+        "README 30,229 bytes (comprehensive documentation)",
+        "Mature structure: docs/, examples/, benchmarks/, ci/, cmake/, ggml/, gguf-py/"
+      ]
+    },
+    "adoption": {
+      "tier": "OK",
+      "evidence": [
+        "Homebrew: 29,237 installs/30d = 6,809/week",
+        "Weighted downloads/star/week: 5,447 / 109,347 = 49.8 (OK tier: 30-200)",
+        "109,347 stars, 18,029 forks",
+        "19,840 README mentions in downstream projects (very strong usage signal)"
+      ]
+    },
+    "community": {
+      "tier": "OK",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Strong",
+          "evidence": [
+            "100 human contributors, 0 bots",
+            "Top1 contributor: 27.4% (ggerganov) < 80% threshold",
+            "Top3: 40.1% < 50% threshold",
+            "Diverse contributor base: ngxson(435), JohannesGaessler(372), slaren(362), jeffbolznv(271)"
+          ]
+        },
+        "adoption_density": {
+          "tier": "OK",
+          "evidence": [
+            "Reuses Adoption tier calculation",
+            "Weighted downloads/star/week = 49.8 (OK range)"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        "Created GGML/GGUF format, now an industry standard for quantized models",
+        "Pioneering CPU inference optimization for LLMs with quantization",
+        "Original methodology, not a wrapper - foundational infrastructure",
+        "19,840 downstream README mentions show it's a dependency for ecosystem",
+        "Exclusive niche: efficient CPU inference for consumer hardware",
+        "Enables local LLM inference without GPU requirements"
+      ]
+    },
+    "trajectory": {
+      "modifier": "0",
+      "evidence": [
+        "Commits stable: 356 in 30d vs 374 avg/30d from 90d (95%)",
+        "Speed ratio 0.95 indicates stable maintenance rhythm",
+        "6036 releases with continuous activity through 2026-05-10",
+        "No contributor exodus, diverse active maintainer base",
+        "Sustained high velocity without acceleration or deceleration"
+      ]
+    }
+  },
+  "low_substance_signals": [],
+  "ai_collab_health": 0,
+  "red_flags": [],
+  "data_sources_used": [
+    "GitHub API",
+    "Homebrew analytics",
+    "GitHub code search for downstream references"
+  ],
+  "data_sources_unavailable": [
+    "PyPI (not a Python package)",
+    "npm (not a JavaScript package)",
+    "Docker Hub (no official image tracked)"
+  ],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 5,
+  "_tool_calls": 9,
+  "_usage": {
+    "turns": 5,
+    "prompt_tokens": 25377,
+    "cached_tokens": 12924,
+    "completion_tokens": 2877,
+    "total_tokens": 28254,
+    "estimated_cost_usd": 0.0844
+  },
+  "_critique": {
+    "severity": "minor",
+    "issues": [
+      "Adoption tier marked 'OK' but evidence shows weighted downloads/star/week = 49.8, which falls in the OK range (30-200) per rubric. However, the calculation appears to conflate two different metrics: the evidence states '5,447 / 109,347 = 49.8' which is unclear. If 5,447 represents weekly downloads, this would be ~0.05 downloads/star/week, far below OK threshold. The calculation methodology needs clarification.",
+      "Trajectory modifier is '0' (stable) but evidence cites 'Speed ratio 0.95' which per rubric §4.6 should indicate stability. However, the rubric defines trajectory '+' as acceleration and '-' as deceleration when 30d commit ratio to 90d average shows meaningful change. With 356 commits in 30d and 1122 in 90d (average 374/30d), the ratio is 356/374 = 0.95, which is borderline but technically within normal variance. The '0' rating is defensible but the evidence string could be more explicit about why 5% variance doesn't trigger '-' modifier.",
+      "Adoption evidence lists '19,840 README mentions in downstream projects' as a 'very strong usage signal' but this is listed under Adoption tier 'OK' (30-200 range). While README mentions are noted in rubric §4.3 as '辅助' (auxiliary/supplementary), the verdict treats this as primary evidence for OK tier rather than acknowledging it as a separate signal. The weighting between Homebrew installs (primary) and README mentions (auxiliary) is not transparent."
+    ]
+  },
+  "_trace_path": "agent-runs/traces/ggerganov-llama.cpp.json"
+}

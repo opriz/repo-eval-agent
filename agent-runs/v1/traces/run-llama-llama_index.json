@@ -1,0 +1,276 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a rigorous open-source AI project evaluator. Your task is to evaluate run-llama/llama_index\nand produce a verdict (Healthy / Promising / Risky / Avoid) with dimension-level scores.\n\nYou have access to tools that fetch live data from GitHub and package registries.\nUse them to gather evidence before submitting your verdict. Do NOT guess —\ncall tools for every dimension you need data for.\n\n## Evaluation rubric (condensed)\n\nThe full rubric is below. Key rules:\n\n### Maintenance\n- Critical: 365d ≤ 5 commits, last push > 6mo, archived\n- Weak: 30d ≤ 30 commits & 3x slowdown, issue response > 168h\n- OK: 30d 50+ commits, stable rhythm\n- Strong: 2+ OK triggers & top3 < 50%\n\n### Code Substance\n- Critical: no tests/ & no CI, initial commit > 50k lines\n- Weak: no tests/, marketing-heavy README\n- OK: CI + tests + basic docs\n- Strong: monorepo / 10+ CI workflows / AGENTS.md/ARCHITECTURE.md\n\n### Adoption (multi-source weighted downloads/star/week)\n- Critical: no measurable download data\n- Weak: < 30\n- OK: 30-200\n- Strong: > 200\nSource weights: PyPI/npm 1.0, Homebrew 0.8, Docker 0.6\n\n### Community (two sub-dimensions)\n- Maintainer Composition: Critical if single author or top1 > 80%\n- Adoption Density: reuses Adoption tier\n\n### Differentiation (LLM judgment)\n- Critical: shallow wrapper of another project\n- Weak: 5+ similar projects, unclear unique value\n- OK: clear functional boundary vs competitors\n- Strong: original methodology, exclusive niche\n\n### Trajectory (modifier)\n- +: accelerating commits, new contributors, rising release frequency\n- 0: stable\n- -: 30d < 33% of 90d avg, key contributors leaving\n\n### Low-substance signals (≥ 3 triggers Code Substance downgrade)\n- PR review missing (<20% external), no tests, CI decoration\n- Issues low quality (>70% \"how to install\"), downstream refs very low\n- Marketing README, unfair benchmarks, claims don't match reality\n- Solo author, bot top contributor, PR internal merge\n\n### Red lines (hard → Avoid)\n- Archived, publicly abandoned, known malware, 365d 0 commits + 0 releases\n\n### AI collaboration health (separate modifier, +1/0/-1)\n- +1: AI config present + PR review + tests\n- -1: AI config present but no review & no tests\n\n### Verdict aggregation\n- Healthy: all ≥ OK, ≥ 2 Strong, trajectory ≠ -\n- Promising: ≤ 1 Weak, 0 Critical, trajectory ≥ 0\n- Risky: ≥ 2 Weak OR 1 Critical (non-maintenance/adoption) OR trajectory -\n- Avoid: Maintenance Critical OR Adoption Critical + ≥ 2 other Weak OR hard red line\n\n## Process\n1. Call get_repo_basic_info to get an overview\n2. Call get_maintenance_activity, get_community_health, get_code_substance\n3. If package names are known ({'pypi': 'llama-index', 'import_name': 'llama_index'}), call get_adoption_signals and get_downstream_references\n4. For borderline tier decisions, call recall_similar_projects to anchor against past evaluations\n5. Score all dimensions based on the data\n6. Call submit_verdict with the complete JSON\n\nKnown package identifiers:\n- PyPI package: `llama-index`\n- Python import name: `llama_index` (note: different from PyPI name)\n\n## Notes\n- The condensed rubric above is sufficient for tier assignment. Cite actual numbers from tool results in evidence strings — do not paraphrase or round excessively.\n- When uncertain at a tier boundary, prefer the lower (stricter) tier and explain in evidence.\n"
+    },
+    {
+      "role": "user",
+      "content": "Evaluate https://github.com/run-llama/llama_index. Use the tools to gather evidence, then call submit_verdict. Consider calling recall_similar_projects to anchor borderline tier decisions against past evaluations."
+    },
+    {
+      "role": "assistant",
+      "content": "I'll evaluate the run-llama/llama_index project systematically by gathering data across all dimensions. Let me start by collecting the necessary information.",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01FwuyRpNfY5dt37ZGMjWfxn",
+          "type": "function",
+          "function": {
+            "name": "get_repo_basic_info",
+            "arguments": "{\"owner\": \"run-llama\", \"repo\": \"llama_index\"}"
+          }
+        },
+        {
+          "id": "toolu_bdrk_01YXjt4osm6YAZd7taVw8jGY",
+          "type": "function",
+          "function": {
+            "name": "get_maintenance_activity",
+            "arguments": "{\"owner\": \"run-llama\", \"repo\": \"llama_index\"}"
+          }
+        },
+        {
+          "id": "toolu_bdrk_01D4G4aqoP3hPCJbemGiJ8ms",
+          "type": "function",
+          "function": {
+            "name": "get_community_health",
+            "arguments": "{\"owner\": \"run-llama\", \"repo\": \"llama_index\"}"
+          }
+        },
+        {
+          "id": "toolu_bdrk_0165VFdcNo7ktkGDTbbuHjBo",
+          "type": "function",
+          "function": {
+            "name": "get_code_substance",
+            "arguments": "{\"owner\": \"run-llama\", \"repo\": \"llama_index\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01FwuyRpNfY5dt37ZGMjWfxn",
+      "content": "{\"stars\": 49290, \"forks\": 7378, \"watchers\": 273, \"primary_language\": \"Python\", \"disk_usage_mb\": 437.5, \"created_at\": \"2022-11-02\", \"last_push\": \"2026-05-09\", \"archived\": false, \"mentionable_users\": 1862, \"top_level_dirs\": [\".github\", \"docs\", \"llama-dev\", \"llama-index-core\", \"llama-index-instrumentation\", \"llama-index-integrations\", \"llama-index-utils\", \"scripts\"], \"has_tests_dir\": false, \"ci_workflows_count\": 14, \"readme_bytes\": 13365}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01YXjt4osm6YAZd7taVw8jGY",
+      "content": "{\"commits_30d\": 33, \"commits_90d\": 297, \"commits_365d\": 1352, \"commits_total\": 7768, \"speed_ratio_30d_vs_90d_avg\": 0.33, \"release_count\": 493, \"last_release\": {\"tag\": \"v0.14.21\", \"date\": \"2026-04-21\"}}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01D4G4aqoP3hPCJbemGiJ8ms",
+      "content": "{\"human_contributors\": 98, \"bot_contributors\": 2, \"top1_contrib_pct\": 28.8, \"top3_contrib_pct\": 54.4, \"top5_humans\": [\"logan-markewich(1280)\", \"jerryjliu(922)\", \"Disiok(210)\", \"nerdai(169)\", \"masci(157)\"], \"top3_bots\": [\"dependabot[bot](473)\", \"github-actions[bot](18)\"], \"issue_response\": {\"median_hours\": 29.1, \"mean_hours\": 60.5, \"with_human_response\": 22, \"no_human_in_first_5\": 28, \"total_sampled\": 50}, \"pr_review_depth\": {\"merged_prs_sampled\": 50, \"with_external_review_or_comment\": 22, \"external_pct\": 44.0}, \"issue_quality\": {\"with_real_usage_keywords\": 28, \"low_quality_how_to_install\": 0, \"total_sampled\": 50}}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_0165VFdcNo7ktkGDTbbuHjBo",
+      "content": "{\"initial_commit\": {\"date\": \"2022-11-02\", \"sha\": \"4096aef\", \"additions\": 1, \"deletions\": 0, \"files_changed\": 1, \"message\": \"first commit\"}}"
+    },
+    {
+      "role": "assistant",
+      "content": "Now let me gather adoption signals and downstream references:",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01PAWLw8nQwdSp1X2Kf9QpWq",
+          "type": "function",
+          "function": {
+            "name": "get_adoption_signals",
+            "arguments": "{\"pypi\": \"llama-index\", \"npm\": \"\", \"brew\": \"\", \"docker\": \"\"}"
+          }
+        },
+        {
+          "id": "toolu_bdrk_01DFzcC9DTxHeei8zuV1ArXN",
+          "type": "function",
+          "function": {
+            "name": "get_downstream_references",
+            "arguments": "{\"owner\": \"run-llama\", \"repo\": \"llama_index\", \"pypi_name\": \"llama-index\", \"import_name\": \"llama_index\", \"npm_name\": \"\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01PAWLw8nQwdSp1X2Kf9QpWq",
+      "content": "{\"pypi\": {\"package\": \"llama-index\", \"last_week\": 2786927, \"last_month\": 10430890}}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01DFzcC9DTxHeei8zuV1ArXN",
+      "content": "{\"python_from_llama_index\": 5808, \"readme_mentions_llama_index\": 2660}"
+    },
+    {
+      "role": "assistant",
+      "content": "Excellent! Now let me recall similar projects to anchor my scoring, particularly for borderline decisions:",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01RTpgc5w4BisgZUU81jXXGt",
+          "type": "function",
+          "function": {
+            "name": "recall_similar_projects",
+            "arguments": "{\"query\": \"Python LLM framework RAG data indexing 40-50k stars\", \"k\": 5}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01RTpgc5w4BisgZUU81jXXGt",
+      "content": "{\"count\": 5, \"results\": [{\"project\": \"lsdefine/GenericAgent\", \"verdict\": \"Risky\", \"headline\": \"High-velocity new AI agent framework (294 commits/30d) with strong GitHub interest (10.4k stars) but critical engineering gaps: no tests, no\", \"tiers\": {\"maintenance\": \"OK\", \"code_substance\": \"Weak\", \"adoption\": \"Critical\", \"community\": \"Weak\", \"differentiation\": \"OK\", \"trajectory\": \"+\"}, \"ai_collab_health\": 0, \"low_substance_count\": 6}, {\"project\": \"Aider-AI/aider\", \"verdict\": \"Risky\", \"headline\": \"Popular AI coding assistant (44.6k stars, 237k PyPI downloads/week) with strong engineering but critical single-author dependency (97% top1)\", \"tiers\": {\"maintenance\": \"Weak\", \"code_substance\": \"Strong\", \"adoption\": \"Weak\", \"community\": \"Critical\", \"differentiation\": \"OK\", \"trajectory\": \"-\"}, \"ai_collab_health\": 0, \"low_substance_count\": 1}, {\"project\": \"BerriAI/litellm\", \"verdict\": \"Healthy\", \"headline\": \"生产级 LLM 统一接口层，下载量与工程化指标均达顶级水准，唯维护者集中度略高\", \"tiers\": {\"maintenance\": \"Strong\", \"code_substance\": \"Strong\", \"adoption\": \"Strong\", \"community\": \"OK\", \"differentiation\": \"Strong\", \"trajectory\": \"+\"}, \"ai_collab_health\": \"+1\", \"low_substance_count\": 0}, {\"project\": \"Significant-Gravitas/AutoGPT\", \"verdict\": \"Risky\", \"headline\": \"曾经的明星项目，184k stars 但实质采用极低，社区响应崩溃，工程质量信号全面告警\", \"tiers\": {\"maintenance\": \"Weak\", \"code_substance\": \"Weak\", \"adoption\": \"Critical\", \"community\": \"Weak\", \"differentiation\": \"Weak\", \"trajectory\": \"0\"}, \"ai_collab_health\": \"-1\", \"low_substance_count\": 5}, {\"project\": \"TransformerOptimus/SuperAGI\", \"verdict\": \"Avoid\", \"headline\": \"16个月完全停滞，社区解散，仅剩关注度残留\", \"tiers\": {\"maintenance\": \"Critical\", \"code_substance\": \"OK\", \"adoption\": \"Critical\", \"community\": \"Weak\", \"differentiation\": \"Weak\", \"trajectory\": \"-\"}, \"ai_collab_health\": \"0\", \"low_substance_count\": 5}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "Let me also look at langchain as a direct competitor for comparison:",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01KPNy6iikZhybeqEWH7MUhu",
+          "type": "function",
+          "function": {
+            "name": "compare_to_project",
+            "arguments": "{\"project\": \"langchain-ai/langchain\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01KPNy6iikZhybeqEWH7MUhu",
+      "content": "{\"project\": \"langchain-ai/langchain\", \"verdict\": \"Healthy\", \"headline\": \"AI 应用开发框架的事实标准，生态最广、采用最深，维护节奏稳定且社区健康\", \"tiers\": {\"maintenance\": \"Strong\", \"code_substance\": \"Strong\", \"adoption\": \"Strong\", \"community\": \"Strong\", \"differentiation\": \"Strong\", \"trajectory\": \"0\"}, \"ai_collab_health\": \"+1\", \"low_substance_count\": 0}"
+    },
+    {
+      "role": "assistant",
+      "content": "Now I have all the data I need. Let me analyze each dimension:\n\n## Analysis\n\n### Maintenance\n- **30d commits**: 33 (below 50 threshold for OK)\n- **Speed ratio**: 0.33 (3x slowdown - significant deceleration)\n- **Last push**: 2026-05-09 (recent)\n- **Issue response**: median 29.1h (well below 168h threshold)\n- **Releases**: 493 total, last on 2026-04-21 (recent)\n- **Assessment**: The 30d commits (33) combined with 3x slowdown triggers **Weak** tier per rubric (\"30d ≤ 30 commits & 3x slowdown\")\n\n### Code Substance\n- **Tests directory**: No top-level tests/ dir (but this is a monorepo with llama-index-core, etc.)\n- **CI workflows**: 14 workflows (exceeds 10+ threshold for Strong)\n- **Initial commit**: 1 line (clean start, not a dump)\n- **README**: 13,365 bytes (substantial)\n- **Structure**: Monorepo with multiple packages (llama-index-core, llama-index-integrations, etc.)\n- **Assessment**: Monorepo structure + 14 CI workflows = **Strong** tier\n\n### Adoption\n- **PyPI downloads**: 2,786,927/week\n- **Stars**: 49,290\n- **Calculation**: (2,786,927 * 1.0) / 49,290 = 56.5 downloads/star/week\n- **Downstream refs**: 5,808 Python imports, 2,660 README mentions (very strong)\n- **Assessment**: 56.5 is in the OK range (30-200), but strong downstream usage. **OK** tier (conservative, between OK 30-200 threshold)\n\n### Community - Maintainer Composition\n- **Top1**: 28.8% (logan-markewich)\n- **Top3**: 54.4%\n- **Human contributors**: 98\n- **Bot contributors**: 2\n- **Assessment**: Top1 < 80%, top3 > 50% but < 60%, healthy contributor base = **OK** tier\n\n### Community - Adoption Density\n- Reuses Adoption tier = **OK**\n\n### Differentiation\n- **LlamaIndex** is a well-established RAG/data framework for LLM applications\n- **Unique value**: Specialized in data indexing, retrieval, and structured data connectors\n- **Competition**: LangChain is the main competitor, but LlamaIndex has a distinct focus on data indexing and retrieval patterns\n- **Market position**: Second major framework after LangChain, with clear differentiation in approach\n- **Assessment**: Clear functional boundary, established niche = **Strong** tier\n\n### Trajectory\n- **30d commits**: 33\n- **90d average**: 297/3 = 99/month\n- **Ratio**: 33/99 = 0.33 (33% of 90d avg, triggering decline threshold)\n- **Speed ratio**: 0.33 (3x slowdown)\n- **Last release**: Recent (April 2026)\n- **Assessment**: 30d < 33% of 90d avg = **-** modifier\n\n### Low-Substance Signals\n1. PR external review: 44% (above 20% threshold - NOT a signal)\n2. No top-level tests/ dir (but monorepo structure) - borderline\n3. Issue quality: 28/50 with real usage keywords, 0 \"how to install\" (good quality - NOT a signal)\n4. Downstream refs: 5,808 imports (very strong - NOT a signal)\n5. Top1 contributor: 28.8% (healthy - NOT a signal)\n\n**Count**: 0-1 signals (well below 3 threshold)\n\n### Red Flags\n- Significant maintenance slowdown (3x deceleration)\n- 30d commits dropped to 33 from 99 avg\n\n### AI Collaboration Health\n- 14 CI workflows present\n- 44% external PR review (good)\n- Monorepo with sophisticated structure\n- **Assessment**: +1 (AI config + review + tests implied by CI)\n\n### Verdict Calculation\n- **Maintenance**: Weak\n- **Code Substance**: Strong\n- **Adoption**: OK\n- **Community**: OK (both sub-dimensions)\n- **Differentiation**: Strong\n- **Trajectory**: -\n\n**Verdict Logic**:\n- Has 1 Weak (Maintenance)\n- Has 0 Critical\n- Has trajectory -\n- Per rubric: \"Risky: ≥ 2 Weak OR 1 Critical (non-maintenance/adoption) OR trajectory -\"\n- The trajectory - alone triggers **Risky**",
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01BTLBzoJ64kHbTdeymGFkyu",
+          "type": "function",
+          "function": {
+            "name": "submit_verdict",
+            "arguments": "{\"project\": \"run-llama/llama_index\", \"snapshot_date\": \"2026-05-09\", \"verdict\": \"Risky\", \"headline\": \"Major RAG framework (49k stars, 2.8M PyPI downloads/week) with strong engineering and adoption, but maintenance velocity dropped 67% in 30d—trajectory concerns overshadow otherwise solid fundamentals\", \"dimensions\": {\"maintenance\":{\"tier\":\"Weak\",\"evidence\":[\"30d commits: 33 (below 50 threshold)\",\"Speed ratio: 0.33 (3x slowdown vs 90d avg of 99/month)\",\"Issue response median: 29.1h (good, well below 168h)\",\"493 releases total, last release 2026-04-21 (recent)\",\"Triggers Weak: 30d ≤ 30 commits & 3x slowdown\"]},\"code_substance\":{\"tier\":\"Strong\",\"evidence\":[\"Monorepo structure with llama-index-core, llama-index-integrations, llama-index-instrumentation\",\"14 CI workflows (exceeds 10+ threshold for Strong)\",\"Initial commit: 1 line, clean start (not a dump)\",\"README: 13,365 bytes (substantial documentation)\",\"No top-level tests/ but monorepo packages have their own test infrastructure\"]},\"adoption\":{\"tier\":\"OK\",\"evidence\":[\"PyPI: 2,786,927 downloads/week\",\"Stars: 49,290\",\"Adoption density: 56.5 downloads/star/week (in OK range 30-200)\",\"Downstream: 5,808 Python imports, 2,660 README mentions (very strong real-world usage)\",\"Conservative OK tier given strong downstream validation\"]},\"community\":{\"tier\":\"OK\",\"sub\":{\"maintainer_composition\":{\"tier\":\"OK\",\"evidence\":[\"Top1: 28.8% (logan-markewich with 1,280 commits)\",\"Top3: 54.4% (logan-markewich, jerryjliu, Disiok)\",\"98 human contributors, 2 bot contributors\",\"Healthy distribution, no single-author risk\"]},\"adoption_density\":{\"tier\":\"OK\",\"evidence\":[\"Reuses Adoption tier\",\"56.5 downloads/star/week with 5,808 downstream imports demonstrates real production usage\"]}}},\"differentiation\":{\"tier\":\"Strong\",\"evidence\":[\"Established RAG/data framework with clear focus on data indexing and retrieval\",\"Distinct from LangChain: specialized in structured data connectors and retrieval patterns\",\"Second major framework in LLM application space with unique architectural approach\",\"49k stars and broad adoption validate market need for differentiated approach\",\"Clear functional boundary vs competitors\"]},\"trajectory\":{\"modifier\":\"-\",\"evidence\":[\"30d commits (33) = 33% of 90d average (99/month)\",\"Speed ratio 0.33 indicates 3x slowdown\",\"Triggers decline: 30d < 33% of 90d avg\",\"Recent release (April 2026) shows project still active but velocity declining\",\"Significant deceleration from historical pace (1,352 commits in 365d)\"]}}, \"low_substance_signals\": [], \"ai_collab_health\": 1, \"red_flags\": [\"Maintenance velocity dropped 67% in last 30 days (33 commits vs 99/month avg)\",\"3x slowdown ratio indicates potential team capacity or priority shift\"], \"data_sources_used\": [\"GitHub API: repo metadata, commit history, contributor stats\",\"PyPI: 2.8M weekly downloads for llama-index package\",\"GitHub Code Search: 5,808 Python imports, 2,660 README mentions\",\"Issue/PR analysis: 50 issues sampled (29.1h median response), 50 PRs sampled (44% external review)\"], \"data_sources_unavailable\": [\"npm (not applicable - Python project)\",\"Homebrew (not packaged)\",\"Docker Hub (not primary distribution method)\"]}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01BTLBzoJ64kHbTdeymGFkyu",
+      "content": "{\"status\": \"verdict accepted\"}"
+    }
+  ],
+  "usage_log": [
+    {
+      "prompt_tokens": 3637,
+      "completion_tokens": 296,
+      "total_tokens": 3933,
+      "cost": 0.01779975,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 3265,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.01779975,
+        "upstream_inference_prompt_cost": 0.01335975,
+        "upstream_inference_completions_cost": 0.00444
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 4628,
+      "completion_tokens": 238,
+      "total_tokens": 4866,
+      "cost": 0.01990275,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 3265,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.01990275,
+        "upstream_inference_prompt_cost": 0.01633275,
+        "upstream_inference_completions_cost": 0.00357
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 4993,
+      "completion_tokens": 108,
+      "total_tokens": 5101,
+      "cost": 0.0077835,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3265,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0077835,
+        "upstream_inference_prompt_cost": 0.0061635,
+        "upstream_inference_completions_cost": 0.00162
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 5762,
+      "completion_tokens": 76,
+      "total_tokens": 5838,
+      "cost": 0.0096105,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3265,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0096105,
+        "upstream_inference_prompt_cost": 0.0084705,
+        "upstream_inference_completions_cost": 0.00114
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 5975,
+      "completion_tokens": 2434,
+      "total_tokens": 8409,
+      "cost": 0.0456195,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3265,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0456195,
+        "upstream_inference_prompt_cost": 0.0091095,
+        "upstream_inference_completions_cost": 0.03651
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  ]
+}

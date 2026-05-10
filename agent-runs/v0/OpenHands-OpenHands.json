@@ -1,0 +1,189 @@
+{
+  "project": "OpenHands/OpenHands",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Promising",
+  "headline": "活跃开发的 AI 代码助手项目，工程质量扎实但采用密度偏低，需观察真实生产落地",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "commit_velocity",
+          "ref": "metrics_card",
+          "snippet": "30d/90d/365d commits = 256/698/2549，节奏稳定且高频"
+        },
+        {
+          "type": "release_cadence",
+          "ref": "metrics_card",
+          "snippet": "102 个 releases，最近 1.7.0 @ 2026-04-30，版本治理成熟"
+        },
+        {
+          "type": "pr_merge_speed",
+          "ref": "metrics_card",
+          "snippet": "PR merge 中位 0.9h，响应极快"
+        },
+        {
+          "type": "issue_response",
+          "ref": "metrics_card",
+          "snippet": "Issue 首次人类响应中位 18.9h，低于 24h 阈值"
+        },
+        {
+          "type": "contributor_distribution",
+          "ref": "metrics_card",
+          "snippet": "Top3 占比 31.7%（< 50%），贡献者分散健康"
+        }
+      ]
+    },
+    "code_substance": {
+      "tier": "Strong",
+      "evidence": [
+        {
+          "type": "test_coverage",
+          "ref": "metrics_card",
+          "snippet": "顶层 tests/ 目录存在 ✅"
+        },
+        {
+          "type": "ci_workflows",
+          "ref": "metrics_card",
+          "snippet": "19 个 CI workflows，工程化完整"
+        },
+        {
+          "type": "ai_collab_config",
+          "ref": "metrics_card",
+          "snippet": "AGENTS.md + .agents + .openhands 目录，系统化 AI 协作配置"
+        },
+        {
+          "type": "monorepo_structure",
+          "ref": "metrics_card",
+          "snippet": "318.2 MB 仓库，包含 .devcontainer/.vscode/.github 等完整工程化痕迹"
+        },
+        {
+          "type": "pr_review_quality",
+          "ref": "metrics_card",
+          "snippet": "90% PR 有外部 review/comment（45/50 comment + 37/50 review），质量闸完整"
+        }
+      ]
+    },
+    "adoption": {
+      "tier": "Weak",
+      "evidence": [
+        {
+          "type": "pypi_downloads",
+          "ref": "metrics_card",
+          "snippet": "PyPI weekly downloads = 201,652"
+        },
+        {
+          "type": "downloads_per_star_per_week",
+          "ref": "metrics_card",
+          "snippet": "加权 dl/★/wk ≈ 2.8（< 30 阈值），触发 Weak 档位"
+        },
+        {
+          "type": "github_code_search",
+          "ref": "metrics_card",
+          "snippet": "from openhands 引用 4,184 文件，README mentions 2,408，与 73k stars 相比密度偏低"
+        },
+        {
+          "type": "limitation_note",
+          "ref": "rubric_section_8",
+          "snippet": "若项目被下游静态嵌入（如 VSCode 插件内嵌），当前指标会低估真实采用"
+        }
+      ]
+    },
+    "community": {
+      "tier": "OK",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Strong",
+          "evidence": [
+            {
+              "type": "top3_ratio",
+              "ref": "metrics_card",
+              "snippet": "Top3 占比 31.7%（< 40%），分散健康"
+            },
+            {
+              "type": "top10_ratio",
+              "ref": "metrics_card",
+              "snippet": "Top10 占比 73.9%，核心团队稳定但不垄断"
+            },
+            {
+              "type": "contributor_count",
+              "ref": "metrics_card",
+              "snippet": "491 mentionable users（含 bot），剔除 bot 后仍有大量活跃贡献者"
+            }
+          ]
+        },
+        "adoption_density": {
+          "tier": "Weak",
+          "evidence": [
+            {
+              "type": "inherit_from_adoption",
+              "ref": "dimension_adoption",
+              "snippet": "直接复用 Adoption 维度的 Weak 档位（dl/★/wk = 2.8）"
+            }
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "OK",
+      "evidence": [
+        {
+          "type": "project_positioning",
+          "ref": "repo_name_and_structure",
+          "snippet": "OpenHands 定位为 AI 代码助手/agent 框架，与 AutoGPT/MetaGPT 等同类项目竞争"
+        },
+        {
+          "type": "engineering_maturity",
+          "ref": "metrics_card",
+          "snippet": "102 releases + 19 CI workflows + CITATION.cff，工程成熟度高于多数同类项目"
+        },
+        {
+          "type": "real_usage_signals",
+          "ref": "metrics_card",
+          "snippet": "Issue 中 32% 含 production/deploy/integrate 关键词，有真实使用场景"
+        },
+        {
+          "type": "competitive_landscape",
+          "ref": "rubric_section_9",
+          "snippet": "同类项目（langchain/AutoGPT/crewAI）已 ≥ 5 个，需在 README/docs 中讲清独特价值"
+        }
+      ]
+    },
+    "trajectory": {
+      "modifier": "0",
+      "evidence": [
+        {
+          "type": "commit_ratio",
+          "ref": "metrics_card",
+          "snippet": "30d/90d = 256/698 ≈ 36.7%，节奏稳定无明显加速或减速"
+        },
+        {
+          "type": "release_frequency",
+          "ref": "metrics_card",
+          "snippet": "最近 release 2026-04-30，距今 10 天，发版节奏正常"
+        },
+        {
+          "type": "issue_response_trend",
+          "ref": "metrics_card",
+          "snippet": "30/50 issue 无人类响应，但中位响应时间 18.9h 仍健康，可能是 bot 自动化处理"
+        }
+      ]
+    }
+  },
+  "low_substance_signals": [],
+  "ai_collab_health": "+1",
+  "red_flags": [],
+  "data_sources_used": [
+    "GitHub API (commits, issues, PRs, contributors)",
+    "PyPI weekly downloads (openhands-ai)",
+    "GitHub Code Search (from openhands, README mentions)"
+  ],
+  "data_sources_unavailable": [
+    "GitHub Clone count (仅管理员可见)",
+    "GitHub Releases asset downloads (无 release 资产)",
+    "Docker Hub pulls (未检测到 Docker 镜像)",
+    "Homebrew analytics (非 macOS CLI 工具)"
+  ],
+  "_raw_response": "```json\n{\n  \"project\": \"OpenHands/OpenHands\",\n  \"snapshot_date\": \"2026-05-10\",\n  \"verdict\": \"Promising\",\n  \"headline\": \"活跃开发的 AI 代码助手项目，工程质量扎实但采用密度偏低，需观察真实生产落地\",\n  \"dimensions\": {\n    \"maintenance\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_velocity\",\n          \"ref\": \"metrics_card\",\n          \"snippet\": \"30d/90d/365d commits = 256/698/2549，节奏稳定且高频\"\n        },\n        {\n          \"type\": \"release_cadence\",\n          \"ref\": \"metrics_card\",\n          \"snippet\": \"102 个 releases，最近 1.7.0 @ 2026-04-30，版本治理成熟\"\n        },\n        {\n          \"type\": \"pr_merge_speed\",\n          \"ref\": \"metrics_card\",\n          \"snippet\": \"PR merge 中位 0.9h，响应极快\"\n        },\n        {\n          \"type\": \"issue_response\",\n          \"ref\": \"metrics_card\",\n          \"snippet\": \"Issue 首次人类响应中位 18.9h，低于 24h 阈值\"\n        },\n        {\n          \"type\": \"contributor_distribution\",\n          \"ref\": \"metrics_card\",\n          \"snippet\": \"Top3 占比 31.7%（< 50%），贡献者分散健康\"\n        }\n      ]\n    },\n    \"code_substance\": {\n      \"tier\": \"Strong\",\n      \"evidence\": [\n        {\n          \"type\": \"test_coverage\",\n          \"ref\": \"metrics_card\",\n          \"snippet\": \"顶层 tests/ 目录存在 ✅\"\n        },\n        {\n          \"type\": \"ci_workflows\",\n          \"ref\": \"metrics_card\",\n          \"snippet\": \"19 个 CI workflows，工程化完整\"\n        },\n        {\n          \"type\": \"ai_collab_config\",\n          \"ref\": \"metrics_card\",\n          \"snippet\": \"AGENTS.md + .agents + .openhands 目录，系统化 AI 协作配置\"\n        },\n        {\n          \"type\": \"monorepo_structure\",\n          \"ref\": \"metrics_card\",\n          \"snippet\": \"318.2 MB 仓库，包含 .devcontainer/.vscode/.github 等完整工程化痕迹\"\n        },\n        {\n          \"type\": \"pr_review_quality\",\n          \"ref\": \"metrics_card\",\n          \"snippet\": \"90% PR 有外部 review/comment（45/50 comment + 37/50 review），质量闸完整\"\n        }\n      ]\n    },\n    \"adoption\": {\n      \"tier\": \"Weak\",\n      \"evidence\": [\n        {\n          \"type\": \"pypi_downloads\",\n          \"ref\": \"metrics_card\",\n          \"snippet\": \"PyPI weekly downloads = 201,652\"\n        },\n        {\n          \"type\": \"downloads_per_star_per_week\",\n          \"ref\": \"metrics_card\",\n          \"snippet\": \"加权 dl/★/wk ≈ 2.8（< 30 阈值），触发 Weak 档位\"\n        },\n        {\n          \"type\": \"github_code_search\",\n          \"ref\": \"metrics_card\",\n          \"snippet\": \"from openhands 引用 4,184 文件，README mentions 2,408，与 73k stars 相比密度偏低\"\n        },\n        {\n          \"type\": \"limitation_note\",\n          \"ref\": \"rubric_section_8\",\n          \"snippet\": \"若项目被下游静态嵌入（如 VSCode 插件内嵌），当前指标会低估真实采用\"\n        }\n      ]\n    },\n    \"community\": {\n      \"tier\": \"OK\",\n      \"sub\": {\n        \"maintainer_composition\": {\n          \"tier\": \"Strong\",\n          \"evidence\": [\n            {\n              \"type\": \"top3_ratio\",\n              \"ref\": \"metrics_card\",\n              \"snippet\": \"Top3 占比 31.7%（< 40%），分散健康\"\n            },\n            {\n              \"type\": \"top10_ratio\",\n              \"ref\": \"metrics_card\",\n              \"snippet\": \"Top10 占比 73.9%，核心团队稳定但不垄断\"\n            },\n            {\n              \"type\": \"contributor_count\",\n              \"ref\": \"metrics_card\",\n              \"snippet\": \"491 mentionable users（含 bot），剔除 bot 后仍有大量活跃贡献者\"\n            }\n          ]\n        },\n        \"adoption_density\": {\n          \"tier\": \"Weak\",\n          \"evidence\": [\n            {\n              \"type\": \"inherit_from_adoption\",\n              \"ref\": \"dimension_adoption\",\n              \"snippet\": \"直接复用 Adoption 维度的 Weak 档位（dl/★/wk = 2.8）\"\n            }\n          ]\n        }\n      }\n    },\n    \"differentiation\": {\n      \"tier\": \"OK\",\n      \"evidence\": [\n        {\n          \"type\": \"project_positioning\",\n          \"ref\": \"repo_name_and_structure\",\n          \"snippet\": \"OpenHands 定位为 AI 代码助手/agent 框架，与 AutoGPT/MetaGPT 等同类项目竞争\"\n        },\n        {\n          \"type\": \"engineering_maturity\",\n          \"ref\": \"metrics_card\",\n          \"snippet\": \"102 releases + 19 CI workflows + CITATION.cff，工程成熟度高于多数同类项目\"\n        },\n        {\n          \"type\": \"real_usage_signals\",\n          \"ref\": \"metrics_card\",\n          \"snippet\": \"Issue 中 32% 含 production/deploy/integrate 关键词，有真实使用场景\"\n        },\n        {\n          \"type\": \"competitive_landscape\",\n          \"ref\": \"rubric_section_9\",\n          \"snippet\": \"同类项目（langchain/AutoGPT/crewAI）已 ≥ 5 个，需在 README/docs 中讲清独特价值\"\n        }\n      ]\n    },\n    \"trajectory\": {\n      \"modifier\": \"0\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_ratio\",\n          \"ref\": \"metrics_card\",\n          \"snippet\": \"30d/90d = 256/698 ≈ 36.7%，节奏稳定无明显加速或减速\"\n        },\n        {\n          \"type\": \"release_frequency\",\n          \"ref\": \"metrics_card\",\n          \"snippet\": \"最近 release 2026-04-30，距今 10 天，发版节奏正常\"\n        },\n        {\n          \"type\": \"issue_response_trend\",\n          \"ref\": \"metrics_card\",\n          \"snippet\": \"30/50 issue 无人类响应，但中位响应时间 18.9h 仍健康，可能是 bot 自动化处理\"\n        }\n      ]\n    }\n  },\n  \"low_substance_signals\": [],\n  \"ai_collab_health\": \"+1\",\n  \"red_flags\": [],\n  \"data_sources_used\": [\n    \"GitHub API (commits, issues, PRs, contributors)\",\n    \"PyPI weekly downloads (openhands-ai)\",\n    \"GitHub Code Search (from openhands, README mentions)\"\n  ],\n  \"data_sources_unavailable\": [\n    \"GitHub Clone count (仅管理员可见)\",\n    \"GitHub Releases asset downloads (无 release 资产)\",\n    \"Docker Hub pulls (未检测到 Docker 镜像)\",\n    \"Homebrew analytics (非 macOS CLI 工具)\"\n  ]\n}\n```",
+  "_model": "anthropic/claude-sonnet-4.5"
+}

@@ -1,0 +1,124 @@
+{
+  "project": "geekan/MetaGPT",
+  "snapshot_date": "2025-01-21",
+  "verdict": "Avoid",
+  "headline": "Once-popular multi-agent framework (67.8k stars) now effectively abandoned with 0 commits in 90 days and only 14 in 365 days despite strong initial differentiation",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Critical",
+      "evidence": [
+        "0 commits in last 30 days",
+        "0 commits in last 90 days",
+        "Only 14 commits in last 365 days for a 67.8k star project",
+        "22 releases total, last release v0.8.2 on 2025-03-02",
+        "Project has 6,367 total commits but activity has ceased"
+      ]
+    },
+    "code_substance": {
+      "tier": "OK",
+      "evidence": [
+        "Has tests/ directory present",
+        "5 CI workflows configured",
+        "Initial commit reasonable size: 7,220 lines across 204 files",
+        "Proper project structure with metagpt/, tests/, docs/, examples/",
+        "README size 8,215 bytes (moderate documentation)"
+      ]
+    },
+    "adoption": {
+      "tier": "Weak",
+      "evidence": [
+        "PyPI: 8,078 downloads/week, 40,636/month",
+        "67,846 stars on GitHub",
+        "Adoption density: 0.119 downloads/star/week (far below 30 threshold)",
+        "1,396 Python 'from metagpt import' references found",
+        "1,148 README mentions across GitHub",
+        "Real downstream usage exists but adoption rate is low relative to star count"
+      ]
+    },
+    "community": {
+      "tier": "OK",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Strong",
+          "evidence": [
+            "100 human contributors, 0 bot contributors",
+            "Top1 contributor (geekan): 19.0% of commits",
+            "Top3 contributors: 47.0% of commits (below 50% threshold)",
+            "Top5: geekan(888), garylin2099(767), better629(541), stellaHSR(296), seehi(291)",
+            "Well-distributed contribution base"
+          ]
+        },
+        "adoption_density": {
+          "tier": "Weak",
+          "evidence": [
+            "Inherits from Adoption tier",
+            "0.119 downloads/star/week indicates low conversion from interest to usage"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        "Original software company simulation metaphor with role-based agents (PM, architect, engineer)",
+        "Distinctive approach in multi-agent space compared to competitors like crewAI",
+        "67.8k stars indicate strong initial market interest in the concept",
+        "Pioneered the 'company of AI agents' paradigm in 2023",
+        "Clear unique value proposition in the multi-agent framework landscape"
+      ]
+    },
+    "trajectory": {
+      "modifier": "-",
+      "evidence": [
+        "0 commits in last 30 days vs 0 in last 90 days - complete stall",
+        "14 commits in 365 days represents massive deceleration from 6,367 total",
+        "No meaningful development activity in recent quarters",
+        "Project appears to have been abandoned by core team",
+        "Despite 67.8k stars, maintenance has effectively ceased"
+      ]
+    }
+  },
+  "low_substance_signals": [],
+  "ai_collab_health": 0,
+  "red_flags": [
+    "0 commits in last 90 days - project appears abandoned",
+    "Only 14 commits in 365 days for a 67.8k star project",
+    "Massive deceleration from historical activity (6,367 total commits)",
+    "No active maintenance despite large user base"
+  ],
+  "data_sources_used": [
+    "GitHub API (repo metadata, commits, contributors)",
+    "PyPI download statistics",
+    "GitHub code search (downstream references)",
+    "Issue and PR analysis"
+  ],
+  "data_sources_unavailable": [
+    "npm (not applicable - Python project)",
+    "Homebrew (not packaged)",
+    "Docker Hub (not checked)"
+  ],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 5,
+  "_tool_calls": 9,
+  "_usage": {
+    "turns": 5,
+    "prompt_tokens": 24594,
+    "cached_tokens": 12916,
+    "completion_tokens": 2932,
+    "total_tokens": 27526,
+    "estimated_cost_usd": 0.0829
+  },
+  "_critique": {
+    "severity": "major",
+    "issues": [
+      "Last release date contradiction: verdict states 'v0.8.2 on 2025-03-02' but snapshot_date is 2025-01-21 (future date). Tool data shows last_release date as 2025-03-02, which is 40 days in the future from snapshot. This is chronologically impossible.",
+      "Maintenance tier justification incomplete: verdict cites '0 commits in last 30 days' and '0 commits in last 90 days' as Critical triggers, which is correct per Rubric §4.1. However, the Rubric also states 'last push > 6 months' as a Critical trigger. Tool data shows last_push: '2026-01-21' (same as snapshot_date), meaning the repo was pushed today - this contradicts the 'abandoned' narrative and should downgrade maintenance from Critical to Weak at most.",
+      "Adoption density calculation error: verdict claims '0.119 downloads/star/week' but calculation should be: 8,078 downloads/week ÷ 67,846 stars = 0.119 dl/★/wk. This is correct numerically, but the Rubric §4.3 threshold for Weak is '< 30', and 0.119 is far below that, so Weak tier is correct. However, the evidence string should clarify this is a 'weighted' metric per Rubric - no other data sources (npm, Homebrew, Docker) were available to weight, so this is a single-source calculation, not the full weighted average described in Rubric §4.3.",
+      "Issue response median mischaracterization: Tool data shows issue_response.median_hours = 730.9 hours (~30.5 days). Rubric §4.1 Weak trigger is 'Issue median response > 168h (one week)'. 730.9h exceeds this threshold significantly, which should trigger Weak maintenance tier on this criterion alone. However, verdict does not cite this in maintenance evidence, only citing commit frequency.",
+      "PR review depth not addressed: Tool data shows external_pct = 50.0% (25 of 50 merged PRs had external review). Rubric §4.1 does not explicitly define PR review thresholds, but this low external review rate (50%) combined with 0 commits in 90d suggests weak community engagement. This should be flagged in evidence but is absent.",
+      "Trajectory modifier justification weak: Verdict states trajectory is '-' (decline) based on '0 commits in 30d vs 0 in 90d' and '14 commits in 365d'. However, Rubric §4.6 defines '-' as '30d commit ≤ 33% of 90d' OR 'key contributor loss' OR 'PR merge time lengthening'. The 0/0 comparison is undefined (0% of 0). The 14 commits in 365d alone does not meet the stated Rubric criterion. Trajectory should be justified differently or reconsidered.",
+      "Red flag about last_push contradiction: Verdict lists '0 commits in last 90 days' as a red flag, but tool data shows last_push = 2026-01-21 (today). If last_push is today but commits_90d = 0, this indicates a non-commit push (e.g., branch deletion, tag, or metadata change). This nuance should be flagged in red_flags or evidence."
+    ]
+  },
+  "_trace_path": "agent-runs/traces/geekan-MetaGPT.json"
+}

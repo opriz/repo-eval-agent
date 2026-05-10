@@ -1,0 +1,180 @@
+{
+  "project": "AntonOsika/gpt-engineer",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Avoid",
+  "headline": "仓库已归档，整年零提交，从2023年早期热度项目滑入完全停滞状态",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Critical",
+      "evidence": [
+        {
+          "type": "archived_status",
+          "ref": "https://github.com/AntonOsika/gpt-engineer",
+          "snippet": "仓库已归档（ARCHIVED），触发硬红线"
+        },
+        {
+          "type": "commit_activity",
+          "ref": "commit_stats",
+          "snippet": "365天内0 commits，最后push为2025-05-14（11个月前），最后release为2024-06-06（v0.3.1，23个月前）"
+        },
+        {
+          "type": "release_stagnation",
+          "ref": "release_history",
+          "snippet": "最后release超过1年且30天0 commits，满足Critical触发条件"
+        }
+      ]
+    },
+    "code_substance": {
+      "tier": "OK",
+      "evidence": [
+        {
+          "type": "test_coverage",
+          "ref": "repo_structure",
+          "snippet": "顶层存在tests/目录"
+        },
+        {
+          "type": "ci_workflows",
+          "ref": ".github/workflows",
+          "snippet": "4个CI workflows，包含pre-commit配置"
+        },
+        {
+          "type": "engineering_artifacts",
+          "ref": "repo_root",
+          "snippet": "有GOVERNANCE.md、ROADMAP.md、.readthedocs.yaml等工程化文档"
+        },
+        {
+          "type": "initial_commit",
+          "ref": "2023-04-29",
+          "snippet": "初始commit仅1行1文件（'first commit'），但后续快速迭代到1648 commits"
+        }
+      ]
+    },
+    "adoption": {
+      "tier": "Critical",
+      "evidence": [
+        {
+          "type": "pypi_downloads",
+          "ref": "PyPI gpt-engineer",
+          "snippet": "周下载量299，对应55,217 stars，downloads/star/week ≈ 0.005（远低于Weak阈值30）"
+        },
+        {
+          "type": "weighted_density",
+          "ref": "adoption_calculation",
+          "snippet": "加权downloads/star/week ≈ 0.0（仅PyPI一个源，权重1.0），触发Critical档位"
+        },
+        {
+          "type": "downstream_usage",
+          "ref": "GitHub Code Search",
+          "snippet": "from gpt_engineer引用314个文件，README mentions 776次，相对55k stars严重偏低"
+        },
+        {
+          "type": "heat_vs_substance",
+          "ref": "stars_vs_downloads",
+          "snippet": "55k stars但周下载仅299，典型的'2023早期热度残留'模式"
+        }
+      ]
+    },
+    "community": {
+      "tier": "Weak",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Weak",
+          "evidence": [
+            {
+              "type": "top_contributor_concentration",
+              "ref": "contributor_stats",
+              "snippet": "Top3占比54.1%（ATheorell 420 + AntonOsika 293 + similato87 144），Top10占比82.2%"
+            },
+            {
+              "type": "core_maintainer_count",
+              "ref": "human_contributors",
+              "snippet": "核心维护者<5人（Top5中AntonOsika为owner，其余4人贡献集中在早期）"
+            },
+            {
+              "type": "organization_diversity",
+              "ref": "contributor_analysis",
+              "snippet": "Top3贡献者中AntonOsika为个人项目owner，其余贡献者组织来源不明确但集中度高"
+            }
+          ]
+        },
+        "adoption_density": {
+          "tier": "Critical",
+          "evidence": [
+            {
+              "type": "inherited_from_adoption",
+              "ref": "§4.3",
+              "snippet": "直接复用Adoption维度的Critical档位结果"
+            }
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Weak",
+      "evidence": [
+        {
+          "type": "timing_context",
+          "ref": "repo_creation_date",
+          "snippet": "2023-04-29创建，正值GPT-4发布后第一波'AI生成代码'工具热潮，同类项目已≥10个"
+        },
+        {
+          "type": "unique_value_unclear",
+          "ref": "README + ROADMAP",
+          "snippet": "有ROADMAP.md和GOVERNANCE.md说明早期有系统规划，但当前归档状态下无法验证实际差异化价值"
+        },
+        {
+          "type": "competitive_landscape",
+          "ref": "2023_ai_coding_tools",
+          "snippet": "同期竞品包括Cursor、Copilot、Replit Ghostwriter等，gpt-engineer作为CLI工具的独特性未在持续维护中体现"
+        }
+      ]
+    },
+    "trajectory": {
+      "modifier": "-",
+      "evidence": [
+        {
+          "type": "commit_deceleration",
+          "ref": "commit_stats",
+          "snippet": "30d/90d/365d全部为0 commits，从2024年中彻底停止开发"
+        },
+        {
+          "type": "release_cessation",
+          "ref": "release_history",
+          "snippet": "最后release v0.3.1在2024-06-06，此后23个月无新版本"
+        },
+        {
+          "type": "archived_declaration",
+          "ref": "repo_status",
+          "snippet": "仓库已归档，明确宣告项目终止"
+        }
+      ]
+    }
+  },
+  "low_substance_signals": [
+    "no_pr_review",
+    "issue_content_hollow",
+    "downstream_citation_low",
+    "zombie_forks_high",
+    "downloads_extremely_low"
+  ],
+  "ai_collab_health": "0",
+  "red_flags": [
+    "仓库已归档（硬红线，一票否决）",
+    "365天0 commits + 0 release（彻底死亡）",
+    "最后push距今11个月，最后release距今23个月",
+    "PyPI周下载299 vs 55k stars，采用密度0.005远低于任何健康阈值",
+    "Top3贡献者占比54.1%，社区基础薄弱"
+  ],
+  "data_sources_used": [
+    "GitHub API (commits, contributors, issues, PRs, releases)",
+    "PyPI weekly downloads (gpt-engineer)",
+    "GitHub Code Search (from gpt_engineer, README mentions)"
+  ],
+  "data_sources_unavailable": [
+    "GitHub Clone count (仅管理员可见)",
+    "GitHub Releases asset downloads (无release资产)",
+    "npm/crates/Maven等其他语言包管理器（项目为Python）"
+  ],
+  "_raw_response": "```json\n{\n  \"project\": \"AntonOsika/gpt-engineer\",\n  \"snapshot_date\": \"2026-05-10\",\n  \"verdict\": \"Avoid\",\n  \"headline\": \"仓库已归档，整年零提交，从2023年早期热度项目滑入完全停滞状态\",\n  \"dimensions\": {\n    \"maintenance\": {\n      \"tier\": \"Critical\",\n      \"evidence\": [\n        {\n          \"type\": \"archived_status\",\n          \"ref\": \"https://github.com/AntonOsika/gpt-engineer\",\n          \"snippet\": \"仓库已归档（ARCHIVED），触发硬红线\"\n        },\n        {\n          \"type\": \"commit_activity\",\n          \"ref\": \"commit_stats\",\n          \"snippet\": \"365天内0 commits，最后push为2025-05-14（11个月前），最后release为2024-06-06（v0.3.1，23个月前）\"\n        },\n        {\n          \"type\": \"release_stagnation\",\n          \"ref\": \"release_history\",\n          \"snippet\": \"最后release超过1年且30天0 commits，满足Critical触发条件\"\n        }\n      ]\n    },\n    \"code_substance\": {\n      \"tier\": \"OK\",\n      \"evidence\": [\n        {\n          \"type\": \"test_coverage\",\n          \"ref\": \"repo_structure\",\n          \"snippet\": \"顶层存在tests/目录\"\n        },\n        {\n          \"type\": \"ci_workflows\",\n          \"ref\": \".github/workflows\",\n          \"snippet\": \"4个CI workflows，包含pre-commit配置\"\n        },\n        {\n          \"type\": \"engineering_artifacts\",\n          \"ref\": \"repo_root\",\n          \"snippet\": \"有GOVERNANCE.md、ROADMAP.md、.readthedocs.yaml等工程化文档\"\n        },\n        {\n          \"type\": \"initial_commit\",\n          \"ref\": \"2023-04-29\",\n          \"snippet\": \"初始commit仅1行1文件（'first commit'），但后续快速迭代到1648 commits\"\n        }\n      ]\n    },\n    \"adoption\": {\n      \"tier\": \"Critical\",\n      \"evidence\": [\n        {\n          \"type\": \"pypi_downloads\",\n          \"ref\": \"PyPI gpt-engineer\",\n          \"snippet\": \"周下载量299，对应55,217 stars，downloads/star/week ≈ 0.005（远低于Weak阈值30）\"\n        },\n        {\n          \"type\": \"weighted_density\",\n          \"ref\": \"adoption_calculation\",\n          \"snippet\": \"加权downloads/star/week ≈ 0.0（仅PyPI一个源，权重1.0），触发Critical档位\"\n        },\n        {\n          \"type\": \"downstream_usage\",\n          \"ref\": \"GitHub Code Search\",\n          \"snippet\": \"from gpt_engineer引用314个文件，README mentions 776次，相对55k stars严重偏低\"\n        },\n        {\n          \"type\": \"heat_vs_substance\",\n          \"ref\": \"stars_vs_downloads\",\n          \"snippet\": \"55k stars但周下载仅299，典型的'2023早期热度残留'模式\"\n        }\n      ]\n    },\n    \"community\": {\n      \"tier\": \"Weak\",\n      \"sub\": {\n        \"maintainer_composition\": {\n          \"tier\": \"Weak\",\n          \"evidence\": [\n            {\n              \"type\": \"top_contributor_concentration\",\n              \"ref\": \"contributor_stats\",\n              \"snippet\": \"Top3占比54.1%（ATheorell 420 + AntonOsika 293 + similato87 144），Top10占比82.2%\"\n            },\n            {\n              \"type\": \"core_maintainer_count\",\n              \"ref\": \"human_contributors\",\n              \"snippet\": \"核心维护者<5人（Top5中AntonOsika为owner，其余4人贡献集中在早期）\"\n            },\n            {\n              \"type\": \"organization_diversity\",\n              \"ref\": \"contributor_analysis\",\n              \"snippet\": \"Top3贡献者中AntonOsika为个人项目owner，其余贡献者组织来源不明确但集中度高\"\n            }\n          ]\n        },\n        \"adoption_density\": {\n          \"tier\": \"Critical\",\n          \"evidence\": [\n            {\n              \"type\": \"inherited_from_adoption\",\n              \"ref\": \"§4.3\",\n              \"snippet\": \"直接复用Adoption维度的Critical档位结果\"\n            }\n          ]\n        }\n      }\n    },\n    \"differentiation\": {\n      \"tier\": \"Weak\",\n      \"evidence\": [\n        {\n          \"type\": \"timing_context\",\n          \"ref\": \"repo_creation_date\",\n          \"snippet\": \"2023-04-29创建，正值GPT-4发布后第一波'AI生成代码'工具热潮，同类项目已≥10个\"\n        },\n        {\n          \"type\": \"unique_value_unclear\",\n          \"ref\": \"README + ROADMAP\",\n          \"snippet\": \"有ROADMAP.md和GOVERNANCE.md说明早期有系统规划，但当前归档状态下无法验证实际差异化价值\"\n        },\n        {\n          \"type\": \"competitive_landscape\",\n          \"ref\": \"2023_ai_coding_tools\",\n          \"snippet\": \"同期竞品包括Cursor、Copilot、Replit Ghostwriter等，gpt-engineer作为CLI工具的独特性未在持续维护中体现\"\n        }\n      ]\n    },\n    \"trajectory\": {\n      \"modifier\": \"-\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_deceleration\",\n          \"ref\": \"commit_stats\",\n          \"snippet\": \"30d/90d/365d全部为0 commits，从2024年中彻底停止开发\"\n        },\n        {\n          \"type\": \"release_cessation\",\n          \"ref\": \"release_history\",\n          \"snippet\": \"最后release v0.3.1在2024-06-06，此后23个月无新版本\"\n        },\n        {\n          \"type\": \"archived_declaration\",\n          \"ref\": \"repo_status\",\n          \"snippet\": \"仓库已归档，明确宣告项目终止\"\n        }\n      ]\n    }\n  },\n  \"low_substance_signals\": [\n    \"no_pr_review\",\n    \"issue_content_hollow\",\n    \"downstream_citation_low\",\n    \"zombie_forks_high\",\n    \"downloads_extremely_low\"\n  ],\n  \"ai_collab_health\": \"0\",\n  \"red_flags\": [\n    \"仓库已归档（硬红线，一票否决）\",\n    \"365天0 commits + 0 release（彻底死亡）\",\n    \"最后push距今11个月，最后release距今23个月\",\n    \"PyPI周下载299 vs 55k stars，采用密度0.005远低于任何健康阈值\",\n    \"Top3贡献者占比54.1%，社区基础薄弱\"\n  ],\n  \"data_sources_used\": [\n    \"GitHub API (commits, contributors, issues, PRs, releases)\",\n    \"PyPI weekly downloads (gpt-engineer)\",\n    \"GitHub Code Search (from gpt_engineer, README mentions)\"\n  ],\n  \"data_sources_unavailable\": [\n    \"GitHub Clone count (仅管理员可见)\",\n    \"GitHub Releases asset downloads (无release资产)\",\n    \"npm/crates/Maven等其他语言包管理器（项目为Python）\"\n  ]\n}\n```",
+  "_model": "anthropic/claude-sonnet-4.5"
+}

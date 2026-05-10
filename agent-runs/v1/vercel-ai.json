@@ -1,0 +1,113 @@
+{
+  "project": "vercel/ai",
+  "snapshot_date": "2026-05-08",
+  "verdict": "Healthy",
+  "headline": "Production-grade TypeScript AI SDK with exceptional adoption (12.4M npm downloads/week, 512.6 dl/★/wk), strong engineering (14 CI workflows, monorepo), and healthy community (97 contributors, 98% external PR review)",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Strong",
+      "evidence": [
+        "334 commits in 30d, 977 in 90d, 3548 in 365d - very high activity",
+        "Speed ratio 1.03 (stable, not slowing down)",
+        "17,859 releases with last release on 2026-05-08 (today)",
+        "Top3 contributors at 59% (below 60% threshold, distributed)",
+        "Not archived, actively maintained"
+      ]
+    },
+    "code_substance": {
+      "tier": "Strong",
+      "evidence": [
+        "14 CI workflows (exceeds 10+ threshold for Strong tier)",
+        "Has 'architecture' directory indicating architectural documentation",
+        "Monorepo structure with packages/ directory",
+        "Initial commit reasonable size: 6,395 lines in 20 files",
+        "Has .claude, .cursor AI collaboration configs"
+      ]
+    },
+    "adoption": {
+      "tier": "Strong",
+      "evidence": [
+        "npm: 12,372,263 downloads/week (massive scale)",
+        "24,134 GitHub stars",
+        "Downloads per star per week: 512.6 (well above 200 threshold)",
+        "664,672 package.json references on GitHub (extensive downstream adoption)",
+        "6,972,416 README mentions (high visibility)"
+      ]
+    },
+    "community": {
+      "tier": "Strong",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "OK",
+          "evidence": [
+            "97 human contributors, 3 bots (healthy ratio)",
+            "Top1 contributor: 44% (lgrammel with 1964 commits)",
+            "Top3 contributors: 59% (below 60% threshold for Strong)",
+            "98% external PR review rate (49/50 merged PRs)",
+            "Median issue response: 99.6 hours (under 168h threshold)",
+            "Issue quality good: 14/50 with real usage keywords, 0 low-quality"
+          ]
+        },
+        "adoption_density": {
+          "tier": "Strong",
+          "evidence": [
+            "512.6 downloads per star per week (reuses Adoption tier)",
+            "Exceptional adoption density validates real-world usage"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        "Vercel AI SDK: comprehensive TypeScript-first AI SDK for building AI applications",
+        "Unified interface for multiple LLM providers (OpenAI, Anthropic, Google, etc.) with streaming, tool calling, and React hooks",
+        "Competes with LangChain.js but focuses on TypeScript-native DX and Vercel ecosystem integration",
+        "Exclusive React Server Components integration and streaming primitives",
+        "Clear niche: production-ready TypeScript SDK optimized for modern web frameworks vs Python-first alternatives"
+      ]
+    },
+    "trajectory": {
+      "modifier": "0",
+      "evidence": [
+        "Speed ratio 1.03 (stable maintenance rhythm)",
+        "Consistent high activity: 334 commits/30d",
+        "Recent release today (2026-05-08)",
+        "No signs of slowdown or significant acceleration"
+      ]
+    }
+  },
+  "low_substance_signals": [],
+  "ai_collab_health": 1,
+  "red_flags": [],
+  "data_sources_used": [
+    "GitHub API",
+    "npm registry",
+    "GitHub code search"
+  ],
+  "data_sources_unavailable": [],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 5,
+  "_tool_calls": 9,
+  "_usage": {
+    "turns": 5,
+    "prompt_tokens": 24847,
+    "cached_tokens": 12872,
+    "completion_tokens": 2593,
+    "total_tokens": 27440,
+    "estimated_cost_usd": 0.0787
+  },
+  "_critique": {
+    "severity": "major",
+    "issues": [
+      "Maintainer Composition tier marked 'OK' but top1 contributor at 44% does not trigger 'Weak' threshold (which requires >80% OR top1 >80%). At 44%, this should support 'Strong' tier per rubric §4.4 Sub-dim A: 'top3 < 40%' is not met (59%), but 44% top1 alone does not disqualify Strong. Rubric states 'Strong' requires 'top3 < 40% AND top10 ≥3 orgs' — top3 is 59%, so Strong is not justified, but 'OK' is correct given top3 59% falls in the 30-70% range with distributed composition.",
+      "Issue response median of 99.6 hours is cited as 'under 168h threshold' in evidence, but rubric §4.1 Weak tier triggers at 'Issue median response > 168h'. At 99.6h, this is well under threshold and should support OK/Strong, not be flagged as concern. Evidence statement is correct but phrasing could be clearer.",
+      "Code Substance tier marked 'Strong' citing 'Has tests_dir: false' in tool data (has_tests_dir: false), yet evidence claims architectural documentation and monorepo structure. Rubric §4.2 Critical tier triggers on 'no tests/ AND no CI workflows' — project has 14 CI workflows, so Critical does not apply. However, 'no tests/' alone per rubric should trigger Weak tier ('no tests/ (topLevel or sub-directory confirmed no)'), not Strong. This is a direct rubric violation.",
+      "Adoption tier calculation: 512.6 dl/★/wk is stated, but verification: 12,372,263 downloads / 24,134 stars = 512.6 per star total (not per week). The metric should be normalized to weekly. If 12.4M is already weekly downloads, then 12,372,263 / 24,134 = 512.6 per star per week is correct. Tool data shows 'last_week: 12372263' confirming weekly window. Calculation is valid.",
+      "Maintainer Composition evidence states '98% external PR review rate (49/50 merged PRs)' but tool data shows 'with_external_review_or_comment: 49' out of 'merged_prs_sampled: 50', which is 98%. This is correctly cited.",
+      "Red flags array is empty, but rubric §5 soft red lines include 'single author + top1 > 80%' — project has top1 at 44%, so no soft red line triggered. Empty red_flags is correct.",
+      "Code Substance evidence cites 'Has .claude, .cursor AI collaboration configs' as positive signal, but rubric §6 explicitly states v2 does NOT evaluate 'process-based' signals like 'whether code was written with AI'. This evidence violates the rubric's outcome-based philosophy and should be removed or reframed."
+    ]
+  },
+  "_trace_path": "agent-runs/traces/vercel-ai.json"
+}

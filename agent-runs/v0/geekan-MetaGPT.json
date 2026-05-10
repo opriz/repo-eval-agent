@@ -1,0 +1,183 @@
+{
+  "project": "geekan/MetaGPT",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Risky",
+  "headline": "曾经的明星项目已进入停滞期，30/90天零提交，维护响应极慢，但历史积累的代码质量和下游引用仍有一定基础",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Weak",
+      "evidence": [
+        {
+          "type": "commit_activity",
+          "ref": "30d/90d commits",
+          "snippet": "30天0次提交，90天0次提交，显示项目已进入停滞状态"
+        },
+        {
+          "type": "last_push",
+          "ref": "最后push时间",
+          "snippet": "最后push为2026-01-21，距今已超过3个月"
+        },
+        {
+          "type": "issue_response",
+          "ref": "Issue首次人类响应中位",
+          "snippet": "中位响应时间730.9小时（约30天），远超Weak阈值168小时"
+        },
+        {
+          "type": "release_cadence",
+          "ref": "最近release",
+          "snippet": "最后release v0.8.2在2025-03-02，距今已超过2个月，但365天内有14次commit说明未完全死亡"
+        }
+      ]
+    },
+    "code_substance": {
+      "tier": "OK",
+      "evidence": [
+        {
+          "type": "test_coverage",
+          "ref": "顶层tests/目录",
+          "snippet": "✅ 存在tests/目录，有测试基础设施"
+        },
+        {
+          "type": "ci_workflows",
+          "ref": "CI workflows数量",
+          "snippet": "5个CI workflows，包含.pre-commit-config.yaml等工程化配置"
+        },
+        {
+          "type": "repo_structure",
+          "ref": "顶层结构",
+          "snippet": "完整的工程结构：docs/、examples/、config/、.devcontainer/、Dockerfile等"
+        },
+        {
+          "type": "initial_commit",
+          "ref": "初始commit规模",
+          "snippet": "初始commit 7220行/204文件，规模合理，非一次性dump"
+        }
+      ]
+    },
+    "adoption": {
+      "tier": "Critical",
+      "evidence": [
+        {
+          "type": "pypi_downloads",
+          "ref": "PyPI weekly downloads",
+          "snippet": "metagpt包周下载量8,078次，对应67,839 stars，downloads/star/week仅0.1"
+        },
+        {
+          "type": "adoption_density",
+          "ref": "加权downloads/star/week",
+          "snippet": "加权采用密度≈0.1，远低于Weak阈值30，说明关注度与实际使用严重脱节"
+        },
+        {
+          "type": "downstream_usage",
+          "ref": "GitHub代码搜索",
+          "snippet": "from metagpt引用1,220个文件，README提及1,044次，相对67k stars偏低"
+        },
+        {
+          "type": "heat_vs_substance",
+          "ref": "Stars vs 实际采用",
+          "snippet": "67,839 stars但PyPI周下载仅8k，典型的'2023年热度残留'模式"
+        }
+      ]
+    },
+    "community": {
+      "tier": "Weak",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Weak",
+          "evidence": [
+            {
+              "type": "top_contributor_concentration",
+              "ref": "Top 3占比",
+              "snippet": "Top 3贡献者占比47.0%，Top 10占比78.4%，集中度偏高"
+            },
+            {
+              "type": "maintainer_count",
+              "ref": "核心维护者数量",
+              "snippet": "Top 5贡献者：geekan(888), garylin2099(767), better629(541), stellaHSR(296), seehi(291)，核心团队5人但集中度高"
+            },
+            {
+              "type": "organization_diversity",
+              "ref": "贡献者组织来源",
+              "snippet": "从命名模式看（geekan为作者，其他贡献者无明显外部组织标识），疑似单一团队主导"
+            }
+          ]
+        },
+        "adoption_density": {
+          "tier": "Critical",
+          "evidence": [
+            {
+              "type": "reference",
+              "ref": "复用§4.3结果",
+              "snippet": "采用密度档位Critical（加权downloads/star/week=0.1）"
+            }
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "OK",
+      "evidence": [
+        {
+          "type": "innovation_claim",
+          "ref": "README定位",
+          "snippet": "MetaGPT定位为'多智能体框架'，在2023年是创新方向，但现已有多个竞品（AutoGPT、crewAI等）"
+        },
+        {
+          "type": "technical_depth",
+          "ref": "代码结构",
+          "snippet": "从179.7MB仓库大小、完整docs/examples/看，有一定技术深度，非浅层封装"
+        },
+        {
+          "type": "competitive_landscape",
+          "ref": "市场定位",
+          "snippet": "2023年早期进入多智能体赛道，有先发优势，但当前维护停滞导致差异化优势流失"
+        }
+      ]
+    },
+    "trajectory": {
+      "modifier": "-",
+      "evidence": [
+        {
+          "type": "commit_deceleration",
+          "ref": "30d/90d/365d commit比例",
+          "snippet": "30天0 commits，90天0 commits，365天14 commits，从活跃滑入停滞"
+        },
+        {
+          "type": "release_slowdown",
+          "ref": "release频率",
+          "snippet": "最后release在2025-03-02（2个月前），22个总release说明曾经活跃，但当前已停"
+        },
+        {
+          "type": "issue_response_degradation",
+          "ref": "Issue响应时长",
+          "snippet": "中位响应730.9小时（30天），说明维护者已基本不响应新问题"
+        }
+      ]
+    }
+  },
+  "low_substance_signals": [
+    "no_pr_review_recent",
+    "issue_quality_low",
+    "zombie_forks_high",
+    "downloads_extremely_low"
+  ],
+  "ai_collab_health": "0",
+  "red_flags": [
+    "30天和90天零commit，项目已进入停滞期",
+    "Issue响应中位时间30天，维护者基本不响应",
+    "Adoption密度0.1，67k stars但实际使用极低，典型的'2023年热度残留'",
+    "最后push距今超3个月，最后release距今超2个月"
+  ],
+  "data_sources_used": [
+    "GitHub API (commits, issues, PRs, contributors)",
+    "PyPI weekly downloads (metagpt)",
+    "GitHub Code Search (from metagpt, README mentions)"
+  ],
+  "data_sources_unavailable": [
+    "GitHub Clone count (仅管理员可见)",
+    "GitHub Releases asset downloads (无release资产)",
+    "npm/crates/Maven等其他语言包管理器（项目为Python）"
+  ],
+  "_raw_response": "```json\n{\n  \"project\": \"geekan/MetaGPT\",\n  \"snapshot_date\": \"2026-05-10\",\n  \"verdict\": \"Risky\",\n  \"headline\": \"曾经的明星项目已进入停滞期，30/90天零提交，维护响应极慢，但历史积累的代码质量和下游引用仍有一定基础\",\n  \"dimensions\": {\n    \"maintenance\": {\n      \"tier\": \"Weak\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_activity\",\n          \"ref\": \"30d/90d commits\",\n          \"snippet\": \"30天0次提交，90天0次提交，显示项目已进入停滞状态\"\n        },\n        {\n          \"type\": \"last_push\",\n          \"ref\": \"最后push时间\",\n          \"snippet\": \"最后push为2026-01-21，距今已超过3个月\"\n        },\n        {\n          \"type\": \"issue_response\",\n          \"ref\": \"Issue首次人类响应中位\",\n          \"snippet\": \"中位响应时间730.9小时（约30天），远超Weak阈值168小时\"\n        },\n        {\n          \"type\": \"release_cadence\",\n          \"ref\": \"最近release\",\n          \"snippet\": \"最后release v0.8.2在2025-03-02，距今已超过2个月，但365天内有14次commit说明未完全死亡\"\n        }\n      ]\n    },\n    \"code_substance\": {\n      \"tier\": \"OK\",\n      \"evidence\": [\n        {\n          \"type\": \"test_coverage\",\n          \"ref\": \"顶层tests/目录\",\n          \"snippet\": \"✅ 存在tests/目录，有测试基础设施\"\n        },\n        {\n          \"type\": \"ci_workflows\",\n          \"ref\": \"CI workflows数量\",\n          \"snippet\": \"5个CI workflows，包含.pre-commit-config.yaml等工程化配置\"\n        },\n        {\n          \"type\": \"repo_structure\",\n          \"ref\": \"顶层结构\",\n          \"snippet\": \"完整的工程结构：docs/、examples/、config/、.devcontainer/、Dockerfile等\"\n        },\n        {\n          \"type\": \"initial_commit\",\n          \"ref\": \"初始commit规模\",\n          \"snippet\": \"初始commit 7220行/204文件，规模合理，非一次性dump\"\n        }\n      ]\n    },\n    \"adoption\": {\n      \"tier\": \"Critical\",\n      \"evidence\": [\n        {\n          \"type\": \"pypi_downloads\",\n          \"ref\": \"PyPI weekly downloads\",\n          \"snippet\": \"metagpt包周下载量8,078次，对应67,839 stars，downloads/star/week仅0.1\"\n        },\n        {\n          \"type\": \"adoption_density\",\n          \"ref\": \"加权downloads/star/week\",\n          \"snippet\": \"加权采用密度≈0.1，远低于Weak阈值30，说明关注度与实际使用严重脱节\"\n        },\n        {\n          \"type\": \"downstream_usage\",\n          \"ref\": \"GitHub代码搜索\",\n          \"snippet\": \"from metagpt引用1,220个文件，README提及1,044次，相对67k stars偏低\"\n        },\n        {\n          \"type\": \"heat_vs_substance\",\n          \"ref\": \"Stars vs 实际采用\",\n          \"snippet\": \"67,839 stars但PyPI周下载仅8k，典型的'2023年热度残留'模式\"\n        }\n      ]\n    },\n    \"community\": {\n      \"tier\": \"Weak\",\n      \"sub\": {\n        \"maintainer_composition\": {\n          \"tier\": \"Weak\",\n          \"evidence\": [\n            {\n              \"type\": \"top_contributor_concentration\",\n              \"ref\": \"Top 3占比\",\n              \"snippet\": \"Top 3贡献者占比47.0%，Top 10占比78.4%，集中度偏高\"\n            },\n            {\n              \"type\": \"maintainer_count\",\n              \"ref\": \"核心维护者数量\",\n              \"snippet\": \"Top 5贡献者：geekan(888), garylin2099(767), better629(541), stellaHSR(296), seehi(291)，核心团队5人但集中度高\"\n            },\n            {\n              \"type\": \"organization_diversity\",\n              \"ref\": \"贡献者组织来源\",\n              \"snippet\": \"从命名模式看（geekan为作者，其他贡献者无明显外部组织标识），疑似单一团队主导\"\n            }\n          ]\n        },\n        \"adoption_density\": {\n          \"tier\": \"Critical\",\n          \"evidence\": [\n            {\n              \"type\": \"reference\",\n              \"ref\": \"复用§4.3结果\",\n              \"snippet\": \"采用密度档位Critical（加权downloads/star/week=0.1）\"\n            }\n          ]\n        }\n      }\n    },\n    \"differentiation\": {\n      \"tier\": \"OK\",\n      \"evidence\": [\n        {\n          \"type\": \"innovation_claim\",\n          \"ref\": \"README定位\",\n          \"snippet\": \"MetaGPT定位为'多智能体框架'，在2023年是创新方向，但现已有多个竞品（AutoGPT、crewAI等）\"\n        },\n        {\n          \"type\": \"technical_depth\",\n          \"ref\": \"代码结构\",\n          \"snippet\": \"从179.7MB仓库大小、完整docs/examples/看，有一定技术深度，非浅层封装\"\n        },\n        {\n          \"type\": \"competitive_landscape\",\n          \"ref\": \"市场定位\",\n          \"snippet\": \"2023年早期进入多智能体赛道，有先发优势，但当前维护停滞导致差异化优势流失\"\n        }\n      ]\n    },\n    \"trajectory\": {\n      \"modifier\": \"-\",\n      \"evidence\": [\n        {\n          \"type\": \"commit_deceleration\",\n          \"ref\": \"30d/90d/365d commit比例\",\n          \"snippet\": \"30天0 commits，90天0 commits，365天14 commits，从活跃滑入停滞\"\n        },\n        {\n          \"type\": \"release_slowdown\",\n          \"ref\": \"release频率\",\n          \"snippet\": \"最后release在2025-03-02（2个月前），22个总release说明曾经活跃，但当前已停\"\n        },\n        {\n          \"type\": \"issue_response_degradation\",\n          \"ref\": \"Issue响应时长\",\n          \"snippet\": \"中位响应730.9小时（30天），说明维护者已基本不响应新问题\"\n        }\n      ]\n    }\n  },\n  \"low_substance_signals\": [\n    \"no_pr_review_recent\",\n    \"issue_quality_low\",\n    \"zombie_forks_high\",\n    \"downloads_extremely_low\"\n  ],\n  \"ai_collab_health\": \"0\",\n  \"red_flags\": [\n    \"30天和90天零commit，项目已进入停滞期\",\n    \"Issue响应中位时间30天，维护者基本不响应\",\n    \"Adoption密度0.1，67k stars但实际使用极低，典型的'2023年热度残留'\",\n    \"最后push距今超3个月，最后release距今超2个月\"\n  ],\n  \"data_sources_used\": [\n    \"GitHub API (commits, issues, PRs, contributors)\",\n    \"PyPI weekly downloads (metagpt)\",\n    \"GitHub Code Search (from metagpt, README mentions)\"\n  ],\n  \"data_sources_unavailable\": [\n    \"GitHub Clone count (仅管理员可见)\",\n    \"GitHub Releases asset downloads (无release资产)\",\n    \"npm/crates/Maven等其他语言包管理器（项目为Python）\"\n  ]\n}\n```",
+  "_model": "anthropic/claude-sonnet-4.5"
+}

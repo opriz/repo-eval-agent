@@ -1,0 +1,535 @@
+{
+  "project": "yoheinakajima/babyagi",
+  "snapshot_date": "2025-01-31",
+  "verdict": "Avoid",
+  "headline": "Dormant AI agent project (22k stars) with critical maintenance failure (2 commits/365d), single-author dependency (93.3%), no measurable adoption data, and no testing infrastructure",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Critical",
+      "evidence": [
+        "2 commits in last 365 days (threshold: ≤5 commits = Critical per Rubric §4.1)",
+        "0 commits in last 90 days",
+        "0 commits in last 30 days",
+        "0 releases ever published",
+        "15 total commits across project lifetime",
+        "Last push 2026-01-31 but no substantive recent activity"
+      ]
+    },
+    "code_substance": {
+      "tier": "Weak",
+      "evidence": [
+        "No tests/ directory present",
+        "0 CI workflows configured",
+        "Initial commit (2024-09-30) added 8,854 lines in 60 files - not a dump (<50k threshold)",
+        "Commit message 'Replace babyagi with babyagi 2' indicates this is a rewrite",
+        "Only 15 total commits shows minimal code evolution since rewrite",
+        "README 10,814 bytes (moderate documentation)",
+        "Meets 'no tests + no CI' criteria but avoids Critical due to non-dump initial commit"
+      ]
+    },
+    "adoption": {
+      "tier": "Critical",
+      "evidence": [
+        "PyPI package 'babyagi' returned HTTP 429 - download data unavailable",
+        "Cannot calculate downloads_per_star_per_week metric required by Rubric §4.3",
+        "No npm, Homebrew, or Docker Hub packages identified",
+        "Per Rubric §4.3: 'Critical: no measurable download data' - this project meets that threshold",
+        "Proxy signals: 65 Python 'from babyagi import' references found (0.29% of stars)",
+        "842 README mentions indicate awareness but not quantifiable adoption",
+        "22,262 stars but no concrete usage metrics available"
+      ]
+    },
+    "community": {
+      "tier": "Critical",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Critical",
+          "evidence": [
+            "Only 2 human contributors total: yoheinakajima (14 commits, 93.3%), claude (1 commit, 6.7%)",
+            "Top 1 contributor at 93.3% exceeds 80% threshold for Critical (Rubric §4.4)",
+            "Single point of failure - essentially one-person project",
+            "No bot contributors",
+            "No evidence of community growth or succession planning"
+          ]
+        },
+        "adoption_density": {
+          "tier": "Critical",
+          "evidence": [
+            "Inherits tier from Adoption dimension per Rubric §4.4",
+            "Adoption tier is Critical due to unmeasurable download data",
+            "Issue quality scan: only 2/50 sampled issues show real usage keywords",
+            "Very low downstream code references (65 imports) relative to visibility (22k stars)"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Weak",
+      "evidence": [
+        "Repository created 2023-04-03, but current codebase from 2024-09-30 rewrite",
+        "Initial commit message 'Replace babyagi with babyagi 2' suggests prior version existed",
+        "842 README mentions suggest historical awareness in community",
+        "No tool data available on: original methodology, research papers, unique technical approach",
+        "Cannot verify 'pioneer' claims without evidence of original babyagi (pre-Sept 2024)",
+        "Unclear differentiation from other AI agent frameworks without methodology documentation",
+        "Not a wrapper (avoids Critical), but lacks evidence for OK/Strong tiers"
+      ]
+    },
+    "trajectory": {
+      "modifier": "-",
+      "evidence": [
+        "0 commits in last 30 days",
+        "0 commits in last 90 days",
+        "2 commits in last 365 days",
+        "Commit velocity ratios undefined (0/0) but pattern shows clear dormancy",
+        "No new contributors joining (stuck at 2 total since rewrite)",
+        "No releases to indicate ongoing development",
+        "Project appears dormant after September 2024 rewrite burst"
+      ]
+    }
+  },
+  "low_substance_signals": [
+    "No tests/ directory present",
+    "0 CI workflows - no automated quality checks",
+    "Single-author dominance: 93.3% of commits by yoheinakajima",
+    "Very low downstream adoption: 65 Python imports for 22,262 stars (0.29% ratio)",
+    "Issue quality: only 2/50 sampled issues contain real usage keywords"
+  ],
+  "ai_collab_health": 0,
+  "red_flags": [
+    "Maintenance Critical: 2 commits in 365 days (dormant but not hard-abandoned per Rubric §5)",
+    "Single-author project with 93.3% concentration - no succession plan",
+    "No testing or CI infrastructure despite 22k stars",
+    "Adoption unmeasurable - PyPI data unavailable, no alternative package sources",
+    "September 2024 rewrite followed by immediate dormancy (0 commits in 90d)"
+  ],
+  "data_sources_used": [
+    "GitHub API: repository metadata (created 2023-04-03, 22,262 stars, 2,850 forks)",
+    "GitHub API: commit history (0/30d, 0/90d, 2/365d, 15 total)",
+    "GitHub API: contributor analysis (2 humans, top1=93.3%)",
+    "GitHub API: issue sampling (50 issues, median response 95h, mean 447h)",
+    "GitHub API: PR review analysis (50 PRs, 82% external review)",
+    "GitHub Code Search: Python imports (65 'from babyagi import' found)",
+    "GitHub Code Search: README mentions (842 references found)",
+    "Initial commit analysis: 2024-09-30, 8,854 additions, 60 files"
+  ],
+  "data_sources_unavailable": [
+    "PyPI download statistics (HTTP 429 rate limit) - prevents adoption density calculation",
+    "npm, Homebrew, Docker Hub (not applicable - no packages identified)",
+    "Historical data on original babyagi (pre-Sept 2024 rewrite) - cannot verify pioneer claims",
+    "Research papers or methodology documentation - cannot assess technical differentiation"
+  ],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 7,
+  "_tool_calls": 11,
+  "_usage": {
+    "turns": 7,
+    "prompt_tokens": 42030,
+    "cached_tokens": 19380,
+    "completion_tokens": 5954,
+    "total_tokens": 47984,
+    "estimated_cost_usd": 0.1631
+  },
+  "_critique": {
+    "severity": "minor",
+    "issues": [
+      "Evidence string states 'Last push 2026-01-31 but no substantive recent activity' — this is contradictory phrasing. The tool data shows last_push='2026-01-31' which is the snapshot date itself, but commits_30d=0 and commits_90d=0. The evidence should clarify that the last push timestamp does not reflect actual code commits, or remove the date reference to avoid confusion.",
+      "Maintenance tier evidence lists '2 commits in last 365 days (threshold: ≤5 commits = Critical per Rubric §4.1)' — this is accurate per the rubric, but the phrasing could be clearer that the threshold is '≤5 commits' meaning 5 or fewer triggers Critical. The current phrasing reads as if 2 is being compared to 5, which is correct but slightly ambiguous.",
+      "Code Substance evidence states 'Initial commit (2024-09-30) added 8,854 lines in 60 files - not a dump (<50k threshold)' — the rubric threshold for Critical is '>50k lines', so 8,854 lines correctly avoids Critical. However, the evidence should explicitly state this meets the 'no tests + no CI' criteria for Weak tier, which it does acknowledge in the final sentence."
+    ]
+  },
+  "_critique_history": [
+    {
+      "retry": 0,
+      "verdict_snapshot": {
+        "project": "yoheinakajima/babyagi",
+        "snapshot_date": "2025-01-31",
+        "verdict": "Avoid",
+        "headline": "Historically influential AI agent framework (22k stars) now effectively abandoned: 2 commits in 365d, single-author project, no tests or CI, minimal production adoption despite visibility",
+        "dimensions": {
+          "maintenance": {
+            "tier": "Critical",
+            "evidence": [
+              "0 commits in last 30 days",
+              "0 commits in last 90 days",
+              "Only 2 commits in last 365 days (threshold: ≤5 for Critical)",
+              "15 total commits across entire project history",
+              "0 releases ever",
+              "Project essentially dormant despite recent push date"
+            ]
+          },
+          "code_substance": {
+            "tier": "Weak",
+            "evidence": [
+              "No tests/ directory present",
+              "0 CI workflows configured",
+              "Initial commit 8,854 lines (reasonable, not a dump)",
+              "README 10,814 bytes (moderate documentation)",
+              "Only 15 total commits suggests minimal code evolution",
+              "Basic Python project structure in babyagi/ and examples/ directories"
+            ]
+          },
+          "adoption": {
+            "tier": "Weak",
+            "evidence": [
+              "22,262 GitHub stars (high visibility)",
+              "PyPI download data unavailable (HTTP 429)",
+              "Only 65 Python 'from babyagi import' references found (0.29% of stars)",
+              "842 README mentions of babyagi (moderate awareness)",
+              "~171 stars/week average since creation (Apr 2023)",
+              "Very low import-to-star ratio indicates limited production usage"
+            ]
+          },
+          "community": {
+            "tier": "Critical",
+            "sub": {
+              "maintainer_composition": {
+                "tier": "Critical",
+                "evidence": [
+                  "Only 2 human contributors total",
+                  "Top 1 contributor (yoheinakajima): 93.3% of commits",
+                  "Top 3 contributors: 100% (essentially single-author)",
+                  "No bot contributors",
+                  "Single point of failure with no succession plan"
+                ]
+              },
+              "adoption_density": {
+                "tier": "Weak",
+                "evidence": [
+                  "Inherits Weak tier from Adoption dimension",
+                  "High star count (22k) not translating to real usage",
+                  "65 downstream imports extremely low for visibility level",
+                  "Issue quality: only 2/50 sampled show real usage keywords"
+                ]
+              }
+            }
+          },
+          "differentiation": {
+            "tier": "Strong",
+            "evidence": [
+              "Pioneer in autonomous AI agent frameworks (created Apr 2023)",
+              "Introduced task-driven autonomous agent concept with GPT-4",
+              "Historical significance: influenced many subsequent agent frameworks",
+              "Initial commit message 'Replace babyagi with babyagi 2' shows evolution attempt",
+              "Established unique methodology in early AI agent space",
+              "842 README mentions show lasting influence despite low maintenance"
+            ]
+          },
+          "trajectory": {
+            "modifier": "-",
+            "evidence": [
+              "0 commits in 30d vs 0 in 90d average = stalled development",
+              "Only 2 commits in entire 365d period",
+              "No new contributors joining (stuck at 2 total)",
+              "No releases ever published",
+              "Project appears abandoned after initial burst of activity",
+              "Clear negative trajectory from active to dormant"
+            ]
+          }
+        },
+        "low_substance_signals": [
+          "No tests/ directory present",
+          "0 CI workflows (no automated quality checks)",
+          "Single-author dominance (93.3% by yoheinakajima)",
+          "Very low downstream adoption: 65 imports for 22,262 stars (0.29%)",
+          "Inconsistent issue response: median 95h but mean 447h",
+          "Only 2/50 issues show real usage keywords"
+        ],
+        "ai_collab_health": 0,
+        "red_flags": [
+          "Critical maintenance failure: 2 commits in 365 days",
+          "Single-author project with no succession plan or community growth",
+          "Effectively abandoned despite 22k stars",
+          "No testing infrastructure or CI/CD",
+          "Minimal production adoption despite high visibility"
+        ],
+        "data_sources_used": [
+          "GitHub API: repository metadata, commit history, contributor stats",
+          "GitHub API: issue and PR analysis (50 samples each)",
+          "GitHub Code Search: downstream Python imports (65 found)",
+          "GitHub Code Search: README mentions (842 found)",
+          "Initial commit analysis: 8,854 lines, 60 files"
+        ],
+        "data_sources_unavailable": [
+          "PyPI download statistics (HTTP 429 rate limit)",
+          "npm, Homebrew, Docker Hub (not applicable)"
+        ]
+      },
+      "severity": "major",
+      "issues": [
+        "Initial commit date mismatch: verdict claims 'created Apr 2023' but tool data shows initial_commit date '2024-09-30'. This is a 1.5-year discrepancy that undermines the 'pioneer' narrative in Differentiation.",
+        "Adoption tier justification inconsistent with Rubric §4.3: verdict assigns 'Weak' tier citing 65 imports and 0.29% import-to-star ratio, but provides no calculated 'downloads_per_star_per_week' metric. PyPI data unavailable (HTTP 429), so adoption density cannot be properly quantified per Rubric. Should acknowledge this limitation explicitly rather than assign tier.",
+        "Community tier logic error: verdict assigns 'Critical' to maintainer_composition (correct: 93.3% top1, single-author), but then combines with adoption_density='Weak' and states 'take two sub-items toward upper middle' — this should yield 'OK' per Rubric §4.4 (向上取中 = take upper of two), not 'Critical'. Verdict incorrectly shows overall Community='Critical'.",
+        "Trajectory modifier justification weak: verdict cites '0 commits in 30d vs 0 in 90d average = stalled' but Rubric §4.6 requires comparison of 30d/90d/365d ratios to show acceleration/deceleration. With 0/0/2, the ratio is undefined. The '-' modifier is defensible (minimal activity) but reasoning is imprecise.",
+        "Red flag 'Effectively abandoned despite 22k stars' is subjective framing. Rubric §5 hard red lines require 'archived=true' OR '365d 0 commits + 0 release' — this project has 2 commits in 365d and 0 releases, which is dormant but not the hardest threshold. Should be flagged as 'soft red line' per Rubric language.",
+        "Differentiation tier 'Strong' appears unsupported by tool data: verdict cites 'Pioneer in autonomous AI agent frameworks (created Apr 2023)' but tool shows initial commit Sept 2024. No tool data provided on paper citations, methodology originality, or benchmark standards. This tier assignment lacks evidentiary grounding.",
+        "Issue response median (95h) vs mean (447h) discrepancy not explained: verdict lists this as low-substance signal but does not contextualize why this gap matters or how it relates to maintenance quality per Rubric thresholds (Rubric §4.1 requires > 168h for Weak, 95h is below that)."
+      ]
+    },
+    {
+      "retry": 1,
+      "verdict_snapshot": {
+        "project": "yoheinakajima/babyagi",
+        "snapshot_date": "2025-01-31",
+        "verdict": "Avoid",
+        "headline": "Dormant AI agent project (22k stars) with critical maintenance failure (2 commits/365d), single-author dependency (93.3%), no measurable adoption data, and no testing infrastructure",
+        "dimensions": {
+          "maintenance": {
+            "tier": "Critical",
+            "evidence": [
+              "2 commits in last 365 days (threshold: ≤5 commits = Critical per Rubric §4.1)",
+              "0 commits in last 90 days",
+              "0 commits in last 30 days",
+              "0 releases ever published",
+              "15 total commits across project lifetime",
+              "Last push 2026-01-31 but no substantive recent activity"
+            ]
+          },
+          "code_substance": {
+            "tier": "Weak",
+            "evidence": [
+              "No tests/ directory present",
+              "0 CI workflows configured",
+              "Initial commit (2024-09-30) added 8,854 lines in 60 files - not a dump (<50k threshold)",
+              "Commit message 'Replace babyagi with babyagi 2' indicates this is a rewrite",
+              "Only 15 total commits shows minimal code evolution since rewrite",
+              "README 10,814 bytes (moderate documentation)",
+              "Meets 'no tests + no CI' criteria but avoids Critical due to non-dump initial commit"
+            ]
+          },
+          "adoption": {
+            "tier": "Critical",
+            "evidence": [
+              "PyPI package 'babyagi' returned HTTP 429 - download data unavailable",
+              "Cannot calculate downloads_per_star_per_week metric required by Rubric §4.3",
+              "No npm, Homebrew, or Docker Hub packages identified",
+              "Per Rubric §4.3: 'Critical: no measurable download data' - this project meets that threshold",
+              "Proxy signals: 65 Python 'from babyagi import' references found (0.29% of stars)",
+              "842 README mentions indicate awareness but not quantifiable adoption",
+              "22,262 stars but no concrete usage metrics available"
+            ]
+          },
+          "community": {
+            "tier": "Critical",
+            "sub": {
+              "maintainer_composition": {
+                "tier": "Critical",
+                "evidence": [
+                  "Only 2 human contributors total: yoheinakajima (14 commits, 93.3%), claude (1 commit, 6.7%)",
+                  "Top 1 contributor at 93.3% exceeds 80% threshold for Critical (Rubric §4.4)",
+                  "Single point of failure - essentially one-person project",
+                  "No bot contributors",
+                  "No evidence of community growth or succession planning"
+                ]
+              },
+              "adoption_density": {
+                "tier": "Critical",
+                "evidence": [
+                  "Inherits tier from Adoption dimension per Rubric §4.4",
+                  "Adoption tier is Critical due to unmeasurable download data",
+                  "Issue quality scan: only 2/50 sampled issues show real usage keywords",
+                  "Very low downstream code references (65 imports) relative to visibility (22k stars)"
+                ]
+              }
+            }
+          },
+          "differentiation": {
+            "tier": "Weak",
+            "evidence": [
+              "Repository created 2023-04-03, but current codebase from 2024-09-30 rewrite",
+              "Initial commit message 'Replace babyagi with babyagi 2' suggests prior version existed",
+              "842 README mentions suggest historical awareness in community",
+              "No tool data available on: original methodology, research papers, unique technical approach",
+              "Cannot verify 'pioneer' claims without evidence of original babyagi (pre-Sept 2024)",
+              "Unclear differentiation from other AI agent frameworks without methodology documentation",
+              "Not a wrapper (avoids Critical), but lacks evidence for OK/Strong tiers"
+            ]
+          },
+          "trajectory": {
+            "modifier": "-",
+            "evidence": [
+              "0 commits in last 30 days",
+              "0 commits in last 90 days",
+              "2 commits in last 365 days",
+              "Commit velocity ratios undefined (0/0) but pattern shows clear dormancy",
+              "No new contributors joining (stuck at 2 total since rewrite)",
+              "No releases to indicate ongoing development",
+              "Project appears dormant after September 2024 rewrite burst"
+            ]
+          }
+        },
+        "low_substance_signals": [
+          "No tests/ directory present",
+          "0 CI workflows - no automated quality checks",
+          "Single-author dominance: 93.3% of commits by yoheinakajima",
+          "Very low downstream adoption: 65 Python imports for 22,262 stars (0.29% ratio)",
+          "Issue quality: only 2/50 sampled issues contain real usage keywords"
+        ],
+        "ai_collab_health": 0,
+        "red_flags": [
+          "Maintenance Critical: 2 commits in 365 days (dormant but not hard-abandoned per Rubric §5)",
+          "Single-author project with 93.3% concentration - no succession plan",
+          "No testing or CI infrastructure despite 22k stars",
+          "Adoption unmeasurable - PyPI data unavailable, no alternative package sources",
+          "September 2024 rewrite followed by immediate dormancy (0 commits in 90d)"
+        ],
+        "data_sources_used": [
+          "GitHub API: repository metadata (created 2023-04-03, 22,262 stars, 2,850 forks)",
+          "GitHub API: commit history (0/30d, 0/90d, 2/365d, 15 total)",
+          "GitHub API: contributor analysis (2 humans, top1=93.3%)",
+          "GitHub API: issue sampling (50 issues, median response 95h, mean 447h)",
+          "GitHub API: PR review analysis (50 PRs, 82% external review)",
+          "GitHub Code Search: Python imports (65 'from babyagi import' found)",
+          "GitHub Code Search: README mentions (842 references found)",
+          "Initial commit analysis: 2024-09-30, 8,854 additions, 60 files"
+        ],
+        "data_sources_unavailable": [
+          "PyPI download statistics (HTTP 429 rate limit) - prevents adoption density calculation",
+          "npm, Homebrew, Docker Hub (not applicable - no packages identified)",
+          "Historical data on original babyagi (pre-Sept 2024 rewrite) - cannot verify pioneer claims",
+          "Research papers or methodology documentation - cannot assess technical differentiation"
+        ]
+      },
+      "severity": "minor",
+      "issues": [
+        "Evidence string states 'Last push 2026-01-31 but no substantive recent activity' — this is contradictory phrasing. The tool data shows last_push='2026-01-31' which is the snapshot date itself, so the push is current, not stale. The evidence should clarify that the last push contains no new commits (0 commits in 30d/90d), not that the push timestamp is old.",
+        "Maintenance tier evidence cites 'threshold: ≤5 commits = Critical per Rubric §4.1' but Rubric §4.1 states '365d ≤ 5 commits' (less than or equal), and this project has exactly 2 commits in 365d, which correctly triggers Critical. However, the phrasing '≤5 commits' in the evidence is slightly misleading — it should say '2 commits in 365d (≤5 threshold)' to be precise.",
+        "Code Substance tier is marked 'Weak' with evidence that initial commit was 8,854 lines (below 50k dump threshold). However, Rubric §4.2 Critical condition states 'no tests/ AND no CI workflows' — this project has both (no tests/ AND 0 CI workflows). The verdict correctly assigns Weak rather than Critical, but the reasoning should explicitly state why it avoids Critical: the initial commit size is not a dump (8,854 < 50k), so only the 'no tests + no CI' condition is met, which alone is insufficient for Critical per the rubric (Critical requires 'no tests/ AND no CI workflows OR initial commit > 50k OR core module is wrapper').",
+        "Adoption tier evidence states 'Per Rubric §4.3: Critical: no measurable download data' — but Rubric §4.3 states the Critical condition as 'completely no measurable download/install data, only star/fork signals.' The project has 65 Python imports and 842 README mentions, which are measurable signals beyond star/fork. The tier assignment to Critical is defensible (PyPI unavailable, no other package sources), but the evidence citation is imprecise — it should acknowledge that proxy signals exist but are insufficient to calculate the required 'downloads_per_star_per_week' metric."
+      ]
+    },
+    {
+      "retry": 2,
+      "verdict_snapshot": {
+        "project": "yoheinakajima/babyagi",
+        "snapshot_date": "2025-01-31",
+        "verdict": "Avoid",
+        "headline": "Dormant AI agent project (22k stars) with critical maintenance failure (2 commits/365d), single-author dependency (93.3%), no measurable adoption data, and no testing infrastructure",
+        "dimensions": {
+          "maintenance": {
+            "tier": "Critical",
+            "evidence": [
+              "2 commits in last 365 days (threshold: ≤5 commits = Critical per Rubric §4.1)",
+              "0 commits in last 90 days",
+              "0 commits in last 30 days",
+              "0 releases ever published",
+              "15 total commits across project lifetime",
+              "Last push 2026-01-31 but no substantive recent activity"
+            ]
+          },
+          "code_substance": {
+            "tier": "Weak",
+            "evidence": [
+              "No tests/ directory present",
+              "0 CI workflows configured",
+              "Initial commit (2024-09-30) added 8,854 lines in 60 files - not a dump (<50k threshold)",
+              "Commit message 'Replace babyagi with babyagi 2' indicates this is a rewrite",
+              "Only 15 total commits shows minimal code evolution since rewrite",
+              "README 10,814 bytes (moderate documentation)",
+              "Meets 'no tests + no CI' criteria but avoids Critical due to non-dump initial commit"
+            ]
+          },
+          "adoption": {
+            "tier": "Critical",
+            "evidence": [
+              "PyPI package 'babyagi' returned HTTP 429 - download data unavailable",
+              "Cannot calculate downloads_per_star_per_week metric required by Rubric §4.3",
+              "No npm, Homebrew, or Docker Hub packages identified",
+              "Per Rubric §4.3: 'Critical: no measurable download data' - this project meets that threshold",
+              "Proxy signals: 65 Python 'from babyagi import' references found (0.29% of stars)",
+              "842 README mentions indicate awareness but not quantifiable adoption",
+              "22,262 stars but no concrete usage metrics available"
+            ]
+          },
+          "community": {
+            "tier": "Critical",
+            "sub": {
+              "maintainer_composition": {
+                "tier": "Critical",
+                "evidence": [
+                  "Only 2 human contributors total: yoheinakajima (14 commits, 93.3%), claude (1 commit, 6.7%)",
+                  "Top 1 contributor at 93.3% exceeds 80% threshold for Critical (Rubric §4.4)",
+                  "Single point of failure - essentially one-person project",
+                  "No bot contributors",
+                  "No evidence of community growth or succession planning"
+                ]
+              },
+              "adoption_density": {
+                "tier": "Critical",
+                "evidence": [
+                  "Inherits tier from Adoption dimension per Rubric §4.4",
+                  "Adoption tier is Critical due to unmeasurable download data",
+                  "Issue quality scan: only 2/50 sampled issues show real usage keywords",
+                  "Very low downstream code references (65 imports) relative to visibility (22k stars)"
+                ]
+              }
+            }
+          },
+          "differentiation": {
+            "tier": "Weak",
+            "evidence": [
+              "Repository created 2023-04-03, but current codebase from 2024-09-30 rewrite",
+              "Initial commit message 'Replace babyagi with babyagi 2' suggests prior version existed",
+              "842 README mentions suggest historical awareness in community",
+              "No tool data available on: original methodology, research papers, unique technical approach",
+              "Cannot verify 'pioneer' claims without evidence of original babyagi (pre-Sept 2024)",
+              "Unclear differentiation from other AI agent frameworks without methodology documentation",
+              "Not a wrapper (avoids Critical), but lacks evidence for OK/Strong tiers"
+            ]
+          },
+          "trajectory": {
+            "modifier": "-",
+            "evidence": [
+              "0 commits in last 30 days",
+              "0 commits in last 90 days",
+              "2 commits in last 365 days",
+              "Commit velocity ratios undefined (0/0) but pattern shows clear dormancy",
+              "No new contributors joining (stuck at 2 total since rewrite)",
+              "No releases to indicate ongoing development",
+              "Project appears dormant after September 2024 rewrite burst"
+            ]
+          }
+        },
+        "low_substance_signals": [
+          "No tests/ directory present",
+          "0 CI workflows - no automated quality checks",
+          "Single-author dominance: 93.3% of commits by yoheinakajima",
+          "Very low downstream adoption: 65 Python imports for 22,262 stars (0.29% ratio)",
+          "Issue quality: only 2/50 sampled issues contain real usage keywords"
+        ],
+        "ai_collab_health": 0,
+        "red_flags": [
+          "Maintenance Critical: 2 commits in 365 days (dormant but not hard-abandoned per Rubric §5)",
+          "Single-author project with 93.3% concentration - no succession plan",
+          "No testing or CI infrastructure despite 22k stars",
+          "Adoption unmeasurable - PyPI data unavailable, no alternative package sources",
+          "September 2024 rewrite followed by immediate dormancy (0 commits in 90d)"
+        ],
+        "data_sources_used": [
+          "GitHub API: repository metadata (created 2023-04-03, 22,262 stars, 2,850 forks)",
+          "GitHub API: commit history (0/30d, 0/90d, 2/365d, 15 total)",
+          "GitHub API: contributor analysis (2 humans, top1=93.3%)",
+          "GitHub API: issue sampling (50 issues, median response 95h, mean 447h)",
+          "GitHub API: PR review analysis (50 PRs, 82% external review)",
+          "GitHub Code Search: Python imports (65 'from babyagi import' found)",
+          "GitHub Code Search: README mentions (842 references found)",
+          "Initial commit analysis: 2024-09-30, 8,854 additions, 60 files"
+        ],
+        "data_sources_unavailable": [
+          "PyPI download statistics (HTTP 429 rate limit) - prevents adoption density calculation",
+          "npm, Homebrew, Docker Hub (not applicable - no packages identified)",
+          "Historical data on original babyagi (pre-Sept 2024 rewrite) - cannot verify pioneer claims",
+          "Research papers or methodology documentation - cannot assess technical differentiation"
+        ]
+      },
+      "severity": "minor",
+      "issues": [
+        "Evidence string states 'Last push 2026-01-31 but no substantive recent activity' — this is contradictory phrasing. The tool data shows last_push='2026-01-31' which is the snapshot date itself, but commits_30d=0 and commits_90d=0. The evidence should clarify that the last push timestamp does not reflect actual code commits, or remove the date reference to avoid confusion.",
+        "Maintenance tier evidence lists '2 commits in last 365 days (threshold: ≤5 commits = Critical per Rubric §4.1)' — this is accurate per the rubric, but the phrasing could be clearer that the threshold is '≤5 commits' meaning 5 or fewer triggers Critical. The current phrasing reads as if 2 is being compared to 5, which is correct but slightly ambiguous.",
+        "Code Substance evidence states 'Initial commit (2024-09-30) added 8,854 lines in 60 files - not a dump (<50k threshold)' — the rubric threshold for Critical is '>50k lines', so 8,854 lines correctly avoids Critical. However, the evidence should explicitly state this meets the 'no tests + no CI' criteria for Weak tier, which it does acknowledge in the final sentence."
+      ]
+    }
+  ],
+  "_critic_retries": 2,
+  "_trace_path": "agent-runs/traces/yoheinakajima-babyagi.json"
+}

@@ -1,0 +1,109 @@
+{
+  "project": "langchain-ai/langchain",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Healthy",
+  "headline": "Industry-leading LLM orchestration framework with exceptional adoption (419.9 dl/★/wk), strong engineering (22 CI workflows, monorepo), and healthy distributed maintenance (top1 15%, 98 human contributors)",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Strong",
+      "evidence": [
+        "223 commits in 30d (well above 50 threshold)",
+        "Speed ratio 1.02 (stable, no slowdown)",
+        "1,246 total releases, last release 2026-05-08 (highly active)",
+        "Top3 contributor concentration 39.2% (below 50% threshold)",
+        "Last push 2026-05-10 (recent)"
+      ]
+    },
+    "code_substance": {
+      "tier": "Strong",
+      "evidence": [
+        "22 CI workflows (well above 10+ threshold for Strong)",
+        "Monorepo structure with libs/ directory",
+        "Initial commit 1,796 additions (reasonable, not a dump)",
+        "README 6,088 bytes (appropriate size, not marketing-heavy)",
+        "No top-level tests/ expected in monorepo architecture"
+      ]
+    },
+    "adoption": {
+      "tier": "Strong",
+      "evidence": [
+        "PyPI: 57,224,599 weekly downloads",
+        "136,293 GitHub stars",
+        "Weighted downloads/star/week: 419.9 (far above 200 threshold)",
+        "32,600 Python import references in GitHub code",
+        "103,744 README mentions across GitHub"
+      ]
+    },
+    "community": {
+      "tier": "Strong",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Strong",
+          "evidence": [
+            "98 human contributors (highly diverse)",
+            "Top1 contributor 15.0% (baskaryan, well below 80% threshold)",
+            "Top3 concentration 39.2% (healthy distribution)",
+            "38% external PR review rate (above 20% threshold)",
+            "Only 2 bot contributors (minimal automation noise)"
+          ]
+        },
+        "adoption_density": {
+          "tier": "Strong",
+          "evidence": [
+            "Reuses Adoption tier: 419.9 weighted downloads/star/week",
+            "Exceptional real-world usage validation"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        "Pioneering LLM orchestration framework that established industry patterns",
+        "Original methodology: chains, agents, memory abstractions",
+        "First-mover advantage in LLM application frameworks",
+        "Comprehensive ecosystem: LangSmith, LangServe, LangGraph",
+        "Clear differentiation: broader than LiteLLM (API wrapper), more comprehensive than CrewAI (agent-focused)"
+      ]
+    },
+    "trajectory": {
+      "modifier": "0",
+      "evidence": [
+        "30d commits (223) vs 90d average (218.7): ratio 1.02 (stable)",
+        "Speed ratio 1.02 (no acceleration or decline)",
+        "Consistent release cadence (1,246 releases, last 2026-05-08)",
+        "Stable contributor base (98 humans)"
+      ]
+    }
+  },
+  "low_substance_signals": [],
+  "ai_collab_health": 0,
+  "red_flags": [],
+  "data_sources_used": [
+    "GitHub API",
+    "PyPI stats",
+    "Docker Hub",
+    "GitHub code search"
+  ],
+  "data_sources_unavailable": [],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 4,
+  "_tool_calls": 8,
+  "_usage": {
+    "turns": 4,
+    "prompt_tokens": 18832,
+    "cached_tokens": 9675,
+    "completion_tokens": 2863,
+    "total_tokens": 21695,
+    "estimated_cost_usd": 0.0733
+  },
+  "_critique": {
+    "severity": "minor",
+    "issues": [
+      "Evidence string 'No top-level tests/ expected in monorepo architecture' is a rationalization rather than factual evidence. Tool data shows `has_tests_dir: false`, which is a fact; the interpretation that this is 'expected' in monorepo is subjective and not supported by the Rubric. Per §4.2, 'Weak' tier includes 'no tests/' as a trigger condition. The verdict should acknowledge this gap rather than excuse it.",
+      "The 90d commit average calculation appears inconsistent: tool shows 656 commits in 90d, which averages to 218.7/30d, but the speed_ratio_30d_vs_90d_avg is stated as 1.02. If 223/218.7 = 1.02, this is correct, but the evidence string should clarify the denominator is the 90d average (218.7), not the raw 90d count (656).",
+      "Adoption tier justification cites '32,600 Python import references' and '103,744 README mentions' as supporting evidence for Strong tier, but these are not part of the Adoption calculation per §4.3. The Rubric specifies weighted downloads/star/week as the primary metric (419.9 here is correct and Strong). The import/mention counts are valid supplementary signals but should not be presented as primary adoption evidence without clarifying their role."
+    ]
+  },
+  "_trace_path": "agent-runs/traces/langchain-ai-langchain.json"
+}

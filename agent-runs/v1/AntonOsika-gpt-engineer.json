@@ -1,0 +1,129 @@
+{
+  "project": "AntonOsika/gpt-engineer",
+  "snapshot_date": "2025-01-10",
+  "verdict": "Avoid",
+  "headline": "Archived AI code generation pioneer (55k stars) with solid engineering foundation but zero activity for 365+ days; last release June 2024",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Critical",
+      "evidence": [
+        "Repository is archived",
+        "0 commits in last 365 days (hard trigger for Critical)",
+        "0 commits in last 90 days",
+        "0 commits in last 30 days",
+        "Last release v0.3.1 on 2024-06-06 (7+ months ago)",
+        "Total 1,648 commits historically but complete cessation of activity"
+      ]
+    },
+    "code_substance": {
+      "tier": "OK",
+      "evidence": [
+        "Has tests/ directory present",
+        "4 CI workflows configured",
+        "Initial commit was minimal (1 addition, 1 file) - organic growth",
+        "README 7,857 bytes (reasonable documentation)",
+        "Proper project structure: .github/, docs/, gpt_engineer/, tests/, scripts/",
+        "20.0 MB disk usage indicates real codebase"
+      ]
+    },
+    "adoption": {
+      "tier": "Weak",
+      "evidence": [
+        "PyPI: 299 downloads/week, 719/month",
+        "55,216 stars on GitHub",
+        "Adoption density: 299 / 55,216 = 5.4 dl/★/wk (well below 30 threshold for OK)",
+        "314 Python import references found in GitHub code search",
+        "776 README mentions across GitHub",
+        "Docker image not found (404 error)",
+        "Downloads declining as project is archived"
+      ]
+    },
+    "community": {
+      "tier": "Weak",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "OK",
+          "evidence": [
+            "98 human contributors (healthy diversity)",
+            "Top contributor: ATheorell 26.5% (below 50% threshold)",
+            "Top 3 contributors: 54.1% (above 50% but below 80%)",
+            "Issue response median: 13.0 hours (excellent when active)",
+            "PR external review rate: 50% (meets 20% threshold)",
+            "2 bot contributors (minimal bot activity)"
+          ]
+        },
+        "adoption_density": {
+          "tier": "Weak",
+          "evidence": [
+            "Inherits Weak tier from Adoption dimension",
+            "5.4 dl/★/wk indicates low production usage relative to GitHub interest",
+            "314 downstream Python imports moderate but not strong"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "OK",
+      "evidence": [
+        "Early mover in AI code generation space (created April 2023)",
+        "Clear functional boundary: prompt-to-codebase generation tool",
+        "Not a shallow wrapper - original implementation",
+        "Specific niche: automated project scaffolding from natural language",
+        "Multiple competitors now exist (Aider, Cursor, etc.) but had clear differentiation when active",
+        "55k stars indicate it resonated with community at launch"
+      ]
+    },
+    "trajectory": {
+      "modifier": "-",
+      "evidence": [
+        "0 commits in last 30 days (vs 0 in 90d avg = undefined ratio but clearly negative)",
+        "Repository archived - explicit signal of abandonment",
+        "Last release 7+ months ago with no follow-up",
+        "Complete cessation of all development activity",
+        "No new contributors in recent periods"
+      ]
+    }
+  },
+  "low_substance_signals": [],
+  "ai_collab_health": 0,
+  "red_flags": [
+    "Repository is archived (hard red line → Avoid)",
+    "0 commits in 365 days with archived status",
+    "Last release 7+ months ago (June 2024) with no maintenance",
+    "Adoption density 5.4 dl/★/wk shows declining real-world usage"
+  ],
+  "data_sources_used": [
+    "GitHub API (repo metadata, commits, contributors, issues, PRs)",
+    "PyPI download statistics",
+    "GitHub code search (import references, README mentions)",
+    "Docker Hub (attempted, not found)"
+  ],
+  "data_sources_unavailable": [
+    "Docker Hub (404 error for gpt-engineer image)",
+    "npm (not applicable - Python project)",
+    "Homebrew (not checked - not a typical brew package)"
+  ],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 5,
+  "_tool_calls": 9,
+  "_usage": {
+    "turns": 5,
+    "prompt_tokens": 25060,
+    "cached_tokens": 13064,
+    "completion_tokens": 2932,
+    "total_tokens": 27992,
+    "estimated_cost_usd": 0.0839
+  },
+  "_critique": {
+    "severity": "major",
+    "issues": [
+      "CRITICAL FACTUAL CONTRADICTION: Tool data shows 'last_push': '2025-05-14' (May 14, 2025 — future date, likely system error or typo for 2024), but verdict claims '0 commits in last 365 days' and 'complete cessation of activity'. The snapshot_date is 2025-01-10, so if last_push were truly 2025-05-14, that would be 4+ months in the future. This is internally inconsistent. If last_push is actually 2024-05-14, then the 365d zero-commit claim needs verification against actual commit history.",
+      "RUBRIC VIOLATION - Maintenance tier: Tool shows 'archived: true' which is a hard red line per Rubric §5, correctly triggering Critical. However, the evidence string 'Last release v0.3.1 on 2024-06-06 (7+ months ago)' is imprecise given snapshot_date 2025-01-10 — that is ~7 months, but should be stated as '~7 months' or '217 days' for clarity. Minor phrasing issue but acceptable.",
+      "ADOPTION TIER CALCULATION ERROR: Verdict states 'Adoption density: 299 / 55,216 = 5.4 dl/★/wk'. Per Rubric §4.3, this should be 'downloads_per_star_per_week'. The math shown (299/55216) yields 0.0054, not 5.4. If the intended calculation is (299 downloads/week) / (55,216 stars), that is indeed ~0.0054 dl/★/wk, which is far below the 30 threshold for OK. The verdict correctly assigns Weak tier, but the numerical evidence '5.4 dl/★/wk' is off by ~1000x. Should read '0.0054 dl/★/wk' or '5.4 downloads per 1000 stars per week'.",
+      "COMMUNITY TIER LOGIC INCONSISTENCY: Maintainer_composition is rated OK (top3 54.1% is 'above 50% but below 80%' per Rubric §4.4A), and adoption_density is Weak. Per Rubric §4.4 'take two sub-items toward upper middle', OK + Weak should yield OK, not Weak. The verdict assigns Community tier as Weak, which violates the rubric's 'take toward upper middle' rule. Should be OK.",
+      "TRAJECTORY MODIFIER JUSTIFICATION: Evidence states '0 commits in last 30 days (vs 0 in 90d avg = undefined ratio but clearly negative)' — this is correct reasoning (0/0 is undefined, but context is clear). However, the '-' modifier is justified primarily by 'Repository archived' which is a maintenance signal, not a trajectory signal per se. Trajectory should measure *change over time*, not absolute state. The archived status is already captured in Maintenance Critical. The '-' is defensible but the evidence conflates state with trajectory.",
+      "MISSING VERIFICATION: Verdict claims 'Last release 7+ months ago' but tool data shows last_release date as '2024-06-06'. From snapshot_date 2025-01-10, that is 218 days or ~7.2 months — correct. However, the tool's 'last_push' field (2025-05-14) contradicts the zero-commit claim. This needs clarification: is the last_push date erroneous in the tool output?"
+    ]
+  },
+  "_trace_path": "agent-runs/traces/AntonOsika-gpt-engineer.json"
+}

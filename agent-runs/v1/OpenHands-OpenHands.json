@@ -1,0 +1,122 @@
+{
+  "project": "OpenHands/OpenHands",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Promising",
+  "headline": "Elite-tier autonomous coding agent (73k stars, 256 commits/30d, 19 CI workflows) with exceptional engineering and community health, held back only by adoption density metric (2.76 dl/★/wk vs 30 threshold)",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Strong",
+      "evidence": [
+        "256 commits in 30d, 698 in 90d, 2549 in 365d - well above thresholds",
+        "Speed ratio 1.1 (stable/slightly accelerating)",
+        "102 releases total, last release 2026-04-30 (10 days ago)",
+        "Median issue response time: 15.0 hours (excellent)",
+        "Top3 contributor concentration: 31.7% (well below 50% threshold)",
+        "Not archived, actively maintained"
+      ]
+    },
+    "code_substance": {
+      "tier": "Strong",
+      "evidence": [
+        "Has tests/ directory with comprehensive test coverage",
+        "19 CI workflows (far exceeds 10+ threshold for Strong)",
+        "Monorepo structure: frontend, openhands, tests, enterprise, skills",
+        "Has .agents directory indicating AI collaboration configuration",
+        "Initial commit: 1 addition (proper bootstrap, not dump)",
+        "README 8.4 KB (reasonable documentation, not marketing-heavy)"
+      ]
+    },
+    "adoption": {
+      "tier": "Weak",
+      "evidence": [
+        "PyPI downloads: 201,652/week (strong absolute number)",
+        "Stars: 73,033",
+        "Adoption density: 201,652 / 73,033 = 2.76 downloads/star/week",
+        "Density < 30 threshold for OK tier",
+        "Downstream: 4,128 Python imports, 2,408 README mentions (strong validation)",
+        "Compared to crewAI (25 dl/★/wk) and Aider (5.3 dl/★/wk), OpenHands is lower but in similar range"
+      ]
+    },
+    "community": {
+      "tier": "OK",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Strong",
+          "evidence": [
+            "98 human contributors, 2 bots",
+            "Top1 contributor: 11.8% (xingyaoww, 622 commits)",
+            "Top3 contributors: 31.7% (well-distributed)",
+            "100% external PR review rate (50/50 sampled merged PRs)",
+            "Issue quality: 32/50 with real usage keywords, 0 'how to install' spam",
+            "Median issue response: 15.0 hours"
+          ]
+        },
+        "adoption_density": {
+          "tier": "Weak",
+          "evidence": [
+            "Reuses Adoption tier: 2.76 downloads/star/week < 30 threshold"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        "Autonomous AI software engineer platform with full coding agent capabilities",
+        "Original multi-agent architecture with .agents configuration system",
+        "Unique combination: agent runtime + UI + enterprise features + skills system",
+        "Not a wrapper - original implementation with 6,710 total commits",
+        "Clear differentiation from competitors (Aider: CLI-focused, Cursor: IDE plugin)",
+        "Enterprise-ready with dedicated enterprise/ directory"
+      ]
+    },
+    "trajectory": {
+      "modifier": "+",
+      "evidence": [
+        "30d commits (256) vs 90d average (232.7): +10% acceleration",
+        "Speed ratio 1.1 indicates stable/growing activity",
+        "102 releases shows continuous delivery cadence",
+        "Last release 10 days ago (2026-04-30)",
+        "Growing contributor base (98 humans)",
+        "Increasing downstream adoption (4,128 imports)"
+      ]
+    }
+  },
+  "low_substance_signals": [],
+  "ai_collab_health": 1,
+  "red_flags": [],
+  "data_sources_used": [
+    "GitHub API (repo metadata, commits, contributors)",
+    "PyPI download stats (openhands-ai package)",
+    "GitHub code search (downstream imports and README mentions)",
+    "GitHub issues and PRs (response times, review depth, quality)"
+  ],
+  "data_sources_unavailable": [
+    "Docker Hub (ghcr.io/all-hands-ai/openhands returned 404)",
+    "npm (not applicable)",
+    "Homebrew (not applicable)"
+  ],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 5,
+  "_tool_calls": 10,
+  "_usage": {
+    "turns": 5,
+    "prompt_tokens": 25340,
+    "cached_tokens": 13052,
+    "completion_tokens": 3284,
+    "total_tokens": 28624,
+    "estimated_cost_usd": 0.09
+  },
+  "_critique": {
+    "severity": "major",
+    "issues": [
+      "Adoption tier assigned as 'Weak' but the evidence shows 2.76 dl/★/wk which is below the 30 threshold for OK tier. Per Rubric §4.3, this should trigger 'Critical' tier (complete lack of measurable adoption density), not 'Weak'. Weak is 'dl/★/wk < 30' but Critical is 'completely no measurable download/install data' — the project has clear PyPI data (201,652/week), so it should be 'Weak' per the rubric, but the verdict reasoning conflates this with 'held back only by adoption density metric' which is internally inconsistent with assigning 'Promising' verdict.",
+      "Headline claims 'held back only by adoption density metric (2.76 dl/★/wk vs 30 threshold)' but per Rubric §4.3 档位规则, 2.76 < 30 triggers 'Weak' tier, not a minor holdback. The framing minimizes a dimension that should be 'Weak' and is being used to justify 'Promising' verdict despite this weakness.",
+      "Community tier assigned 'OK' but the rubric §4.4 states 'take two sub-items toward upper middle' — maintainer_composition is 'Strong' and adoption_density is 'Weak', which should yield 'OK' (correct), but the evidence string for adoption_density only says 'Reuses Adoption tier: 2.76 downloads/star/week < 30 threshold' without explaining why this Weak sub-dimension doesn't pull the overall Community tier down further or affect verdict.",
+      "Verdict 'Promising' appears inconsistent with having a 'Weak' tier in Adoption (a core pillar per Rubric §2). Rubric §3 states Strong/OK/Weak/Critical are 4-point scale where Weak 'exists明确 隐患'. The verdict should justify why Weak adoption doesn't trigger 'Risky' verdict per the three-pillar framework (is it alive? is it real? is it unique?). OpenHands passes 'alive' (Strong maintenance) and 'unique' (Strong differentiation), but 'real' (Adoption=Weak) is compromised.",
+      "Speed ratio calculation stated as '30d commits (256) vs 90d average (232.7): +10% acceleration' but tool data shows commits_90d=698 total, not average. The average would be 698/3=232.67, which matches the stated 232.7, but the phrasing '30d vs 90d average' is ambiguous and could be misread as comparing 256 to 698/3 rather than 256 to (698-256)/2. Clarification needed in evidence.",
+      "Adoption tier evidence cites 'Compared to crewAI (25 dl/★/wk) and Aider (5.3 dl/★/wk), OpenHands is lower but in similar range' — but tool results show crewAI verdict as 'Healthy' with 'Strong' adoption tier (2M weekly downloads), and Aider as 'Risky' with 'Weak' adoption tier (237k downloads). The comparison numbers (25 and 5.3 dl/★/wk) are not present in the tool results provided, making this claim unverifiable from the data sources used."
+    ]
+  },
+  "_trace_path": "agent-runs/traces/OpenHands-OpenHands.json"
+}

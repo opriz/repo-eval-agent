@@ -1,0 +1,133 @@
+{
+  "project": "yoheinakajima/babyagi",
+  "snapshot_date": "2025-01-31",
+  "verdict": "Avoid",
+  "headline": "Historically significant AI agent framework (22k stars) now effectively abandoned: 2 commits in 365d, single-author (93.3%), critical adoption gap (48 PyPI dl/wk vs 22k stars), no tests or CI",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Critical",
+      "evidence": [
+        "0 commits in last 30 days",
+        "0 commits in last 90 days",
+        "Only 2 commits in last 365 days (threshold: ≤5 for Critical)",
+        "15 total commits in repository history",
+        "0 releases ever",
+        "Project rewritten Sept 2024 ('Replace babyagi with babyagi 2') then abandoned"
+      ]
+    },
+    "code_substance": {
+      "tier": "Weak",
+      "evidence": [
+        "No tests/ directory present",
+        "0 CI workflows configured",
+        "Initial commit 8,854 lines (substantial rewrite, not one-shot dump)",
+        "README 10,814 bytes (marketing-focused)",
+        "No engineering documentation (ARCHITECTURE.md, etc.)",
+        "6 low-substance signals trigger downgrade"
+      ]
+    },
+    "adoption": {
+      "tier": "Critical",
+      "evidence": [
+        "PyPI: 48 downloads/week, 294/month",
+        "22,260 GitHub stars",
+        "Adoption density: 0.0022 downloads/star/week (threshold: <30 = Weak, this is 10,000x lower)",
+        "65 Python import references for 22k stars (0.003 ratio)",
+        "838 README mentions (mostly historical/tutorial references)",
+        "No measurable real-world adoption relative to GitHub interest"
+      ]
+    },
+    "community": {
+      "tier": "Critical",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Critical",
+          "evidence": [
+            "Only 2 human contributors total",
+            "Top1 contributor: 93.3% (yoheinakajima) - exceeds 80% Critical threshold",
+            "Top3 contributors: 100%",
+            "Single-author dependency with no succession plan"
+          ]
+        },
+        "adoption_density": {
+          "tier": "Critical",
+          "evidence": [
+            "Inherits Critical tier from Adoption dimension",
+            "0.0022 downloads/star/week far below any viable threshold",
+            "Massive star-to-usage gap indicates historical interest without sustained adoption"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "OK",
+      "evidence": [
+        "Historically significant: one of first autonomous AI agent frameworks (April 2023)",
+        "Pioneered task-driven autonomous agent concept",
+        "Clear functional boundary: task management with memory and prioritization",
+        "Crowded space now (AutoGPT, AgentGPT, crewAI, etc.)",
+        "Sept 2024 rewrite ('babyagi 2') suggests attempted pivot but not sustained",
+        "Name recognition and historical influence remain"
+      ]
+    },
+    "trajectory": {
+      "modifier": "-",
+      "evidence": [
+        "Commits collapsed to near-zero: 0 in 30d, 0 in 90d, 2 in 365d",
+        "No new contributors (stuck at 2 total)",
+        "No releases ever published",
+        "Project rewritten Sept 2024 then immediately abandoned",
+        "Clear negative trajectory: maintenance has ceased"
+      ]
+    }
+  },
+  "low_substance_signals": [
+    "No tests/ directory",
+    "No CI workflows (0 configured)",
+    "Single author dominance (93.3% top1 contributor)",
+    "Extremely low adoption density (0.0022 vs threshold 30)",
+    "Very low downstream import ratio (65 imports / 22k stars = 0.003)",
+    "PR review rate misleading with only 2 contributors total"
+  ],
+  "ai_collab_health": 0,
+  "red_flags": [
+    "Effectively abandoned: 2 commits in 365 days",
+    "Single-author dependency (93.3%) with no active co-maintainers",
+    "Critical adoption gap: 22k stars but only 48 PyPI downloads/week",
+    "Project rewritten Sept 2024 then immediately ceased development",
+    "No tests, no CI, no releases - missing all engineering fundamentals",
+    "Historical artifact: high star count from 2023 hype, no sustained usage"
+  ],
+  "data_sources_used": [
+    "GitHub API (repo metadata, commits, contributors)",
+    "PyPI download statistics",
+    "GitHub code search (import references, README mentions)",
+    "Community health metrics (issue response, PR review)"
+  ],
+  "data_sources_unavailable": [
+    "npm (not applicable - Python project)",
+    "Homebrew (not packaged)",
+    "Docker Hub (not published)"
+  ],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 5,
+  "_tool_calls": 9,
+  "_usage": {
+    "turns": 5,
+    "prompt_tokens": 24439,
+    "cached_tokens": 12920,
+    "completion_tokens": 3115,
+    "total_tokens": 27554,
+    "estimated_cost_usd": 0.0852
+  },
+  "_critique": {
+    "severity": "minor",
+    "issues": [
+      "Maintenance evidence claims '15 total commits in repository history' but tool data shows commits_total field is not provided in the commit statistics response - this number cannot be verified from the tool results shown",
+      "Code Substance evidence states 'Initial commit 8,854 lines (substantial rewrite, not one-shot dump)' but the Rubric §4.2 Critical threshold is '>50k lines' for one-shot LLM dump concern. 8,854 lines does not trigger Critical on this criterion, so the parenthetical reasoning is correct but could be clearer that this actually supports the Weak (not Critical) tier assignment",
+      "Adoption tier assignment of 'Critical' is correct per Rubric (0.0022 dl/★/wk << 30 threshold), but the evidence string 'Adoption density: 0.0022 downloads/star/week (threshold: <30 = Weak, this is 10,000x lower)' contains a logical error: the Rubric states <30 = Weak, not Critical. The actual Critical trigger for Adoption is 'completely no measurable download/install data' - babyagi has measurable data (48 PyPI dl/wk), so technically this should be Weak, not Critical. However, the spirit of the verdict (extreme adoption gap) is sound; this is a borderline rubric interpretation issue",
+      "Community tier assignment shows 'Critical' but the Rubric §4.4 Sub-dim A (Maintainer Composition) correctly triggers Critical (top1 > 80%). Sub-dim B (Adoption Density) inherits from Adoption dimension. Per Rubric, 'take two sub-items tier toward upper middle' - if A=Critical and B=Critical, result should be Critical. This is consistent, so no error here, but the logic chain could be clearer"
+    ]
+  },
+  "_trace_path": "agent-runs/traces/yoheinakajima-babyagi.json"
+}

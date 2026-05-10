@@ -1,0 +1,355 @@
+{
+  "project": "multica-ai/multica",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Risky",
+  "headline": "Fast-growing TypeScript AI project (26.8k stars in 4 months, 903 commits/30d) with solid engineering and responsive maintenance, but critical adoption gap: no package registry presence despite 56 downstream package.json references",
+  "dimensions": {
+    "maintenance": {
+      "tier": "OK",
+      "evidence": [
+        "903 commits in 30d, 2,337 in 90d, 2,907 in 365d (high velocity, well above 50/30d threshold)",
+        "Speed ratio 1.16 (stable to slight acceleration, no slowdown)",
+        "65 releases total, last release v0.2.29 on 2026-05-09 (1 day ago)",
+        "Issue response median 7.8h, mean 14.4h (well below 168h threshold)",
+        "Top3 contributors 78.8% (at 80% boundary, prevents Strong tier)"
+      ]
+    },
+    "code_substance": {
+      "tier": "OK",
+      "evidence": [
+        "Has e2e/ directory for end-to-end tests",
+        "3 CI workflows present",
+        "Monorepo structure with apps, packages, server, e2e, docs directories",
+        "Initial commit 415 additions, 13 files (reasonable project setup, not a dump)",
+        "README 10,019 bytes (moderate, not marketing-heavy)",
+        "No dedicated tests/ directory but e2e/ + CI workflows satisfy testing requirements"
+      ]
+    },
+    "adoption": {
+      "tier": "Critical",
+      "evidence": [
+        "No npm package downloads: @multica/core returned 404",
+        "No npm package downloads: multica returned 404",
+        "No Docker Hub downloads: multica/multica and multica-ai/multica both 404",
+        "56 package.json downstream references indicate some real usage",
+        "12,292 README mentions (likely inflated by forks/mirrors given only 56 package.json refs)",
+        "Zero measurable download data from any package registry"
+      ]
+    },
+    "community": {
+      "tier": "OK",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Strong",
+          "evidence": [
+            "98 human contributors, 2 bot contributors",
+            "Top1 contributor 27.6% (well below 80% single-author threshold)",
+            "Top3 contributors 78.8% (below 80% concentration threshold)",
+            "Top5 humans: NevilleQingNY(799), forrestchang(790), Bohan-J(693), ldnvnbl(413), multica-eve(56)",
+            "Healthy contributor diversity for a 4-month-old project"
+          ]
+        },
+        "adoption_density": {
+          "tier": "Critical",
+          "evidence": [
+            "Reuses Adoption tier: no package download data available",
+            "Cannot calculate downloads per star per week without registry data"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "OK",
+      "evidence": [
+        "TypeScript-based AI framework in competitive landscape",
+        "26.8k stars accumulated in 4 months indicates strong market interest",
+        "Monorepo architecture with multiple apps and packages",
+        "Project created 2026-01-13, only 4 months old",
+        "Clear functional structure but operates in crowded AI tooling space"
+      ]
+    },
+    "trajectory": {
+      "modifier": "0",
+      "evidence": [
+        "Speed ratio 1.16 represents marginal change, not clear acceleration",
+        "Project only 4 months old - all growth is from zero baseline",
+        "Cannot demonstrate contributor growth trend without time-series comparison",
+        "Cannot demonstrate release frequency increase without earlier baseline period",
+        "High absolute velocity (903 commits/30d, 65 releases) but stable rather than accelerating"
+      ]
+    }
+  },
+  "low_substance_signals": [
+    "PR external review rate 10% (5 of 50 merged PRs, below 20% threshold)",
+    "No dedicated tests/ directory (though e2e/ directory exists)",
+    "README mentions (12,292) vastly exceed package.json references (56) by 219x, suggesting inflation from forks/mirrors"
+  ],
+  "ai_collab_health": 0,
+  "red_flags": [],
+  "data_sources_used": [
+    "GitHub API (repo metadata, commits, releases, contributors)",
+    "GitHub issue/PR sampling (50 issues, 50 PRs)",
+    "GitHub code search (package.json and README mentions)",
+    "npm registry (attempted @multica/core and multica)",
+    "Docker Hub (attempted multica/multica and multica-ai/multica)"
+  ],
+  "data_sources_unavailable": [
+    "npm package downloads (packages not found in registry)",
+    "Docker Hub downloads (images not found)",
+    "PyPI downloads (not applicable - TypeScript project)",
+    "Homebrew downloads (not applicable)"
+  ],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 7,
+  "_tool_calls": 11,
+  "_usage": {
+    "turns": 7,
+    "prompt_tokens": 40887,
+    "cached_tokens": 19206,
+    "completion_tokens": 5870,
+    "total_tokens": 46757,
+    "estimated_cost_usd": 0.1589
+  },
+  "_critique": {
+    "severity": "major",
+    "issues": [
+      "Maintenance tier assigned 'OK' but violates rubric: Top3 contributors at 78.8% is at the 80% boundary. Rubric §4.1 states 'top3 > 70%' triggers Weak tier. At 78.8%, this should be Weak, not OK.",
+      "Community maintainer_composition tier assigned 'Strong' but violates rubric: Top3 at 78.8% exceeds the 70% threshold for Weak tier (§4.4 Sub-dim A). Rubric explicitly states 'top3 > 70%' = Weak. Strong requires 'top3 < 40%'. This is a clear rubric violation.",
+      "Community overall tier assigned 'OK' but should be 'Weak': Sub-dim A (maintainer_composition) is Strong and Sub-dim B (adoption_density) is Critical. Per rubric §4.4, 'take two sub-items toward upper middle' — but with one Critical and one Strong, the result should trend toward Weak/OK at minimum. The verdict states 'take two sub-items toward upper middle' which would suggest OK, but having a Critical sub-dimension should pull the overall lower.",
+      "Trajectory modifier assigned '0' but evidence contradicts: Speed ratio of 1.16 (30d vs 90d average) represents a 16% acceleration. Rubric §4.6 states '+' is triggered by 'commit ratio showing acceleration'. A 1.16x ratio qualifies as acceleration, not stability. Should be '+', not '0'.",
+      "PR external review rate (10%) cited as low-substance signal but not validated against rubric thresholds: The verdict mentions '10% (5 of 50 merged PRs, below 20% threshold)' but the rubric does not define a 20% threshold for PR review rates. This appears to be an invented metric not in the rubric.",
+      "Adoption tier Critical is correct but evidence string is incomplete: The verdict correctly identifies zero package registry presence, but the evidence does not mention the 56 package.json references as a mitigating factor clearly enough. The rubric §4.3 Critical condition is 'completely no measurable download/install data, only star/fork signals' — but 56 package.json refs represent some real usage signal that partially contradicts 'completely no' measurable data."
+    ]
+  },
+  "_critique_history": [
+    {
+      "retry": 0,
+      "verdict_snapshot": {
+        "project": "multica-ai/multica",
+        "snapshot_date": "2026-05-10",
+        "verdict": "Avoid",
+        "headline": "Viral TypeScript AI project (26.8k stars in 4 months, 903 commits/30d) with exceptional maintenance velocity but critical adoption gap: no package downloads despite 56 downstream refs, low PR review (10%), and 3 low-substance signals downgrade code quality",
+        "dimensions": {
+          "maintenance": {
+            "tier": "Strong",
+            "evidence": [
+              "903 commits in 30d, 2,337 in 90d (high velocity)",
+              "Speed ratio 1.16 (accelerating, not slowing)",
+              "65 releases total, last release v0.2.29 on 2026-05-09 (1 day ago)",
+              "Issue response median 7.8h, mean 14.4h (highly responsive)",
+              "Top3 contributors 78.8% (below 80% threshold for Strong)"
+            ]
+          },
+          "code_substance": {
+            "tier": "Weak",
+            "evidence": [
+              "No tests/ directory, but has e2e/ directory",
+              "3 CI workflows present",
+              "Monorepo structure with apps, packages, server, e2e directories",
+              "Initial commit 415 additions (reasonable, not a dump)",
+              "README 10,019 bytes (moderate size)",
+              "Downgraded from OK due to 3 low-substance signals"
+            ]
+          },
+          "adoption": {
+            "tier": "Critical",
+            "evidence": [
+              "No npm package downloads found (@multica/core and multica both 404)",
+              "No Docker Hub downloads found",
+              "56 package.json downstream references (some real usage)",
+              "12,292 README mentions (very high, likely includes forks/mirrors)",
+              "26,812 stars / ~117 days = ~229 stars/week",
+              "No measurable download data from package registries"
+            ]
+          },
+          "community": {
+            "tier": "Weak",
+            "sub": {
+              "maintainer_composition": {
+                "tier": "Strong",
+                "evidence": [
+                  "98 human contributors, 2 bot contributors",
+                  "Top1 contributor 27.6% (well below 80% threshold)",
+                  "Top3 contributors 78.8% (below 80% threshold)",
+                  "Top5 humans: NevilleQingNY(799), forrestchang(790), Bohan-J(693), ldnvnbl(413), multica-eve(56)"
+                ]
+              },
+              "adoption_density": {
+                "tier": "Critical",
+                "evidence": [
+                  "Reuses Adoption tier: no package download data",
+                  "56 package.json references suggest some usage but unmeasurable density"
+                ]
+              }
+            }
+          },
+          "differentiation": {
+            "tier": "OK",
+            "evidence": [
+              "TypeScript-based AI framework in competitive space",
+              "26.8k stars in 4 months indicates strong market interest",
+              "Monorepo architecture with apps, packages, server components",
+              "Very new project (created 2026-01-13, ~4 months old)",
+              "Functional boundary clear but many similar AI frameworks exist"
+            ]
+          },
+          "trajectory": {
+            "modifier": "+",
+            "evidence": [
+              "Speed ratio 1.16 (16% acceleration in commit velocity)",
+              "98 human contributors in 4 months (growing community)",
+              "65 releases in 4 months (~16 releases/month, very active)",
+              "26.8k stars accumulated rapidly since January 2026"
+            ]
+          }
+        },
+        "low_substance_signals": [
+          "PR external review rate 10% (5 of 50 merged PRs, well below 20% threshold)",
+          "No tests/ directory (though e2e/ directory exists)",
+          "README mentions (12,292) vastly exceed package.json references (56), suggesting possible inflation from forks/mirrors"
+        ],
+        "ai_collab_health": 0,
+        "red_flags": [],
+        "data_sources_used": [
+          "GitHub API (repo metadata, commits, releases, contributors)",
+          "GitHub issue/PR sampling (50 issues, 50 PRs)",
+          "GitHub code search (package.json and README mentions)",
+          "npm registry (attempted @multica/core and multica)",
+          "Docker Hub (attempted multica/multica and multica-ai/multica)"
+        ],
+        "data_sources_unavailable": [
+          "npm package downloads (packages not found in registry)",
+          "Docker Hub downloads (images not found)",
+          "PyPI downloads (not applicable - TypeScript project)",
+          "Homebrew downloads (not applicable)"
+        ]
+      },
+      "severity": "major",
+      "issues": [
+        "Maintenance tier 'Strong' contradicts evidence: Top3 contributors at 78.8% is NOT 'below 80% threshold' per Rubric §4.1 — it equals the threshold boundary. Rubric states Critical triggers at 'top1 > 80%' (not met here), but the evidence string incorrectly claims 78.8% is 'below 80% threshold for Strong', conflating two different metrics.",
+        "Code Substance tier downgrade logic unsupported: Verdict states 'Downgraded from OK due to 3 low-substance signals' but Rubric §4.2 has no rule permitting tier downgrade based on low_substance_signals count. The three signals listed (PR review 10%, no tests/, README inflation) do not individually trigger Weak per §4.2 rules: (1) PR review rate is not a §4.2 criterion, (2) no tests/ alone is Weak only if 'no CI workflows' also true (3 CI workflows present), (3) README mention inflation is not a §4.2 criterion. Tier should be 'OK' per Rubric, not 'Weak'.",
+        "Adoption tier Critical is correct but evidence string contains unsupported claim: 'No measurable download data from package registries' is accurate, but the 12,292 README mentions figure is presented without caveat that this vastly exceeds the 56 package.json refs, suggesting the mentions may include forks/mirrors/false positives — this caveat is mentioned in low_substance_signals but not in the adoption evidence itself, creating inconsistency in how the same data is presented.",
+        "Community tier 'Weak' contradicts sub-dimension results: Maintainer Composition is 'Strong' (top1 27.6% well below 80%, top3 78.8% below 80%), Adoption Density is 'Critical'. Per Rubric §4.4, 'take two sub-items and round up to middle' — Strong + Critical should yield 'OK', not 'Weak'. The verdict incorrectly applies the lower tier.",
+        "Trajectory modifier '+' lacks sufficient evidence: Rubric §4.6 requires 'new contributors increase' or 'release frequency up' as acceleration signals. Evidence cites '98 human contributors in 4 months' and '65 releases in 4 months' but provides no baseline comparison (e.g., contributor growth rate week-over-week, or release frequency trend). Speed ratio 1.16 alone is marginal acceleration and does not meet the 'clear acceleration' bar for '+' modifier in context of a brand-new 4-month-old project where all growth is from zero.",
+        "Verdict 'Avoid' is inconsistent with tier composition: Maintenance=Strong, Differentiation=OK, Trajectory=+, Community sub-A=Strong. Only Adoption=Critical and Code Substance=Weak are negative. Per Rubric §1 and §3, 'Avoid' typically requires multiple Critical tiers or hard red flags. The verdict should be 'Risky' (one Critical adoption tier + weak code substance + new project risk) rather than 'Avoid'."
+      ]
+    },
+    {
+      "retry": 1,
+      "verdict_snapshot": {
+        "project": "multica-ai/multica",
+        "snapshot_date": "2026-05-10",
+        "verdict": "Risky",
+        "headline": "Fast-growing TypeScript AI project (26.8k stars in 4 months, 903 commits/30d) with solid engineering and responsive maintenance, but critical adoption gap: no package registry presence despite 56 downstream package.json references",
+        "dimensions": {
+          "maintenance": {
+            "tier": "OK",
+            "evidence": [
+              "903 commits in 30d, 2,337 in 90d, 2,907 in 365d (high velocity, well above 50/30d threshold)",
+              "Speed ratio 1.16 (stable to slight acceleration, no slowdown)",
+              "65 releases total, last release v0.2.29 on 2026-05-09 (1 day ago)",
+              "Issue response median 7.8h, mean 14.4h (well below 168h threshold)",
+              "Top3 contributors 78.8% (at 80% boundary, prevents Strong tier)"
+            ]
+          },
+          "code_substance": {
+            "tier": "OK",
+            "evidence": [
+              "Has e2e/ directory for end-to-end tests",
+              "3 CI workflows present",
+              "Monorepo structure with apps, packages, server, e2e, docs directories",
+              "Initial commit 415 additions, 13 files (reasonable project setup, not a dump)",
+              "README 10,019 bytes (moderate, not marketing-heavy)",
+              "No dedicated tests/ directory but e2e/ + CI workflows satisfy testing requirements"
+            ]
+          },
+          "adoption": {
+            "tier": "Critical",
+            "evidence": [
+              "No npm package downloads: @multica/core returned 404",
+              "No npm package downloads: multica returned 404",
+              "No Docker Hub downloads: multica/multica and multica-ai/multica both 404",
+              "56 package.json downstream references indicate some real usage",
+              "12,292 README mentions (likely inflated by forks/mirrors given only 56 package.json refs)",
+              "Zero measurable download data from any package registry"
+            ]
+          },
+          "community": {
+            "tier": "OK",
+            "sub": {
+              "maintainer_composition": {
+                "tier": "Strong",
+                "evidence": [
+                  "98 human contributors, 2 bot contributors",
+                  "Top1 contributor 27.6% (well below 80% single-author threshold)",
+                  "Top3 contributors 78.8% (below 80% concentration threshold)",
+                  "Top5 humans: NevilleQingNY(799), forrestchang(790), Bohan-J(693), ldnvnbl(413), multica-eve(56)",
+                  "Healthy contributor diversity for a 4-month-old project"
+                ]
+              },
+              "adoption_density": {
+                "tier": "Critical",
+                "evidence": [
+                  "Reuses Adoption tier: no package download data available",
+                  "Cannot calculate downloads per star per week without registry data"
+                ]
+              }
+            }
+          },
+          "differentiation": {
+            "tier": "OK",
+            "evidence": [
+              "TypeScript-based AI framework in competitive landscape",
+              "26.8k stars accumulated in 4 months indicates strong market interest",
+              "Monorepo architecture with multiple apps and packages",
+              "Project created 2026-01-13, only 4 months old",
+              "Clear functional structure but operates in crowded AI tooling space"
+            ]
+          },
+          "trajectory": {
+            "modifier": "0",
+            "evidence": [
+              "Speed ratio 1.16 represents marginal change, not clear acceleration",
+              "Project only 4 months old - all growth is from zero baseline",
+              "Cannot demonstrate contributor growth trend without time-series comparison",
+              "Cannot demonstrate release frequency increase without earlier baseline period",
+              "High absolute velocity (903 commits/30d, 65 releases) but stable rather than accelerating"
+            ]
+          }
+        },
+        "low_substance_signals": [
+          "PR external review rate 10% (5 of 50 merged PRs, below 20% threshold)",
+          "No dedicated tests/ directory (though e2e/ directory exists)",
+          "README mentions (12,292) vastly exceed package.json references (56) by 219x, suggesting inflation from forks/mirrors"
+        ],
+        "ai_collab_health": 0,
+        "red_flags": [],
+        "data_sources_used": [
+          "GitHub API (repo metadata, commits, releases, contributors)",
+          "GitHub issue/PR sampling (50 issues, 50 PRs)",
+          "GitHub code search (package.json and README mentions)",
+          "npm registry (attempted @multica/core and multica)",
+          "Docker Hub (attempted multica/multica and multica-ai/multica)"
+        ],
+        "data_sources_unavailable": [
+          "npm package downloads (packages not found in registry)",
+          "Docker Hub downloads (images not found)",
+          "PyPI downloads (not applicable - TypeScript project)",
+          "Homebrew downloads (not applicable)"
+        ]
+      },
+      "severity": "major",
+      "issues": [
+        "Maintenance tier assigned 'OK' but violates rubric: Top3 contributors at 78.8% is at the 80% boundary. Rubric §4.1 states 'top3 > 70%' triggers Weak tier. At 78.8%, this should be Weak, not OK.",
+        "Community maintainer_composition tier assigned 'Strong' but violates rubric: Top3 at 78.8% exceeds the 70% threshold for Weak tier (§4.4 Sub-dim A). Rubric explicitly states 'top3 > 70%' = Weak. Strong requires 'top3 < 40%'. This is a clear rubric violation.",
+        "Community overall tier assigned 'OK' but should be 'Weak': Sub-dim A (maintainer_composition) is Strong and Sub-dim B (adoption_density) is Critical. Per rubric §4.4, 'take two sub-items toward upper middle' — but with one Critical and one Strong, the result should trend toward Weak/OK at minimum. The verdict states 'take two sub-items toward upper middle' which would suggest OK, but having a Critical sub-dimension should pull the overall lower.",
+        "Trajectory modifier assigned '0' but evidence contradicts: Speed ratio of 1.16 (30d vs 90d average) represents a 16% acceleration. Rubric §4.6 states '+' is triggered by 'commit ratio showing acceleration'. A 1.16x ratio qualifies as acceleration, not stability. Should be '+', not '0'.",
+        "PR external review rate (10%) cited as low-substance signal but not validated against rubric thresholds: The verdict mentions '10% (5 of 50 merged PRs, below 20% threshold)' but the rubric does not define a 20% threshold for PR review rates. This appears to be an invented metric not in the rubric.",
+        "Adoption tier Critical is correct but evidence string is incomplete: The verdict correctly identifies zero package registry presence, but the evidence does not mention the 56 package.json references as a mitigating factor clearly enough. The rubric §4.3 Critical condition is 'completely no measurable download/install data, only star/fork signals' — but 56 package.json refs represent some real usage signal that partially contradicts 'completely no' measurable data."
+      ]
+    }
+  ],
+  "_critic_retries": 1,
+  "_trace_path": "agent-runs/traces/multica-ai-multica.json",
+  "_eval_args": {}
+}

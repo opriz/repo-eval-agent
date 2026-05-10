@@ -1,0 +1,205 @@
+{
+  "project": "addyosmani/agent-skills",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Risky",
+  "headline": "高关注度的 AI agent 技能配置集合，但无可衡量的真实采用数据，且代码实质为 Shell 脚本/配置文件而非可安装库",
+  "dimensions": {
+    "maintenance": {
+      "tier": "OK",
+      "evidence": [
+        {
+          "type": "metric",
+          "ref": "commits",
+          "snippet": "30d 71 commits，90d 174 commits，节奏稳定"
+        },
+        {
+          "type": "metric",
+          "ref": "last_push",
+          "snippet": "最后 push 2026-05-09，仅 1 天前"
+        },
+        {
+          "type": "metric",
+          "ref": "issue_response",
+          "snippet": "Issue 首次人类响应中位 5.2h，低于 48h 阈值"
+        },
+        {
+          "type": "metric",
+          "ref": "pr_merge",
+          "snippet": "PR merge 中位 25.5h，接近 24h 阈值"
+        },
+        {
+          "type": "concern",
+          "ref": "contributor_concentration",
+          "snippet": "Top 3 占比 77.5%，高于 50% 健康线，但未达 Critical 的 80%"
+        }
+      ]
+    },
+    "code_substance": {
+      "tier": "Weak",
+      "evidence": [
+        {
+          "type": "structure",
+          "ref": "language",
+          "snippet": "主语言为 Shell，仓库大小仅 0.3MB，本质是配置文件/脚本集合而非可测试的软件库"
+        },
+        {
+          "type": "structure",
+          "ref": "tests",
+          "snippet": "顶层无 tests/ 目录，CI workflows 仅 1 个"
+        },
+        {
+          "type": "structure",
+          "ref": "ai_config",
+          "snippet": "有 AGENTS.md、CLAUDE.md、.claude-plugin、.gemini、.opencode 等 AI 协作配置，工程化痕迹存在"
+        },
+        {
+          "type": "structure",
+          "ref": "readme",
+          "snippet": "README 17KB，内容偏向使用指南而非架构文档"
+        },
+        {
+          "type": "concern",
+          "ref": "nature",
+          "snippet": "项目本质是 AI agent 的技能/配置模板集合，不是传统意义上的可安装软件包"
+        }
+      ]
+    },
+    "adoption": {
+      "tier": "Critical",
+      "evidence": [
+        {
+          "type": "metric",
+          "ref": "stars",
+          "snippet": "37,745 stars，关注度极高"
+        },
+        {
+          "type": "metric",
+          "ref": "downloads",
+          "snippet": "无 PyPI/npm/Homebrew/Docker 等任何可衡量的下载数据"
+        },
+        {
+          "type": "metric",
+          "ref": "releases",
+          "snippet": "2 个 releases 但无 release 资产下载"
+        },
+        {
+          "type": "concern",
+          "ref": "adoption_gap",
+          "snippet": "完全无可衡量下载/安装数据，仅有 star/fork 关注度信号，触发 Critical"
+        },
+        {
+          "type": "signal",
+          "ref": "readme_mentions",
+          "snippet": "GitHub README mentions 6,304，说明有一定生态嵌入但无法量化真实使用"
+        }
+      ]
+    },
+    "community": {
+      "tier": "Weak",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Weak",
+          "evidence": [
+            {
+              "type": "metric",
+              "ref": "top3_ratio",
+              "snippet": "Top 3 占比 77.5%，接近 80% 单作者线"
+            },
+            {
+              "type": "metric",
+              "ref": "top1_dominance",
+              "snippet": "addyosmani 贡献 114/174 commits (65.5%)，项目高度依赖单一维护者"
+            },
+            {
+              "type": "metric",
+              "ref": "contributors",
+              "snippet": "仅 21 个 mentionable users，核心维护者 < 5 人"
+            }
+          ]
+        },
+        "adoption_density": {
+          "tier": "Critical",
+          "evidence": [
+            {
+              "type": "metric",
+              "ref": "density",
+              "snippet": "无可衡量下载数据，复用 Adoption 维度的 Critical 档位"
+            }
+          ]
+        }
+      },
+      "evidence": [
+        {
+          "type": "aggregation",
+          "ref": "sub_dims",
+          "snippet": "Maintainer Composition=Weak + Adoption Density=Critical → 综合取中为 Weak"
+        }
+      ]
+    },
+    "differentiation": {
+      "tier": "OK",
+      "evidence": [
+        {
+          "type": "analysis",
+          "ref": "positioning",
+          "snippet": "定位为 AI agent 技能配置集合，与 langchain/crewai 等 agent 框架形成互补而非竞争"
+        },
+        {
+          "type": "analysis",
+          "ref": "author_credibility",
+          "snippet": "作者 Addy Osmani 是 Google Chrome 团队知名工程师，个人品牌背书强"
+        },
+        {
+          "type": "concern",
+          "ref": "uniqueness",
+          "snippet": "同类 agent 配置/prompt 集合项目已有多个，差异化主要来自作者影响力而非技术创新"
+        }
+      ]
+    },
+    "trajectory": {
+      "modifier": "0",
+      "evidence": [
+        {
+          "type": "metric",
+          "ref": "commit_ratio",
+          "snippet": "30d/90d = 71/174 = 41%，节奏稳定无明显加速或减速"
+        },
+        {
+          "type": "metric",
+          "ref": "project_age",
+          "snippet": "项目仅 3 个月历史（2026-02-15 创建），尚处早期阶段"
+        },
+        {
+          "type": "metric",
+          "ref": "release_cadence",
+          "snippet": "2 个 releases，最近 0.6.0 在 2026-04-28，release 节奏正常"
+        }
+      ]
+    }
+  },
+  "low_substance_signals": [
+    "no_tests_directory",
+    "single_ci_workflow",
+    "no_measurable_downloads",
+    "high_contributor_concentration"
+  ],
+  "ai_collab_health": "+1",
+  "red_flags": [
+    "Adoption Critical：37k+ stars 但完全无可衡量的下载/安装数据，关注度与真实采用严重脱节",
+    "项目本质是配置文件集合而非可安装软件包，传统 Adoption 指标不完全适用"
+  ],
+  "data_sources_used": [
+    "GitHub API (commits, issues, PRs, contributors)",
+    "GitHub Releases API",
+    "GitHub Search API (README mentions)"
+  ],
+  "data_sources_unavailable": [
+    "PyPI (非 Python 包)",
+    "npm (非 npm 包)",
+    "Homebrew (非 CLI 工具)",
+    "Docker Hub (无容器化)",
+    "GitHub Clone count (API 限制)"
+  ],
+  "_raw_response": "```json\n{\n  \"project\": \"addyosmani/agent-skills\",\n  \"snapshot_date\": \"2026-05-10\",\n  \"verdict\": \"Risky\",\n  \"headline\": \"高关注度的 AI agent 技能配置集合，但无可衡量的真实采用数据，且代码实质为 Shell 脚本/配置文件而非可安装库\",\n  \"dimensions\": {\n    \"maintenance\": {\n      \"tier\": \"OK\",\n      \"evidence\": [\n        {\"type\": \"metric\", \"ref\": \"commits\", \"snippet\": \"30d 71 commits，90d 174 commits，节奏稳定\"},\n        {\"type\": \"metric\", \"ref\": \"last_push\", \"snippet\": \"最后 push 2026-05-09，仅 1 天前\"},\n        {\"type\": \"metric\", \"ref\": \"issue_response\", \"snippet\": \"Issue 首次人类响应中位 5.2h，低于 48h 阈值\"},\n        {\"type\": \"metric\", \"ref\": \"pr_merge\", \"snippet\": \"PR merge 中位 25.5h，接近 24h 阈值\"},\n        {\"type\": \"concern\", \"ref\": \"contributor_concentration\", \"snippet\": \"Top 3 占比 77.5%，高于 50% 健康线，但未达 Critical 的 80%\"}\n      ]\n    },\n    \"code_substance\": {\n      \"tier\": \"Weak\",\n      \"evidence\": [\n        {\"type\": \"structure\", \"ref\": \"language\", \"snippet\": \"主语言为 Shell，仓库大小仅 0.3MB，本质是配置文件/脚本集合而非可测试的软件库\"},\n        {\"type\": \"structure\", \"ref\": \"tests\", \"snippet\": \"顶层无 tests/ 目录，CI workflows 仅 1 个\"},\n        {\"type\": \"structure\", \"ref\": \"ai_config\", \"snippet\": \"有 AGENTS.md、CLAUDE.md、.claude-plugin、.gemini、.opencode 等 AI 协作配置，工程化痕迹存在\"},\n        {\"type\": \"structure\", \"ref\": \"readme\", \"snippet\": \"README 17KB，内容偏向使用指南而非架构文档\"},\n        {\"type\": \"concern\", \"ref\": \"nature\", \"snippet\": \"项目本质是 AI agent 的技能/配置模板集合，不是传统意义上的可安装软件包\"}\n      ]\n    },\n    \"adoption\": {\n      \"tier\": \"Critical\",\n      \"evidence\": [\n        {\"type\": \"metric\", \"ref\": \"stars\", \"snippet\": \"37,745 stars，关注度极高\"},\n        {\"type\": \"metric\", \"ref\": \"downloads\", \"snippet\": \"无 PyPI/npm/Homebrew/Docker 等任何可衡量的下载数据\"},\n        {\"type\": \"metric\", \"ref\": \"releases\", \"snippet\": \"2 个 releases 但无 release 资产下载\"},\n        {\"type\": \"concern\", \"ref\": \"adoption_gap\", \"snippet\": \"完全无可衡量下载/安装数据，仅有 star/fork 关注度信号，触发 Critical\"},\n        {\"type\": \"signal\", \"ref\": \"readme_mentions\", \"snippet\": \"GitHub README mentions 6,304，说明有一定生态嵌入但无法量化真实使用\"}\n      ]\n    },\n    \"community\": {\n      \"tier\": \"Weak\",\n      \"sub\": {\n        \"maintainer_composition\": {\n          \"tier\": \"Weak\",\n          \"evidence\": [\n            {\"type\": \"metric\", \"ref\": \"top3_ratio\", \"snippet\": \"Top 3 占比 77.5%，接近 80% 单作者线\"},\n            {\"type\": \"metric\", \"ref\": \"top1_dominance\", \"snippet\": \"addyosmani 贡献 114/174 commits (65.5%)，项目高度依赖单一维护者\"},\n            {\"type\": \"metric\", \"ref\": \"contributors\", \"snippet\": \"仅 21 个 mentionable users，核心维护者 < 5 人\"}\n          ]\n        },\n        \"adoption_density\": {\n          \"tier\": \"Critical\",\n          \"evidence\": [\n            {\"type\": \"metric\", \"ref\": \"density\", \"snippet\": \"无可衡量下载数据，复用 Adoption 维度的 Critical 档位\"}\n          ]\n        }\n      },\n      \"evidence\": [\n        {\"type\": \"aggregation\", \"ref\": \"sub_dims\", \"snippet\": \"Maintainer Composition=Weak + Adoption Density=Critical → 综合取中为 Weak\"}\n      ]\n    },\n    \"differentiation\": {\n      \"tier\": \"OK\",\n      \"evidence\": [\n        {\"type\": \"analysis\", \"ref\": \"positioning\", \"snippet\": \"定位为 AI agent 技能配置集合，与 langchain/crewai 等 agent 框架形成互补而非竞争\"},\n        {\"type\": \"analysis\", \"ref\": \"author_credibility\", \"snippet\": \"作者 Addy Osmani 是 Google Chrome 团队知名工程师，个人品牌背书强\"},\n        {\"type\": \"concern\", \"ref\": \"uniqueness\", \"snippet\": \"同类 agent 配置/prompt 集合项目已有多个，差异化主要来自作者影响力而非技术创新\"}\n      ]\n    },\n    \"trajectory\": {\n      \"modifier\": \"0\",\n      \"evidence\": [\n        {\"type\": \"metric\", \"ref\": \"commit_ratio\", \"snippet\": \"30d/90d = 71/174 = 41%，节奏稳定无明显加速或减速\"},\n        {\"type\": \"metric\", \"ref\": \"project_age\", \"snippet\": \"项目仅 3 个月历史（2026-02-15 创建），尚处早期阶段\"},\n        {\"type\": \"metric\", \"ref\": \"release_cadence\", \"snippet\": \"2 个 releases，最近 0.6.0 在 2026-04-28，release 节奏正常\"}\n      ]\n    }\n  },\n  \"low_substance_signals\": [\n    \"no_tests_directory\",\n    \"single_ci_workflow\",\n    \"no_measurable_downloads\",\n    \"high_contributor_concentration\"\n  ],\n  \"ai_collab_health\": \"+1\",\n  \"red_flags\": [\n    \"Adoption Critical：37k+ stars 但完全无可衡量的下载/安装数据，关注度与真实采用严重脱节\",\n    \"项目本质是配置文件集合而非可安装软件包，传统 Adoption 指标不完全适用\"\n  ],\n  \"data_sources_used\": [\n    \"GitHub API (commits, issues, PRs, contributors)\",\n    \"GitHub Releases API\",\n    \"GitHub Search API (README mentions)\"\n  ],\n  \"data_sources_unavailable\": [\n    \"PyPI (非 Python 包)\",\n    \"npm (非 npm 包)\",\n    \"Homebrew (非 CLI 工具)\",\n    \"Docker Hub (无容器化)\",\n    \"GitHub Clone count (API 限制)\"\n  ]\n}\n```",
+  "_model": "anthropic/claude-opus-4.5"
+}

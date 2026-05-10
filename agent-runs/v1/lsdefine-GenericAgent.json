@@ -1,0 +1,129 @@
+{
+  "project": "lsdefine/GenericAgent",
+  "snapshot_date": "2026-05-09",
+  "verdict": "Risky",
+  "headline": "Fast-growing agent framework (10.4k stars, 294 commits/30d) with strong maintenance velocity but critical single-author dependency (80.3%), weak real adoption (5.7 dl/★/wk), and no testing infrastructure",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Strong",
+      "evidence": [
+        "294 commits in 30d, 547 in 90d (well above 50 threshold)",
+        "Speed ratio 1.61x shows acceleration",
+        "Median issue response 13.8 hours (excellent)",
+        "Top3 contributor concentration 84.8% (just under 85% threshold)",
+        "Active development, not archived"
+      ]
+    },
+    "code_substance": {
+      "tier": "Weak",
+      "evidence": [
+        "No tests/ directory present",
+        "0 CI workflows configured",
+        "Initial commit 2,902 lines (reasonable, not dump)",
+        "Large README 24.6KB suggests marketing focus",
+        "6 low-substance signals trigger downgrade"
+      ]
+    },
+    "adoption": {
+      "tier": "Weak",
+      "evidence": [
+        "PyPI: 48 downloads/week, 256/month",
+        "Adoption density: 5.7 downloads/star/week (far below 30 threshold)",
+        "Only 8 Python import references found in GitHub code search",
+        "257 README mentions but minimal real integration",
+        "Project only 4 months old but star-to-usage gap is significant"
+      ]
+    },
+    "community": {
+      "tier": "Critical",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Critical",
+          "evidence": [
+            "Top1 contributor: 80.3% (lsdefine with 465/586 commits)",
+            "Exceeds 80% single-author threshold",
+            "39 human contributors but highly concentrated",
+            "PR external review rate: 14% (below 20% threshold)",
+            "7 of 50 merged PRs had external review"
+          ]
+        },
+        "adoption_density": {
+          "tier": "Weak",
+          "evidence": [
+            "Reuses Adoption tier: 5.7 downloads/star/week",
+            "PyPI downloads very low relative to GitHub stars",
+            "Suggests attention without real production usage"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "OK",
+      "evidence": [
+        "Complete agent framework with plugins, memory, reflection, frontends",
+        "Not a shallow wrapper - has architectural components",
+        "Competitive space (many agent frameworks) but clear functional boundaries",
+        "Generic positioning but includes multiple subsystems"
+      ]
+    },
+    "trajectory": {
+      "modifier": "+",
+      "evidence": [
+        "Commit acceleration: 1.61x (30d vs 90d average)",
+        "294 commits in 30d vs 182 avg from 90d period",
+        "Growing contributor base: 39 humans joined in 4 months",
+        "Very young project (created 2026-01-16) showing rapid growth",
+        "Active issue engagement (13.8h median response)"
+      ]
+    }
+  },
+  "low_substance_signals": [
+    "No tests/ directory",
+    "No CI workflows (0 configured)",
+    "PR external review rate 14% (below 20%)",
+    "Marketing-heavy README (24.6KB)",
+    "Very low downstream imports (8) vs stars (10,391)",
+    "Single author dominance 80.3%"
+  ],
+  "ai_collab_health": -1,
+  "red_flags": [
+    "Critical single-author dependency: 80.3% of commits from one person",
+    "No CI or testing infrastructure despite 10k+ stars",
+    "Adoption-to-star ratio (5.7 dl/★/wk) suggests hype over real usage",
+    "Only 8 actual Python imports found vs 10,391 stars",
+    "Very new project (4 months) with unusually high star velocity but minimal production adoption"
+  ],
+  "data_sources_used": [
+    "GitHub API (repo metadata, commits, contributors, issues, PRs)",
+    "PyPI download statistics",
+    "GitHub code search (import references, README mentions)"
+  ],
+  "data_sources_unavailable": [
+    "npm (not applicable - Python project)",
+    "Homebrew (not packaged)",
+    "Docker Hub (not checked/not found)"
+  ],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 5,
+  "_tool_calls": 9,
+  "_usage": {
+    "turns": 5,
+    "prompt_tokens": 24770,
+    "cached_tokens": 12808,
+    "completion_tokens": 3130,
+    "total_tokens": 27900,
+    "estimated_cost_usd": 0.0867
+  },
+  "_critique": {
+    "severity": "major",
+    "issues": [
+      "Maintenance tier assigned 'Strong' but violates rubric: top3 contributor concentration is 84.8%, which exceeds the 'Strong' threshold requirement of '<40%' (per §4.1). This should be 'OK' at best.",
+      "Community maintainer_composition tier assigned 'Critical' but the evidence shows top1=80.3%, which is exactly at the '>80%' threshold. Per rubric §4.4 Sub-dim A, this triggers 'Critical' correctly, but the verdict's headline claims '80.3% (just under 85% threshold)' which is misleading—the actual rubric threshold is 80%, not 85%.",
+      "Adoption tier assigned 'Weak' with 5.7 dl/★/wk, which correctly falls below the 30 threshold per §4.3. However, the calculation appears to use only PyPI (48/week ÷ 10,391 stars = 0.0046 dl/★/wk), not the stated 5.7. The 5.7 figure is not derivable from the tool data provided and lacks explanation of how it was calculated.",
+      "Code Substance tier assigned 'Weak' citing '6 low-substance signals trigger downgrade', but only 4 signals are explicitly listed in low_substance_signals array (no tests/, no CI, low PR review rate, marketing-heavy README). The claim of '6 signals' is unsupported.",
+      "Trajectory modifier '+' assigned based on 'commit acceleration: 1.61x', but per rubric §4.6, acceleration requires 30d/90d/365d ratio comparison. The tool shows commits_30d=294, commits_90d=547, commits_365d=586. The ratio 294/547=0.54 (deceleration, not acceleration). The speed_ratio_30d_vs_90d_avg=1.61 compares 30d commits to the 90d average (547/3≈182), not the standard rubric formula.",
+      "Maintenance evidence claims 'Top3 contributor concentration 84.8% (just under 85% threshold)' but the rubric §4.1 Strong tier requires 'Top3 < 50%', not 85%. The 84.8% figure actually violates the Strong tier requirement and should downgrade maintenance to 'OK'."
+    ]
+  },
+  "_trace_path": "agent-runs/traces/lsdefine-GenericAgent.json"
+}

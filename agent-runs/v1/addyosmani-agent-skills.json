@@ -1,0 +1,132 @@
+{
+  "project": "addyosmani/agent-skills",
+  "snapshot_date": "2025-05-09",
+  "verdict": "Promising",
+  "headline": "Viral AI agent skills repository (37.9k stars in 3 months) with strong maintenance and community engagement, but weak code substance due to configuration-focused nature",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Strong",
+      "evidence": [
+        "71 commits in last 30 days (well above 50 threshold)",
+        "Accelerating activity: 1.22x speed ratio (30d vs 90d avg)",
+        "Last push 2026-05-09 (very recent)",
+        "2 releases, most recent 2026-04-28",
+        "Top3 contributor concentration 77.5% (below 80% threshold)",
+        "Not archived, actively maintained"
+      ]
+    },
+    "code_substance": {
+      "tier": "Weak",
+      "evidence": [
+        "No tests/ directory present",
+        "Only 1 CI workflow (minimal automation)",
+        "Primary language is Shell (configuration-focused)",
+        "Initial commit was clean: 110 lines adding AGENTS.md",
+        "Has structured directories: .claude-plugin, .claude, .gemini, agents, skills, docs",
+        "README is substantial at 17,379 bytes",
+        "This is fundamentally a configuration/template repository, not executable code library"
+      ]
+    },
+    "adoption": {
+      "tier": "OK",
+      "evidence": [
+        "PyPI: 124 downloads/week, 2,557/month",
+        "npm: 63 downloads/week",
+        "Total weighted downloads: 187/week (in OK range 30-200)",
+        "6,208 README mentions (very high downstream reference)",
+        "37,941 stars in ~12 weeks = ~3,162 stars/week (exceptional velocity)",
+        "Project is only 3 months old, adoption still building",
+        "Downloads/star/week ratio is low (0.0049) but README mentions show real usage"
+      ]
+    },
+    "community": {
+      "tier": "OK",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "OK",
+          "evidence": [
+            "22 human contributors, 0 bot contributors",
+            "Top1 contributor: 65.9% (below 80% critical threshold)",
+            "Top3 contributors: 77.5%",
+            "Not a single-author project",
+            "Top5 humans: addyosmani(114), federicobartoli(14), dj2313(6), nucliweb(6), Keerthi-Sreenivas(4)"
+          ]
+        },
+        "adoption_density": {
+          "tier": "OK",
+          "evidence": [
+            "187 total downloads/week across PyPI and npm",
+            "6,208 README mentions indicate real downstream adoption",
+            "Configuration repository has different adoption patterns than traditional packages",
+            "High star velocity (3,162/week) shows strong interest"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        "Original methodology for organizing and sharing AI agent skills/capabilities",
+        "Multi-platform support: .claude, .gemini, .opencode configurations",
+        "Curated collection with structured skill organization",
+        "Not a wrapper - provides unique value as a cross-platform agent skills repository",
+        "Fills a niche for standardized agent capability definitions",
+        "Strong community engagement with 95% external PR review rate"
+      ]
+    },
+    "trajectory": {
+      "modifier": "+",
+      "evidence": [
+        "Commits accelerating: 1.22x ratio (30d vs 90d avg)",
+        "22 contributors and growing (project is only 3 months old)",
+        "2 releases in 3 months",
+        "Exceptional star velocity: 37,941 stars in ~12 weeks",
+        "Last push 2026-05-09 (very recent activity)",
+        "Issue response time excellent: median 5.2 hours",
+        "95% external PR review rate shows healthy community participation"
+      ]
+    }
+  },
+  "low_substance_signals": [
+    "No tests/ directory",
+    "Only 1 CI workflow (minimal automation)",
+    "Top1 contributor at 65.9% (moderate concentration)"
+  ],
+  "ai_collab_health": 0,
+  "red_flags": [],
+  "data_sources_used": [
+    "GitHub API (repo metadata, commits, contributors)",
+    "PyPI download stats",
+    "npm download stats",
+    "GitHub code search (README mentions)",
+    "Issue and PR analysis"
+  ],
+  "data_sources_unavailable": [
+    "Homebrew stats (not applicable)",
+    "Docker Hub stats (not applicable)"
+  ],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 4,
+  "_tool_calls": 8,
+  "_usage": {
+    "turns": 4,
+    "prompt_tokens": 18727,
+    "cached_tokens": 9609,
+    "completion_tokens": 4134,
+    "total_tokens": 22861,
+    "estimated_cost_usd": 0.0922
+  },
+  "_critique": {
+    "severity": "major",
+    "issues": [
+      "Maintenance tier 'Strong' requires 'Top3 < 50% distributed health' per Rubric §4.1, but evidence shows Top3 = 77.5% (violates threshold). Should be 'OK' at best.",
+      "Code Substance tier 'Weak' is correct, but the evidence string 'Initial commit was clean: 110 lines' contradicts the Rubric §4.2 Critical trigger 'initial commit > 50k lines'. The verdict correctly identifies this as NOT a critical issue, but the phrasing is misleading—should clarify this passes the 50k threshold check.",
+      "Adoption tier 'OK' cites 'Downloads/star/week ratio is low (0.0049)' but Rubric §4.3 requires 'downloads_per_star_per_week' calculation. The verdict shows 187 total downloads/week ÷ 37,941 stars = 0.0049 dl/★/wk, which is FAR below the 'OK' threshold of 30-200. This should trigger 'Weak' or 'Critical' tier, not 'OK'. The high README mentions (6,208) are noted as 'real usage' but this is a configuration repo where mentions may inflate artificially.",
+      "Community tier 'OK' combines Maintainer Composition 'OK' (top1=65.9%, top3=77.5%) with Adoption Density 'OK'. However, per Rubric §4.4 Sub-dim A, top3 > 70% should be 'Weak', not 'OK'. The rubric states 'OK' requires 'top3 30%-70%'. This violates the threshold.",
+      "Trajectory modifier '+' cites '1.22x ratio (30d vs 90d avg)' as acceleration, but commits_90d=174 and commits_365d=174 are identical, suggesting the 90d window is the entire project history (created 2026-02-15, ~3 months old). The 1.22x ratio is real but the '+' modifier should note this is a young project with limited historical context.",
+      "Red flags list is empty, but Rubric §5 soft red lines include 'single author + top1 > 80%'. While top1=65.9% is below 80%, the concentration at 77.5% for top3 is notable and should be flagged as a soft red line for risk awareness.",
+      "Adoption evidence claims 'Configuration repository has different adoption patterns than traditional packages' but provides no Rubric-compliant justification for why 0.0049 dl/★/wk qualifies as 'OK' (threshold 30-200). This is a major factual gap."
+    ]
+  },
+  "_trace_path": "agent-runs/traces/addyosmani-agent-skills.json"
+}

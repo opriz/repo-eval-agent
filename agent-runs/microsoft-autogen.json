@@ -1,0 +1,128 @@
+{
+  "project": "microsoft/autogen",
+  "snapshot_date": "2026-04-15",
+  "verdict": "Avoid",
+  "headline": "Once-pioneering multi-agent framework (58k stars, 357k PyPI downloads/week) now effectively abandoned: 0 commits in 30d, 3 in 90d, last release 6+ months ago",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Critical",
+      "evidence": [
+        "0 commits in last 30 days (Critical threshold: ≤5)",
+        "3 commits in last 90 days (extreme slowdown)",
+        "Speed ratio 0.0 (complete halt vs 90d average)",
+        "Last release 2025-09-30, over 6 months ago",
+        "Historical activity: 3,782 total commits, 98 releases - clear abandonment pattern"
+      ]
+    },
+    "code_substance": {
+      "tier": "Strong",
+      "evidence": [
+        "12 CI workflows (Strong indicator)",
+        "Monorepo structure: python/, dotnet/, protos/ directories",
+        "Initial commit reasonable: 4,481 additions, 25 files",
+        "Large README: 20,790 bytes",
+        "No top-level tests/ dir but likely in subdirectories given CI count"
+      ]
+    },
+    "adoption": {
+      "tier": "Weak",
+      "evidence": [
+        "PyPI weekly downloads: 356,673",
+        "PyPI monthly downloads: 1,382,502",
+        "Stars: 57,881",
+        "Downloads per star per week: 6.16 (below Weak threshold of 30)",
+        "1,448 Python import references in GitHub code",
+        "38,856 README mentions (high visibility but low adoption density)"
+      ]
+    },
+    "community": {
+      "tier": "OK",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Strong",
+          "evidence": [
+            "98 human contributors, 2 bot contributors",
+            "Top1 contributor: 14.8% (ekzhu, 473 commits)",
+            "Top3 contributors: 41.3% (below 50% Strong threshold)",
+            "Well-distributed contribution base",
+            "Top5: ekzhu(473), jackgerrits(459), sonichi(383), skzhang1(126), rysweet(122)"
+          ]
+        },
+        "adoption_density": {
+          "tier": "Weak",
+          "evidence": [
+            "Inherits from Adoption tier",
+            "6.16 downloads/star/week indicates low conversion from interest to usage",
+            "High star count (58k) not translating to proportional adoption"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        "Pioneer in multi-agent conversation framework space",
+        "Original conversational agent pattern and AutoGen Studio",
+        "Microsoft-backed with established methodology",
+        "Clear functional boundary: multi-agent orchestration vs single-agent frameworks",
+        "Influenced many subsequent frameworks (CrewAI, etc.)"
+      ]
+    },
+    "trajectory": {
+      "modifier": "-",
+      "evidence": [
+        "0 commits in 30d vs 3 in 90d (0.033/day average) - complete halt",
+        "Massive deceleration from 3,782 total commits over project lifetime",
+        "30d activity 0% of 90d average (far below 33% threshold)",
+        "Last release 6+ months old despite 98 historical releases",
+        "No evidence of new contributors or accelerating activity"
+      ]
+    }
+  },
+  "low_substance_signals": [],
+  "ai_collab_health": 0,
+  "red_flags": [
+    "Maintenance Critical: 0 commits in 30 days, 3 in 90 days",
+    "Last release over 6 months ago (2025-09-30)",
+    "Project appears effectively abandoned despite not being formally archived",
+    "Complete development halt after significant historical activity (3,782 commits)"
+  ],
+  "data_sources_used": [
+    "GitHub API: repository metadata, commit history, contributor stats",
+    "PyPI: autogen-agentchat download statistics",
+    "GitHub Code Search: import references and README mentions",
+    "GitHub Issues/PRs: response times and review patterns"
+  ],
+  "data_sources_unavailable": [
+    "npm registry (not applicable)",
+    "Homebrew (not applicable)",
+    "Docker Hub (not checked)"
+  ],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 4,
+  "_tool_calls": 8,
+  "_usage": {
+    "turns": 4,
+    "prompt_tokens": 18918,
+    "cached_tokens": 9816,
+    "completion_tokens": 3086,
+    "total_tokens": 22004,
+    "estimated_cost_usd": 0.0765
+  },
+  "_critique": {
+    "severity": "major",
+    "issues": [
+      "Adoption tier assigned as 'Weak' but calculated metric (6.16 dl/★/wk) falls below the 'Weak' threshold of 30 per rubric §4.3. This should be 'Critical' (no measurable adoption density relative to star count).",
+      "Maintenance tier correctly assigned 'Critical', but the evidence string 'Speed ratio 0.0 (complete halt vs 90d average)' is misleading. The tool data shows speed_ratio_30d_vs_90d_avg = 0.0, which means 0 commits in 30d divided by (3/90) = 0.033 commits/day average. The ratio is correctly 0.0, but the phrasing 'vs 90d average' obscures that this is measuring 30d commits against the 90d daily rate, not a direct comparison.",
+      "Community tier assigned 'OK' but the rubric §4.4 states 'take two sub-items and round up to midpoint'. Sub-dim A (Maintainer Composition) = Strong, Sub-dim B (Adoption Density) = Weak. The midpoint between Strong and Weak should be 'OK', so this is technically correct, but the logic should be explicitly stated in evidence.",
+      "Adoption evidence cites '1,448 Python import references in GitHub code' but the tool result shows 'python_from_autogen_agentchat': 1448. This is correctly cited but the evidence string should clarify this is from GitHub Code Search, not a direct adoption metric per rubric §4.3.",
+      "Red flag states 'Last release over 6 months ago (2025-09-30)' but snapshot_date is '2026-04-15'. The gap is approximately 6.5 months, which exceeds the 6-month threshold cited in Maintenance Critical rule (§4.1: 'last release > 1 year' is the actual threshold for Critical when combined with 30d 0 commits). The red flag is accurate but the Maintenance Critical tier is correctly triggered by the 0 commits in 30d + 3 in 90d pattern, not solely by release age.",
+      "Verdict 'Avoid' is justified by Maintenance Critical tier, but the headline claims 'effectively abandoned' while the tool data shows archived=false. The verdict is defensible under the soft red line (6 months zero commit + no formal abandonment statement), but should note the repository is not formally archived per the hard red line definition in §5."
+    ]
+  },
+  "_trace_path": "agent-runs/traces/microsoft-autogen.json",
+  "_eval_args": {
+    "pypi": "autogen-agentchat",
+    "import_name": "autogen_agentchat"
+  }
+}

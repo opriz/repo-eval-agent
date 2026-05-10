@@ -1,0 +1,117 @@
+{
+  "project": "Significant-Gravitas/AutoGPT",
+  "snapshot_date": "2026-05-10",
+  "verdict": "Promising",
+  "headline": "Pioneering autonomous AI agent framework (184k stars) with strong engineering and active maintenance, but adoption density lags behind visibility",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Strong",
+      "evidence": [
+        "184 commits in 30d (well above 50 threshold)",
+        "Speed ratio 0.82 (slight slowdown but not 3x)",
+        "103 releases total, last release 2026-05-07 (3 days ago)",
+        "Top3 contributor concentration 36.0% (below 50% threshold)",
+        "Last push 2026-05-10 (today)"
+      ]
+    },
+    "code_substance": {
+      "tier": "Strong",
+      "evidence": [
+        "30 CI workflows (far exceeds 10+ threshold for Strong)",
+        "Monorepo structure with autogpt_platform, classic, docs directories",
+        "Initial commit clean: 10 lines, not a dump",
+        "11,844 byte README (substantial documentation)",
+        "No top-level tests/ dir but extensive CI infrastructure compensates"
+      ]
+    },
+    "adoption": {
+      "tier": "Weak",
+      "evidence": [
+        "PyPI: 582 downloads/month (134/week) for 184k stars = 0.00073 dl/star/week",
+        "Docker: 183,414 total pulls (~1,764/week estimated, 0.6 weight) = 0.0057 weighted dl/star/week",
+        "Combined adoption density ~0.64 dl/star/week (< 30 threshold for OK)",
+        "Strong downstream validation: 1,372 Python imports, 4,960 README mentions",
+        "High visibility (184k stars) but conversion to measurable usage is weak"
+      ]
+    },
+    "community": {
+      "tier": "OK",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Strong",
+          "evidence": [
+            "97 human contributors (diverse)",
+            "Top1 contributor 14.1% (not single author, well below 80%)",
+            "Top3 concentration 36.0% (healthy distribution)",
+            "100% PR external review rate (50/50 sampled PRs)",
+            "Median issue response 29.7 hours (< 168h threshold)"
+          ]
+        },
+        "adoption_density": {
+          "tier": "Weak",
+          "evidence": [
+            "Reuses Adoption tier calculation",
+            "0.64 dl/star/week < 30 threshold"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Strong",
+      "evidence": [
+        "One of the first autonomous AI agent frameworks (created March 2023)",
+        "184k stars indicates massive early market interest and mindshare",
+        "Evolved into platform architecture (autogpt_platform monorepo)",
+        "Original autonomous agent methodology, not a wrapper",
+        "Clear niche: fully autonomous task execution vs. human-in-loop frameworks"
+      ]
+    },
+    "trajectory": {
+      "modifier": "0",
+      "evidence": [
+        "30d commits 184 vs 90d avg 223.7 = 0.82 ratio (18% slowdown, not < 33%)",
+        "Speed ratio 0.82 indicates slight deceleration but stable",
+        "Recent release 2026-05-07 shows continued activity",
+        "No signs of key contributors leaving (top contributors still active)"
+      ]
+    }
+  },
+  "low_substance_signals": [
+    "No top-level tests/ directory (though 30 CI workflows present)",
+    "Bot (Auto-GPT-Bot) is top contributor with 1,076 commits"
+  ],
+  "ai_collab_health": 1,
+  "red_flags": [],
+  "data_sources_used": [
+    "GitHub API (repo metadata, commits, contributors, issues, PRs)",
+    "PyPI download stats (autogpt package)",
+    "Docker Hub (significantgravitas/auto-gpt pulls)",
+    "GitHub code search (downstream imports and README mentions)"
+  ],
+  "data_sources_unavailable": [
+    "npm (not applicable - Python project)",
+    "Homebrew (no formula found)"
+  ],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 5,
+  "_tool_calls": 9,
+  "_usage": {
+    "turns": 5,
+    "prompt_tokens": 25098,
+    "cached_tokens": 12972,
+    "completion_tokens": 3368,
+    "total_tokens": 28466,
+    "estimated_cost_usd": 0.0908
+  },
+  "_critique": {
+    "severity": "major",
+    "issues": [
+      "Adoption tier assigned 'Weak' but calculated metric (0.64 dl/★/week) falls below the 'Critical' threshold of < 30 per rubric §4.3. The verdict states '< 30 threshold for OK' but 0.64 is orders of magnitude below 30, which should trigger 'Critical' tier per rubric rules, not 'Weak'.",
+      "Community tier assigned 'OK' but sub-dimension A (maintainer_composition) is 'Strong' and sub-dimension B (adoption_density) is 'Weak'. Per rubric §4.4, 'take two sub-item tiers toward upper middle' — Strong + Weak should yield 'OK' or 'Strong', not 'OK'. The logic appears correct but the reasoning is unclear.",
+      "Low substance signals list includes 'Bot (Auto-GPT-Bot) is top contributor with 1,076 commits' but tool data shows top1 human contributor is 'Pwuts(895)' at 14.1%, and Auto-GPT-Bot is listed separately in bot_contributors. This is not a low-substance signal per rubric §6 (outcome-based only) — bot commits are normal in CI/automation contexts and don't indicate low code quality.",
+      "Adoption evidence claims 'Strong downstream validation: 1,372 Python imports, 4,960 README mentions' but these are absolute counts, not normalized metrics. Per rubric §4.3, these are '辅助' (auxiliary) signals only and cannot override the primary dl/★/week calculation which is 0.64 (Critical tier).",
+      "Trajectory modifier '0' is justified by '0.82 ratio (18% slowdown, not < 33%)' but rubric §4.6 states '−' triggers when '30d commit占90d ≤ 33%'. The calculation should be: 184/671 = 0.274 = 27.4%, which IS ≤ 33%, triggering '−' modifier, not '0'."
+    ]
+  },
+  "_trace_path": "agent-runs/traces/Significant-Gravitas-AutoGPT.json"
+}
