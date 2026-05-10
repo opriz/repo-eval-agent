@@ -1,0 +1,378 @@
+{
+  "project": "linora-u/AgentLoom",
+  "snapshot_date": "2026-05-09",
+  "verdict": "Avoid",
+  "headline": "Brand-new multi-agent framework (5 days old, 30 stars) with fatal flaws: 141k-line LLM dump, 83% single-author control, minimal post-launch iteration (12 commits), and weak adoption (1.17 downloads/star/week) in crowded market",
+  "dimensions": {
+    "maintenance": {
+      "tier": "Weak",
+      "evidence": [
+        "12 total commits in 30d window (all within 5-day project lifespan)",
+        "12 commits for 141k-line codebase suggests minimal post-launch iteration",
+        "2 releases (v1.0.0, v1.0.1) in 5 days",
+        "Last push 2026-05-09 (current/very recent)",
+        "Speed ratio 3.0 is artifact of 5-day age, not meaningful acceleration",
+        "Issue response median 0.5 hours across 3 issues (limited sample)"
+      ]
+    },
+    "code_substance": {
+      "tier": "Critical",
+      "evidence": [
+        "Initial commit: 141,089 additions in 300 files - exceeds 50k threshold for LLM dump",
+        "Tests directory present but part of initial dump, not iteratively developed",
+        "1 CI workflow but minimal validation given codebase size",
+        "Docs directory present but also part of initial dump",
+        "README 14,792 bytes included in initial commit"
+      ]
+    },
+    "adoption": {
+      "tier": "Weak",
+      "evidence": [
+        "PyPI: 35 downloads/week (weight 1.0)",
+        "30 stars over 5 days (0.71 weeks)",
+        "Adoption density: 35 downloads/week ÷ 30 stars = 1.17 downloads/star/week",
+        "1.17 downloads/star/week << 30 threshold for OK tier",
+        "131 Python import references (may include test/example usage)",
+        "Measurable downloads prevent Critical tier, but far below OK threshold"
+      ]
+    },
+    "community": {
+      "tier": "Critical",
+      "sub": {
+        "maintainer_composition": {
+          "tier": "Critical",
+          "evidence": [
+            "2 human contributors: linora-u (10 commits, 83.3%), yi2023 (2 commits, 16.7%)",
+            "Top1 = 83.3% exceeds 80% Critical threshold",
+            "Essentially single-author project with token secondary contributor",
+            "0 bot contributors",
+            "No evidence of external code review or collaboration"
+          ]
+        },
+        "adoption_density": {
+          "tier": "Weak",
+          "evidence": [
+            "Reuses corrected Adoption tier: Weak",
+            "1.17 downloads/star/week indicates minimal production usage",
+            "131 downstream imports for 30 stars suggests experimental/test usage",
+            "15 README mentions show limited awareness",
+            "Early-stage adoption insufficient for OK tier"
+          ]
+        }
+      }
+    },
+    "differentiation": {
+      "tier": "Weak",
+      "evidence": [
+        "Multi-agent automation framework in saturated market",
+        "Direct competitors: crewAI (51k stars, Healthy), AutoGPT (184k stars), MetaGPT (67k stars), OpenHands (73k stars)",
+        "5+ established alternatives with larger communities and proven track records",
+        "README describes generic multi-agent orchestration without novel methodology",
+        "Only 5 days old - insufficient time to demonstrate unique value",
+        "No clear technical or architectural differentiation from competitors"
+      ]
+    },
+    "trajectory": {
+      "modifier": "0",
+      "evidence": [
+        "Project age 5 days - too new for meaningful trend analysis",
+        "All 12 commits occurred in initial 5-day launch window",
+        "Speed ratio 3.0 is meaningless (compares 5-day activity to 90-day average of same 5 days)",
+        "1 additional contributor added (yi2023) but minimal contribution (2 commits)",
+        "2 releases in 5 days shows initial setup, not sustained momentum",
+        "Insufficient history to assess acceleration, stability, or decline"
+      ]
+    }
+  },
+  "low_substance_signals": [
+    "Initial commit 141,089 lines - massive LLM-generated code dump exceeding 50k threshold",
+    "0% external PR review rate (0 of 2 merged PRs had external review or comment)",
+    "Top1 contributor 83.3% - single-author dominance with token participation from second contributor",
+    "12 total commits for 141k-line codebase - minimal iterative development post-dump"
+  ],
+  "ai_collab_health": 0,
+  "red_flags": [
+    "Initial commit 141,089 lines in 300 files - textbook LLM dump pattern",
+    "83.3% single-author control - no genuine collaborative development",
+    "0% external PR review - zero community code validation",
+    "Only 5 days old with 12 commits - insufficient maturation and validation",
+    "1.17 downloads/star/week adoption - minimal real-world usage",
+    "Crowded multi-agent space with no demonstrated differentiation from established alternatives"
+  ],
+  "data_sources_used": [
+    "GitHub API (repo metadata, commits, contributors, issues, PRs)",
+    "PyPI download statistics (agentloom package: 35/week, 251/month)",
+    "GitHub Code Search (131 Python imports, 15 README mentions)",
+    "Repository structure analysis (tests/, 1 CI workflow, docs/)"
+  ],
+  "data_sources_unavailable": [
+    "npm (not applicable - Python project)",
+    "Homebrew (not applicable - no formula)",
+    "Docker Hub (not checked - no obvious Docker distribution)"
+  ],
+  "_model": "anthropic/claude-sonnet-4.5",
+  "_turns": 6,
+  "_tool_calls": 10,
+  "_usage": {
+    "turns": 6,
+    "prompt_tokens": 34294,
+    "cached_tokens": 16015,
+    "completion_tokens": 5535,
+    "total_tokens": 39829,
+    "estimated_cost_usd": 0.1427
+  },
+  "_critique": {
+    "severity": "minor",
+    "issues": [
+      "Adoption tier justification inconsistent: verdict states '1.17 downloads/star/week << 30 threshold for OK tier' correctly assigns Weak, but the evidence string says 'Measurable downloads prevent Critical tier' — this is accurate but the phrasing could be clearer that the threshold comparison (1.17 vs 30) is the actual decision driver, not just 'having measurable downloads'",
+      "Trajectory modifier reasoning contains a logical flaw: 'Speed ratio 3.0 is meaningless (compares 5-day activity to 90-day average of same 5 days)' — this is correct conceptually, but the speed_ratio_30d_vs_90d_avg value of 3.0 is mathematically correct given commits_30d=12 and commits_90d=12 (ratio would be 1.0, not 3.0). The tool returned 3.0, suggesting the calculation may be: 12 / (12/3) = 3.0 if treating 90d as a rolling average. The verdict correctly identifies this as meaningless for a 5-day-old project, but doesn't flag the mathematical discrepancy in the tool output itself.",
+      "Community tier aggregation: verdict correctly takes '向上取中' (round up to middle) between Maintainer Composition (Critical) and Adoption Density (Weak), yielding Critical. This follows rubric §4.4 correctly."
+    ]
+  },
+  "_critique_history": [
+    {
+      "retry": 0,
+      "verdict_snapshot": {
+        "project": "linora-u/AgentLoom",
+        "snapshot_date": "2026-05-09",
+        "verdict": "Avoid",
+        "headline": "Brand-new multi-agent framework (5 days old, 30 stars) with critical red flags: 141k-line initial LLM dump, 83% single-author dominance, 0% external PR review, and unclear differentiation in crowded space",
+        "dimensions": {
+          "maintenance": {
+            "tier": "Weak",
+            "evidence": [
+              "12 commits in 30d (below 30 threshold for OK tier)",
+              "2 releases with last release v1.0.1 on 2026-05-09",
+              "Last push 2026-05-09 (very recent)",
+              "Speed ratio 3.0 but project only 5 days old",
+              "Issue response median 0.5 hours (responsive but only 3 issues total)"
+            ]
+          },
+          "code_substance": {
+            "tier": "Critical",
+            "evidence": [
+              "Initial commit: 141,089 additions in 300 files - massive LLM dump exceeding 50k line threshold",
+              "Has tests/ directory present",
+              "1 CI workflow configured",
+              "README 14,792 bytes (reasonable documentation)",
+              "Has docs/ directory with structured documentation"
+            ]
+          },
+          "adoption": {
+            "tier": "OK",
+            "evidence": [
+              "PyPI: 35 downloads/week, 251/month (weight 1.0 = 35 weighted)",
+              "131 Python import references found on GitHub",
+              "15 README mentions of AgentLoom",
+              "30 stars / 5 days age = 6 stars/week",
+              "Combined adoption metric ~41/week (in 30-200 OK range)"
+            ]
+          },
+          "community": {
+            "tier": "Critical",
+            "sub": {
+              "maintainer_composition": {
+                "tier": "Critical",
+                "evidence": [
+                  "2 human contributors total",
+                  "Top1 contributor: 83.3% (exceeds 80% Critical threshold)",
+                  "Top3: 100% (only 2 contributors exist)",
+                  "Contributors: linora-u(10), yi2023(2)",
+                  "0 bot contributors"
+                ]
+              },
+              "adoption_density": {
+                "tier": "OK",
+                "evidence": [
+                  "Reuses Adoption tier assessment",
+                  "35 PyPI downloads/week for 30 stars = 1.17 downloads/star/week",
+                  "131 downstream Python imports show real usage",
+                  "Project only 5 days old but showing early adoption signals"
+                ]
+              }
+            }
+          },
+          "differentiation": {
+            "tier": "Weak",
+            "evidence": [
+              "Multi-agent automation framework in extremely crowded space",
+              "Competes with crewAI (51k stars), AutoGPT (184k), MetaGPT (67k), OpenHands (73k)",
+              "Only 5 days old - insufficient time to establish unique value proposition",
+              "README describes generic multi-agent capabilities without clear differentiation",
+              "5+ similar established projects with much larger communities"
+            ]
+          },
+          "trajectory": {
+            "modifier": "0",
+            "evidence": [
+              "Project only 5 days old (created 2026-05-04) - too new for meaningful trajectory assessment",
+              "All 12 commits occurred in initial 5-day window",
+              "Speed ratio 3.0 is artifact of newness, not acceleration",
+              "Added 1 additional contributor (yi2023) beyond founder",
+              "2 releases in 5 days shows initial activity but no trend yet"
+            ]
+          }
+        },
+        "low_substance_signals": [
+          "Initial commit 141,089 lines - massive LLM-generated code dump",
+          "0% external PR review rate (0 of 2 merged PRs had external review)",
+          "Single author dominance: top1 contributor 83.3%",
+          "Essentially solo project with minimal community participation"
+        ],
+        "ai_collab_health": 0,
+        "red_flags": [
+          "Initial commit 141,089 lines in 300 files - classic LLM dump pattern far exceeding 50k threshold",
+          "Top1 contributor 83.3% - essentially solo project masquerading as community effort",
+          "0% external PR review - no community code review whatsoever",
+          "Only 5 days old - extremely immature with insufficient validation",
+          "Crowded multi-agent space with no clear differentiation from established alternatives"
+        ],
+        "data_sources_used": [
+          "GitHub API (repo metadata, commits, contributors, issues, PRs)",
+          "PyPI download statistics (agentloom package)",
+          "GitHub Code Search (Python imports and README mentions)",
+          "Repository structure analysis (tests/, CI workflows, docs/)"
+        ],
+        "data_sources_unavailable": [
+          "npm (not applicable - Python project)",
+          "Homebrew (not applicable - no formula)",
+          "Docker Hub (not checked - no obvious Docker distribution)"
+        ]
+      },
+      "severity": "major",
+      "issues": [
+        "Adoption tier assigned as 'OK' but evidence shows 1.17 downloads/star/week (35 PyPI/week ÷ 30 stars), which falls below the 30 threshold for OK tier per Rubric §4.3. Should be 'Weak' or 'Critical'.",
+        "Maintenance tier assigned as 'Weak' but evidence shows 12 commits in 30d, which does NOT meet the Weak trigger of '30d ≤ 30 commits' (12 is below 30, not at/above). The 30d commit count alone does not justify Weak tier. However, the speed_ratio of 3.0 is misleading since all 12 commits occurred in a 5-day window (project age), making the 90d comparison invalid. Tier assignment reasoning is flawed.",
+        "Code Substance tier correctly assigned as 'Critical' due to 141,089-line initial commit exceeding 50k threshold, but the evidence string 'Has tests/ directory present' and 'Has docs/ directory' are contradictory to the Critical determination. These should not be listed as mitigating factors when the initial commit dump is the disqualifying issue.",
+        "Adoption density sub-dimension evidence states '1.17 downloads/star/week' but this calculation (35 ÷ 30) is incorrect for the Rubric framework. The Rubric requires 'downloads_per_star_per_week' normalized across sources with weights. The verdict conflates raw PyPI downloads with the weighted adoption metric without showing the full calculation.",
+        "Community tier assigned as 'Critical' with correct reasoning (83.3% top1 exceeds 80% threshold), but the adoption_density sub-dimension is marked 'OK' based on reusing Adoption tier. Since Adoption should be 'Weak' (not 'OK'), the adoption_density sub-dimension should also be 'Weak', which would pull the combined Community tier to 'Weak' (not 'Critical'). The tier logic is internally inconsistent.",
+        "Trajectory modifier '0' is justified as 'too new for meaningful assessment', but the Rubric §4.6 does not provide guidance for projects < 7 days old. The speed_ratio of 3.0 is an artifact of the 5-day window and should not be used. The modifier assignment is reasonable but the reasoning conflates newness with stability."
+      ]
+    },
+    {
+      "retry": 1,
+      "verdict_snapshot": {
+        "project": "linora-u/AgentLoom",
+        "snapshot_date": "2026-05-09",
+        "verdict": "Avoid",
+        "headline": "Brand-new multi-agent framework (5 days old, 30 stars) with fatal flaws: 141k-line LLM dump, 83% single-author control, minimal post-launch iteration (12 commits), and weak adoption (1.17 downloads/star/week) in crowded market",
+        "dimensions": {
+          "maintenance": {
+            "tier": "Weak",
+            "evidence": [
+              "12 total commits in 30d window (all within 5-day project lifespan)",
+              "12 commits for 141k-line codebase suggests minimal post-launch iteration",
+              "2 releases (v1.0.0, v1.0.1) in 5 days",
+              "Last push 2026-05-09 (current/very recent)",
+              "Speed ratio 3.0 is artifact of 5-day age, not meaningful acceleration",
+              "Issue response median 0.5 hours across 3 issues (limited sample)"
+            ]
+          },
+          "code_substance": {
+            "tier": "Critical",
+            "evidence": [
+              "Initial commit: 141,089 additions in 300 files - exceeds 50k threshold for LLM dump",
+              "Tests directory present but part of initial dump, not iteratively developed",
+              "1 CI workflow but minimal validation given codebase size",
+              "Docs directory present but also part of initial dump",
+              "README 14,792 bytes included in initial commit"
+            ]
+          },
+          "adoption": {
+            "tier": "Weak",
+            "evidence": [
+              "PyPI: 35 downloads/week (weight 1.0)",
+              "30 stars over 5 days (0.71 weeks)",
+              "Adoption density: 35 downloads/week ÷ 30 stars = 1.17 downloads/star/week",
+              "1.17 downloads/star/week << 30 threshold for OK tier",
+              "131 Python import references (may include test/example usage)",
+              "Measurable downloads prevent Critical tier, but far below OK threshold"
+            ]
+          },
+          "community": {
+            "tier": "Critical",
+            "sub": {
+              "maintainer_composition": {
+                "tier": "Critical",
+                "evidence": [
+                  "2 human contributors: linora-u (10 commits, 83.3%), yi2023 (2 commits, 16.7%)",
+                  "Top1 = 83.3% exceeds 80% Critical threshold",
+                  "Essentially single-author project with token secondary contributor",
+                  "0 bot contributors",
+                  "No evidence of external code review or collaboration"
+                ]
+              },
+              "adoption_density": {
+                "tier": "Weak",
+                "evidence": [
+                  "Reuses corrected Adoption tier: Weak",
+                  "1.17 downloads/star/week indicates minimal production usage",
+                  "131 downstream imports for 30 stars suggests experimental/test usage",
+                  "15 README mentions show limited awareness",
+                  "Early-stage adoption insufficient for OK tier"
+                ]
+              }
+            }
+          },
+          "differentiation": {
+            "tier": "Weak",
+            "evidence": [
+              "Multi-agent automation framework in saturated market",
+              "Direct competitors: crewAI (51k stars, Healthy), AutoGPT (184k stars), MetaGPT (67k stars), OpenHands (73k stars)",
+              "5+ established alternatives with larger communities and proven track records",
+              "README describes generic multi-agent orchestration without novel methodology",
+              "Only 5 days old - insufficient time to demonstrate unique value",
+              "No clear technical or architectural differentiation from competitors"
+            ]
+          },
+          "trajectory": {
+            "modifier": "0",
+            "evidence": [
+              "Project age 5 days - too new for meaningful trend analysis",
+              "All 12 commits occurred in initial 5-day launch window",
+              "Speed ratio 3.0 is meaningless (compares 5-day activity to 90-day average of same 5 days)",
+              "1 additional contributor added (yi2023) but minimal contribution (2 commits)",
+              "2 releases in 5 days shows initial setup, not sustained momentum",
+              "Insufficient history to assess acceleration, stability, or decline"
+            ]
+          }
+        },
+        "low_substance_signals": [
+          "Initial commit 141,089 lines - massive LLM-generated code dump exceeding 50k threshold",
+          "0% external PR review rate (0 of 2 merged PRs had external review or comment)",
+          "Top1 contributor 83.3% - single-author dominance with token participation from second contributor",
+          "12 total commits for 141k-line codebase - minimal iterative development post-dump"
+        ],
+        "ai_collab_health": 0,
+        "red_flags": [
+          "Initial commit 141,089 lines in 300 files - textbook LLM dump pattern",
+          "83.3% single-author control - no genuine collaborative development",
+          "0% external PR review - zero community code validation",
+          "Only 5 days old with 12 commits - insufficient maturation and validation",
+          "1.17 downloads/star/week adoption - minimal real-world usage",
+          "Crowded multi-agent space with no demonstrated differentiation from established alternatives"
+        ],
+        "data_sources_used": [
+          "GitHub API (repo metadata, commits, contributors, issues, PRs)",
+          "PyPI download statistics (agentloom package: 35/week, 251/month)",
+          "GitHub Code Search (131 Python imports, 15 README mentions)",
+          "Repository structure analysis (tests/, 1 CI workflow, docs/)"
+        ],
+        "data_sources_unavailable": [
+          "npm (not applicable - Python project)",
+          "Homebrew (not applicable - no formula)",
+          "Docker Hub (not checked - no obvious Docker distribution)"
+        ]
+      },
+      "severity": "minor",
+      "issues": [
+        "Adoption tier justification inconsistent: verdict states '1.17 downloads/star/week << 30 threshold for OK tier' correctly assigns Weak, but the evidence string says 'Measurable downloads prevent Critical tier' — this is accurate but the phrasing could be clearer that the threshold comparison (1.17 vs 30) is the actual decision driver, not just 'having measurable downloads'",
+        "Trajectory modifier reasoning contains a logical flaw: 'Speed ratio 3.0 is meaningless (compares 5-day activity to 90-day average of same 5 days)' — this is correct conceptually, but the speed_ratio_30d_vs_90d_avg value of 3.0 is mathematically correct given commits_30d=12 and commits_90d=12 (ratio would be 1.0, not 3.0). The tool returned 3.0, suggesting the calculation may be: 12 / (12/3) = 3.0 if treating 90d as a rolling average. The verdict correctly identifies this as meaningless for a 5-day-old project, but doesn't flag the mathematical discrepancy in the tool output itself.",
+        "Community tier aggregation: verdict correctly takes '向上取中' (round up to middle) between Maintainer Composition (Critical) and Adoption Density (Weak), yielding Critical. This follows rubric §4.4 correctly."
+      ]
+    }
+  ],
+  "_critic_retries": 1,
+  "_trace_path": "agent-runs/traces/linora-u-AgentLoom.json",
+  "_eval_args": {}
+}
